@@ -1,0 +1,31 @@
+6e9c85458aa47b3e91b8b44c2007e6cc3f2656fff6056e1f7a84a0823249eed4  tools/eval_p6.py
+#### iwildcam
+C120         rID 0.724 rL 0.730 w 0.498 | rho gl2 +0.839  ID +0.766  rlid +0.836  csb2 +0.747
+C2           rID 0.617 rL 0.651 w 0.486 | rho gl2 +0.701  ID +0.714  rlid +0.702  csb2 +0.716
+C26          rID 0.533 rL 0.528 w 0.503 | rho gl2 +0.892  ID +0.776  rlid +0.892  csb2 +0.771
+C54          rID 0.645 rL 0.778 w 0.453 | rho gl2 +0.543  ID +0.338  rlid +0.532  csb2 +0.406
+
+== PRIMARY ==
+prim   rho(gl2) - rho(id_val_acc) = +0.096  95% CI (+0.033, +0.161)  -> SUPPORTED
+
+== secondary ==
+csb2   rho(gl2) - rho(csb2) = +0.084  95% CI (+0.019, +0.150)  -> SUPPORTED
+rlid   rho(rlid) - rho(id_val_acc) = +0.092  95% CI (+0.030, +0.158)  -> SUPPORTED
+hard targets: ['C120', 'C2', 'C26', 'C54']
+hard   rho(gl2) - rho(id_val_acc) = +0.096  95% CI (+0.033, +0.161)  -> SUPPORTED
+#### terra
+L100         rID 0.728 rL 0.614 w 0.542 | rho gl2 +0.913  ID +0.950  rlid +0.904  csb2 +0.939
+L38          rID 0.750 rL 0.632 w 0.543 | rho gl2 +0.354  ID +0.322  rlid +0.354  csb2 +0.308
+L43          rID 0.631 rL 0.594 w 0.515 | rho gl2 +0.909  ID +0.961  rlid +0.909  csb2 +0.962
+L46          rID 0.410 rL 0.113 w 0.784 | rho gl2 +0.818  ID +0.807  rlid +0.738  csb2 +0.851
+
+== PRIMARY ==
+prim   rho(gl2) - rho(id_val_acc) = -0.012  95% CI (-0.056, +0.035)  -> not significant
+
+== secondary ==
+csb2   rho(gl2) - rho(csb2) = -0.017  95% CI (-0.061, +0.025)  -> not significant
+rlid   rho(rlid) - rho(id_val_acc) = -0.034  95% CI (-0.094, +0.024)  -> not significant
+hard targets: ['L38']
+hard   rho(gl2) - rho(id_val_acc) = +0.032  95% CI (-0.098, +0.179)  -> not significant
+#### refusal check (wrong n)
+REFUSED: incomplete pool/LOSO/battery for iwildcam

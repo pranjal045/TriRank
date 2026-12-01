@@ -1,0 +1,16 @@
+
+######## officehome  (ATC/DoC use unlabeled TARGET data; GL2 and ID do not)
+  ρ id   mean 0.925   per target +0.889 +0.899 +0.973 +0.937
+  ρ atc  mean 0.900   per target +0.962 +0.725 +0.977 +0.937
+  ρ doc  mean 0.911   per target +0.942 +0.743 +0.985 +0.972
+  ρ gl2  mean 0.966   per target +0.959 +0.932 +0.992 +0.979
+  GL2 − atc  +0.066  CI (+0.028,+0.112)  cluster CI (+0.024,+0.120)  GL2 better
+  GL2 − doc  +0.055  CI (+0.021,+0.101)  cluster CI (+0.015,+0.109)  GL2 better
+
+######## pacs  (ATC/DoC use unlabeled TARGET data; GL2 and ID do not)
+  ρ id   mean 0.710   per target +0.762 +0.797 +0.794 +0.486
+  ρ atc  mean 0.489   per target +0.635 +0.248 +0.642 +0.431
+  ρ doc  mean 0.675   per target +0.789 +0.589 +0.711 +0.611
+  ρ gl2  mean 0.737   per target +0.811 +0.884 +0.849 +0.402
+  GL2 − atc  +0.248  CI (+0.123,+0.387)  cluster CI (+0.082,+0.411)  GL2 better
+  GL2 − doc  +0.062  CI (-0.039,+0.176)  cluster CI (-0.050,+0.177)  n.s.

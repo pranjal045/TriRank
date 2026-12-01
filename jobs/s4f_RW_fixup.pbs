@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N s4f_RW_fixup
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s4f_RW_fixup.log
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True ACE_ATTR_BS=32
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+L=$HOME/ace/logs/s4f_RW_fixup
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+# single worker: redo learners whose analysis OOMed (all scripts skip finished outputs)
+step "s4f_RW_fixup start analyze"
+$PY analyze.py --dataset officehome --K 60 --filter "__Real_World__" > $L.an0 2>&1
+step "s4f_RW_fixup start analyze2"
+$PY analyze2.py --dataset officehome --filter "__Real_World__" > $L.a20 2>&1
+step "s4f_RW_fixup start analyze3"
+$PY analyze3.py --dataset officehome --filter "__Real_World__" > $L.an30 2>&1
+step "s4f_RW_fixup done"

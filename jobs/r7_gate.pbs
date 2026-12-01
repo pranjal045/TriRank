@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N r7_gate
+#PBS -l select=1:ncpus=2:mem=12gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/r7_gate.log
+# CPU only: Phase 7 analysis (frozen GL2 on all datasets with complete LOSO) + pass-2 analyses. ATC/DoC reference (P2-6).
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; O=$HOME/ace/results/r7_gate.txt
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r7_gate start"
+$PY explore/review7_gate.py iwildcam terra iwildcam2 pacs camelyon officehome domainnet fmow > $O 2>&1
+DSL="iwildcam terra iwildcam2 pacs camelyon officehome domainnet fmow"
+step "r7_gate done"

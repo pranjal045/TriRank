@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N s14_cam_train
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=44:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s14_cam_train.log
+# Phase 3 fresh test pool (registered before download): Camelyon17-WILDS, 5 hospital targets x 40 learners. 1 worker (mmap RSS rule).
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+L=$HOME/ace/logs/s14_cam_train
+rm -rf $HOME/ace/data/camelyon_raw   # arrays built by s12a; raw parquet is re-downloadable
+for T in H0 H1 H2 H3 H4; do
+  step "s14_cam_train start train camelyon/$T"
+  $PY train.py --dataset camelyon --targets $T --epochs 12 --regs none --archs resnet18 resnet50 vit_base vit_clip deit_small mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny >> $L.tr 2>&1
+done
+step "s14_cam_train done"

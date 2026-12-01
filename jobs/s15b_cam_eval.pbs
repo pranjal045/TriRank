@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N s15b_cam_eval
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s15b_cam_eval.log
+# CPU: the ONE pre-registered evaluation of frozen SBA-3 on Camelyon17. Refuses to run on an incomplete pool.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+R=$HOME/ace/results; O=$R/phase3_camelyon_test.txt
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+n() { ls $R/$1 2>/dev/null | grep -c ^camelyon__; }
+if [ $(n train) -lt 200 ] || [ $(n metrics4) -lt 200 ] || [ $(n metrics5) -lt 200 ]; then
+  step "s15b_cam_eval REFUSED: incomplete pool train=$(n train) m4=$(n metrics4) m5=$(n metrics5)"; exit 0
+fi
+step "s15b_cam_eval start"
+sha256sum tools/eval_p3.py analyze5.py > $O
+BASE=$R/train $PY tools/eval_p3.py camelyon >> $O 2> $HOME/ace/logs/s15b_cam_eval.ev
+step "s15b_cam_eval done"

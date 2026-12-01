@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N s26_iwc2_eval
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s26_iwc2_eval.log
+# CPU only: the ONE evaluation of frozen GL2 (tools/eval_p6.py) on fresh iwildcam2 (Phase 6). Script itself refuses if incomplete.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; R=$HOME/ace/results; O=$R/phase6_iwildcam2_test.txt
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+[ -f $O ] && { step "s26_iwc2_eval REFUSED: already run once"; exit 0; }
+step "s26_iwc2_eval start"
+sha256sum tools/eval_p6.py tools/eval_p4.py tools/eval_p3.py analyze5.py prep_iwildcam2.py > $O
+BASE=$R/train $PY tools/eval_p6.py iwildcam2 4 40 >> $O 2>&1
+step "s26_iwc2_eval done"

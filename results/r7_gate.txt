@@ -1,0 +1,53 @@
+
+######## iwildcam (dev)  n/target 40
+  per target: C120: w 0.50 -> GL2  C2: w 0.49 -> GL2  C26: w 0.50 -> ID   C54: w 0.45 -> GL2
+  gate − id   +0.066  cluster CI (+0.004,+0.145)  better
+  gate − gl2  -0.029  cluster CI (-0.069,-0.001)  WORSE
+  gl2 − id   +0.096  cluster CI (+0.023,+0.199)  better
+
+######## terra (dev)  n/target 40
+  per target: L100: w 0.54 -> ID   L38: w 0.54 -> ID   L43: w 0.52 -> ID   L46: w 0.78 -> ID 
+  gate − id   +0.000  cluster CI (+0.000,+0.000)  n.s.
+  gate − gl2  +0.012  cluster CI (-0.031,+0.060)  n.s.
+  gl2 − id   -0.012  cluster CI (-0.059,+0.030)  n.s.
+
+######## iwildcam2 (fresh)  n/target 40
+  per target: C230: w 0.46 -> GL2  C255: w 0.51 -> ID   C296: w 0.48 -> GL2  C307: w 0.43 -> GL2
+  gate − id   +0.116  cluster CI (+0.046,+0.200)  better
+  gate − gl2  -0.011  cluster CI (-0.046,+0.024)  n.s.
+  gl2 − id   +0.126  cluster CI (+0.042,+0.224)  better
+
+######## pacs (external)  n/target 40
+  per target: art_painting: w 0.49 -> GL2  cartoon: w 0.49 -> GL2  photo: w 0.52 -> ID   sketch: w 0.50 -> GL2
+  gate − id   +0.013  cluster CI (-0.020,+0.058)  n.s.
+  gate − gl2  -0.014  cluster CI (-0.042,+0.005)  n.s.
+  gl2 − id   +0.027  cluster CI (-0.016,+0.092)  n.s.
+
+######## camelyon (external)  n/target 40
+  per target: H0: w 0.72 -> ID   H1: w 0.68 -> ID   H2: w 0.76 -> ID   H3: w 0.57 -> ID   H4: w 0.53 -> ID 
+  gate − id   +0.000  cluster CI (+0.000,+0.000)  n.s.
+  gate − gl2  +0.057  cluster CI (+0.025,+0.104)  better
+  gl2 − id   -0.057  cluster CI (-0.100,-0.025)  WORSE
+
+######## officehome (external)  n/target 40
+  per target: Art: w 0.48 -> GL2  Clipart: w 0.50 -> GL2  Product: w 0.50 -> GL2  Real World: w 0.48 -> GL2
+  gate − id   +0.041  cluster CI (+0.013,+0.095)  better
+  gate − gl2  +0.000  cluster CI (+0.000,+0.000)  n.s.
+  gl2 − id   +0.041  cluster CI (+0.014,+0.096)  better
+
+######## domainnet (external)  n/target 40
+  per target: clipart: w 0.50 -> GL2  painting: w 0.50 -> GL2  real: w 0.49 -> GL2  sketch: w 0.50 -> GL2
+  gate − id   +0.004  cluster CI (-0.004,+0.015)  n.s.
+  gate − gl2  +0.000  cluster CI (+0.000,+0.000)  n.s.
+  gl2 − id   +0.004  cluster CI (-0.004,+0.015)  n.s.
+
+######## fmow (external)  n/target 40
+  per target: Africa: w 0.50 -> GL2  Americas: w 0.50 -> GL2  Asia: w 0.49 -> GL2  Europe: w 0.51 -> ID 
+  gate − id   +0.011  cluster CI (-0.001,+0.034)  n.s.
+  gate − gl2  -0.003  cluster CI (-0.011,+0.001)  n.s.
+  gl2 − id   +0.014  cluster CI (+0.000,+0.039)  better
+
+== EXPLORATORY random-effects meta-analysis of Δρ(GATE − ID) (SE from recipe-cluster bootstrap) ==
+  external (not used to select GL2)    k=5  pooled +nan  95% CI (+nan,+nan)  one-sided p nan  tau² 0.0000   [pacs +0.013, camelyon +0.000, officehome +0.041, domainnet +0.004, fmow +0.011]
+  external + fresh                     k=6  pooled +nan  95% CI (+nan,+nan)  one-sided p nan  tau² 0.0000   [iwildcam2 +0.116, pacs +0.013, camelyon +0.000, officehome +0.041, domainnet +0.004, fmow +0.011]
+  all                                  k=8  pooled +nan  95% CI (+nan,+nan)  one-sided p nan  tau² 0.0000   [iwildcam +0.066, terra +0.000, iwildcam2 +0.116, pacs +0.013, camelyon +0.000, officehome +0.041, domainnet +0.004, fmow +0.011]

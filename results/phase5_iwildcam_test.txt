@@ -1,0 +1,35 @@
+254148f7ad32955d4380bb542e3a9b3984a845401e0e99dbd69f658659ccdcb0  tools/eval_p5.py
+5197949e036cf36075d09c8507112ee795182b763e0b051234d98fe12fd9db2d  tools/eval_p4.py
+be375d8cc0f248145a461527f684a4c14c1586bd45a7fe3c4b15850dd54756fa  tools/eval_p3.py
+88cfa5283de1d8ba5758a8d39275ce8a1b2a72b9c329cc6a90f746a6168b4415  analyze5.py
+iwildcam 160 learners {'C120': 40, 'C2': 40, 'C26': 40, 'C54': 40}
+mean rho / per-target:
+  csb2         0.660  0.747 0.716 0.771 0.406
+  id_val_acc   0.648  0.766 0.714 0.776 0.338
+  sba3         0.672  0.771 0.790 0.711 0.416
+  pse4c        0.512  0.735 0.577 0.548 0.188
+  stamp        0.626  0.751 0.697 0.734 0.323
+  xstamp       0.643  0.825 0.630 0.738 0.377
+  bat          0.615  0.753 0.708 0.680 0.318
+  bat_hue      0.636  0.718 0.677 0.773 0.378
+  bat_lowcon   0.680  0.760 0.742 0.757 0.461
+  probe_acc    0.474  0.563 0.611 0.431 0.292
+  loso_ncm     0.527  0.622 0.589 0.750 0.145
+  fda_b05      0.635  0.717 0.768 0.584 0.470
+  ccka         0.228  0.303 0.241 0.413 -0.045
+== csb2 ==
+iwildc rho(csb2) - rho(id_val_acc) = +0.011  95% CI (-0.020, +0.046)  -> not significant
+iwildc rho(csb2) - rho(sba3) = -0.012  95% CI (-0.059, +0.034)  -> not significant
+iwildc rho(csb2) - rho(pse4c) = +0.148  95% CI (+0.066, +0.241)  -> SUPPORTED
+iwildc rho(csb2) - rho(stamp) = +0.033  95% CI (-0.009, +0.078)  -> not significant
+iwildc rho(csb2) - rho(xstamp) = +0.017  95% CI (-0.038, +0.074)  -> not significant
+iwildc rho(csb2) - rho(bat) = +0.045  95% CI (-0.007, +0.105)  -> not significant
+iwildc rho(csb2) - rho(bat_hue) = +0.023  95% CI (-0.004, +0.056)  -> not significant
+iwildc rho(csb2) - rho(bat_lowcon) = -0.020  95% CI (-0.054, +0.013)  -> not significant
+iwildc rho(csb2) - rho(probe_acc) = +0.186  95% CI (+0.080, +0.296)  -> SUPPORTED
+iwildc rho(csb2) - rho(loso_ncm) = +0.133  95% CI (+0.062, +0.205)  -> SUPPORTED
+iwildc rho(csb2) - rho(fda_b05) = +0.025  95% CI (-0.055, +0.108)  -> not significant
+iwildc rho(csb2) - rho(ccka) = +0.432  95% CI (+0.278, +0.579)  -> SUPPORTED
+
+== secondary: targets with rho(ID) < .80 == {'C120': 0.766, 'C2': 0.714, 'C26': 0.776, 'C54': 0.338}
+hard   rho(csb2) - rho(id_val_acc) = +0.011  95% CI (-0.020, +0.046)  -> not significant

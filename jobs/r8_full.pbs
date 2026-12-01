@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N r8_full
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/r8_full.log
+# Reviewer round (R6): full target softmax + logsumexp of every BASE learner (seed 0) for modern label-free baselines
+# (Nuclear Norm, COT, energy). Written to results/preds_full; the frozen results/preds is not touched.
+# Also iwildcam2 seed 1 (already trained in Phase 7) -> results/preds_s1.
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; L=$HOME/ace/logs/r8_full
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r8_full start"
+for DS in pacs officehome terra iwildcam camelyon iwildcam2 fmow domainnet iwildcam3 domainnet2; do
+  for i in 1 2 3; do $PY tools/dump_preds.py --dataset $DS --seed 0 --base-only --full --outdir preds_full >> $L.out 2>&1 && break; sleep 30; done
+  step "r8_full $DS done ($(ls $HOME/ace/results/preds_full | grep -c ^${DS}__)/10)"
+done
+for i in 1 2 3; do $PY tools/dump_preds.py --dataset iwildcam2 --seed 1 --base-only --full --outdir preds_s1 >> $L.out 2>&1 && break; sleep 30; done
+step "r8_full done; SANITY_FAIL count $(grep -c SANITY_FAIL $L.out)"

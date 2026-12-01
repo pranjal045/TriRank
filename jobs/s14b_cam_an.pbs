@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N s14b_cam_an
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s14b_cam_an.log
+# Camelyon: retrain any learner s14 lost, then analyze4 --probes + analyze5 battery (scores only; evaluation runs only after the Phase 3 freeze).
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+L=$HOME/ace/logs/s14b_cam_an
+step "s14b_cam_an start train fix-up"
+$PY train.py --dataset camelyon --targets H0 H1 H2 H3 H4 --epochs 12 --regs none --archs resnet18 resnet50 vit_base vit_clip deit_small mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny >> $L.tr 2>&1
+step "s14b_cam_an start analyze4 camelyon"
+$PY analyze4.py --dataset camelyon --probes > $L.an4 2>&1
+step "s14b_cam_an start analyze5 camelyon"
+for try in 1 2 3; do $PY analyze5.py --dataset camelyon >> $L.an5 2>&1; done
+step "s14b_cam_an done"

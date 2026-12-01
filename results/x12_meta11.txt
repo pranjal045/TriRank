@@ -1,0 +1,23 @@
+7626935488924566e22b527091a9de91ce5ca15e51eda95115fef0de843c6df7  explore/meta11.py
+
+######## terra
+target    rhatID  rhatL1 | rho:     ID   LOSO   RLID     GL    GL2   GATE
+L100       0.728   0.614 | rho: +0.950 +0.779 +0.904 +0.927 +0.913 +0.950
+L38        0.750   0.632 | rho: +0.322 +0.363 +0.354 +0.342 +0.354 +0.322
+L43        0.631   0.594 | rho: +0.961 +0.800 +0.909 +0.940 +0.909 +0.961
+L46        0.410   0.113 | rho: +0.807 +0.514 +0.738 +0.727 +0.818 +0.807
+terra  rho(rlid) - rho(id_val_acc) = -0.034  95% CI (-0.094, +0.024)  -> not significant
+terra  rho(gl) - rho(id_val_acc) = -0.026  95% CI (-0.078, +0.023)  -> not significant
+terra  rho(gl2) - rho(id_val_acc) = -0.012  95% CI (-0.056, +0.035)  -> not significant
+terra  rho(gate) - rho(id_val_acc) = +0.000  95% CI (+0.000, +0.000)  -> not significant
+
+######## iwildcam
+target    rhatID  rhatL1 | rho:     ID   LOSO   RLID     GL    GL2   GATE
+C120       0.724   0.730 | rho: +0.766 +0.812 +0.836 +0.818 +0.839 +0.812
+C2         0.617   0.651 | rho: +0.714 +0.660 +0.702 +0.709 +0.701 +0.660
+C26        0.533   0.528 | rho: +0.776 +0.737 +0.892 +0.884 +0.892 +0.776
+C54        0.645   0.778 | rho: +0.338 +0.635 +0.532 +0.517 +0.543 +0.635
+iwildc rho(rlid) - rho(id_val_acc) = +0.092  95% CI (+0.030, +0.158)  -> SUPPORTED
+iwildc rho(gl) - rho(id_val_acc) = +0.084  95% CI (+0.031, +0.140)  -> SUPPORTED
+iwildc rho(gl2) - rho(id_val_acc) = +0.096  95% CI (+0.033, +0.161)  -> SUPPORTED
+iwildc rho(gate) - rho(id_val_acc) = +0.072  95% CI (-0.029, +0.177)  -> not significant

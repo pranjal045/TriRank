@@ -1,0 +1,9 @@
+#!/bin/bash
+#PBS -N x2_meta6
+#PBS -l select=1:ncpus=2:mem=24gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/x2_meta6.log
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+/usr/bin/time -v $HOME/.local/share/mamba/envs/ood/bin/python explore/meta6.py > $HOME/ace/results/x2_meta6.txt 2> $HOME/ace/logs/x2_meta6.time

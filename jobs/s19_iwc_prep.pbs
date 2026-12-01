@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N s19_iwc_prep
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s19_iwc_prep.log
+# CPU only: STREAM iWildCam-WILDS (12 GB tar.gz, never written to disk) from HF and build arrays. No GPU used.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES= HF_HUB_DISABLE_TELEMETRY=1
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+O=$HOME/ace/data/iwildcam_npz
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "s19_iwc_prep start (streaming)"
+for i in 1 2 3; do
+  [ -f $O/meta.json ] && break
+  $PY prep_iwildcam.py $O && break
+  step "s19_iwc_prep attempt $i FAILED, retrying"; sleep 60
+done
+ls -la $O; df -h /Data3 | tail -1
+[ -f $O/meta.json ] && step "s19_iwc_prep done" || step "s19_iwc_prep FAILED"

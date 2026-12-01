@@ -1,0 +1,28 @@
+#!/bin/bash
+#PBS -N s12a_vlcs_prep
+#PBS -l select=1:ncpus=4:mem=16gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s12a_vlcs_prep.log
+# CPU only: download VLCS (DomainBed Google Drive file) + build arrays. No GPU used.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+R=$HOME/ace/data/vlcs_raw; O=$HOME/ace/data/vlcs_npz
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+set -e
+step "s12a_vlcs_prep start download"
+mkdir -p $R
+$PY -c "import gdown" 2>/dev/null || $PY -m pip install -q gdown
+if [ ! -f $R/VLCS.tar.gz ]; then $PY -m gdown "https://drive.google.com/uc?id=1skwblH1_okBwxWxmRsp9_qi15hyPpxg8" -O $R/VLCS.tar.gz; fi
+ls -la $R
+$PY - <<PYEOF
+import tarfile
+with tarfile.open("$R/VLCS.tar.gz") as t: t.extractall("$R", filter="data")
+PYEOF
+find $R -maxdepth 3 -type d | head -40
+step "s12a_vlcs_prep start prep"
+$PY prep_vlcs.py $R $O
+ls -la $O
+rm -f $R/VLCS.tar.gz
+step "s12a_vlcs_prep done"

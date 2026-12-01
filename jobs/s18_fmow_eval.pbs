@@ -1,0 +1,18 @@
+#!/bin/bash
+#PBS -N s18_fmow_eval
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s18_fmow_eval.log
+# CPU only: the ONE evaluation of frozen CSB-2 on FMoW. Refuses unless 160/160 trained + analysed.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; R=$HOME/ace/results; O=$R/phase4_fmow_test.txt
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+n() { ls $R/$1 2>/dev/null | grep -c ^fmow__; }
+if [ $(n train) -lt 160 ] || [ $(n metrics4) -lt 160 ] || [ $(n metrics5) -lt 160 ]; then
+  step "s18_fmow_eval REFUSED: train=$(n train) m4=$(n metrics4) m5=$(n metrics5)"; exit 0; fi
+step "s18_fmow_eval start"
+sha256sum tools/eval_p4.py tools/eval_p3.py analyze5.py > $O
+BASE=$R/train $PY tools/eval_p4.py fmow 4 40 >> $O 2>&1
+step "s18_fmow_eval done"

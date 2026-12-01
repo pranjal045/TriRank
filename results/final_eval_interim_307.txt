@@ -1,0 +1,58 @@
+~/ace/code/eval_corr.py:114: RuntimeWarning: Mean of empty slice
+  tau=np.nanmean(list(tau_t.values())), partial=np.nanmean(list(part_t.values())),
+307 learners; per target: {'Art': 80, 'Clipart': 80, 'Product': 80, 'Real World': 67}
+### OfficeHome, all 4 targets (320 learners)
+
+| Metric | data | Art | Clipart | Product | Real World | **Mean ρ** | Mean τ | within-arch ρ | partial ρ (given ID acc) |
+|---|---|---|---|---|---|---|---|---|---|
+| ID val accuracy | source | 0.902 | 0.908 | 0.970 | 0.945 | **0.931** | 0.805 | 0.843 | nan |
+| Train accuracy | source | 0.687 | 0.754 | 0.825 | 0.813 | **0.770** | 0.604 | 0.660 | -0.557 |
+| CKA (cross-domain) | source | 0.764 | 0.807 | 0.800 | 0.755 | **0.782** | 0.592 | 0.799 | 0.305 |
+| SVCCA | source | 0.103 | -0.028 | 0.050 | 0.246 | **0.093** | 0.060 | 0.106 | -0.122 |
+| RSA | source | 0.054 | -0.069 | 0.234 | 0.607 | **0.206** | 0.147 | 0.153 | -0.135 |
+| MMD alignment | source | 0.316 | 0.731 | 0.555 | 0.560 | **0.541** | 0.390 | 0.138 | 0.404 |
+| -Gradient norm | source | 0.542 | 0.617 | 0.529 | 0.423 | **0.528** | 0.376 | 0.633 | 0.282 |
+| -Fisher trace | source | 0.529 | 0.611 | 0.516 | 0.409 | **0.516** | 0.366 | 0.628 | 0.278 |
+| ACE-CAS (Jaccard kernel) | source | -0.443 | -0.241 | -0.255 | -0.102 | **-0.260** | -0.111 | 0.280 | -0.516 |
+| ACE-CAS (weighted kernel) | source | -0.109 | -0.013 | -0.038 | -0.042 | **-0.050** | -0.031 | 0.044 | -0.426 |
+| ACE-CAS (random-walk kernel) | source | 0.730 | 0.826 | 0.836 | 0.771 | **0.791** | 0.615 | 0.346 | 0.170 |
+| ACE 1-CAS-H (weighted) | source | 0.070 | 0.187 | 0.268 | 0.198 | **0.181** | 0.129 | 0.211 | -0.420 |
+| Soft-CAS (dense AtP circuits) | source | -0.800 | -0.500 | -0.492 | -0.525 | **-0.579** | -0.409 | -0.210 | -0.216 |
+| Circuit self-sufficiency | source | 0.164 | 0.513 | 0.561 | 0.635 | **0.468** | 0.362 | 0.822 | -0.293 |
+| CTA ratio (pure transfer) | source | 0.619 | 0.489 | 0.710 | 0.529 | **0.587** | 0.420 | 0.094 | 0.303 |
+| CTA (class-union circuits) | source | 0.249 | 0.552 | 0.622 | 0.682 | **0.526** | 0.405 | 0.830 | -0.269 |
+| CTA (global circuits) | source | 0.513 | 0.362 | 0.539 | 0.449 | **0.466** | 0.334 | 0.447 | -0.049 |
+| CTA-min (worst pair) | source | 0.381 | 0.710 | 0.589 | 0.709 | **0.597** | 0.465 | 0.801 | -0.343 |
+| Worst-domain val acc | source | 0.840 | 0.909 | 0.874 | 0.884 | **0.877** | 0.730 | 0.787 | -0.397 |
+| Domain-swap invariance | source | 0.586 | 0.876 | 0.796 | 0.793 | **0.763** | 0.579 | 0.097 | 0.512 |
+| ID acc x DSI | source | 0.911 | 0.948 | 0.964 | 0.954 | **0.944** | 0.814 | 0.575 | 0.567 |
+| -Circuit size @90% faithful | source | -0.005 | 0.418 | 0.219 | 0.334 | **0.241** | 0.186 | 0.585 | -0.060 |
+| Circuit transfer factor I (tau=.9) | source | 0.375 | 0.357 | 0.443 | 0.439 | **0.403** | 0.277 | 0.085 | 0.290 |
+| CTA-F (tau=.8) | source | 0.890 | 0.876 | 0.959 | 0.902 | **0.907** | 0.769 | 0.612 | 0.264 |
+| CTA-F (tau=.9) | source | 0.882 | 0.890 | 0.966 | 0.956 | **0.924** | 0.791 | 0.727 | 0.383 |
+| CTA-F (tau=.95) | source | 0.909 | 0.913 | 0.974 | 0.950 | **0.937** | 0.809 | 0.777 | 0.315 |
+| CTA-F worst-domain (tau=.9) | source | 0.824 | 0.908 | 0.880 | 0.916 | **0.882** | 0.738 | 0.760 | -0.081 |
+| Style-probe accuracy (control) | source | 0.927 | 0.944 | 0.950 | 0.938 | **0.940** | 0.828 | 0.882 | 0.335 |
+| CTA-P: circuit acc on style probes | source | 0.863 | 0.896 | 0.944 | 0.926 | **0.907** | 0.769 | 0.776 | 0.278 |
+| CTA-P relative | source | 0.604 | 0.380 | 0.486 | 0.419 | **0.472** | 0.341 | 0.310 | 0.258 |
+| ATC (uses unlabeled target) | target | 0.950 | 0.739 | 0.972 | 0.936 | **0.900** | 0.766 | 0.540 | 0.470 |
+| DoC (uses unlabeled target) | target | 0.943 | 0.794 | 0.984 | 0.966 | **0.922** | 0.803 | 0.627 | 0.497 |
+
+== H1 (Product + Real World) ==
+H1     rho(dsi_acc) - rho(id_val_acc) = +0.001  95% CI (-0.019, +0.022)  -> not significant
+H1     rho(dsi_acc) - rho(cka) = +0.182  95% CI (+0.122, +0.265)  -> SUPPORTED
+H1 overall: NOT SUPPORTED (needs both CIs > 0)
+
+== H3 (all four targets) ==
+H3     rho(ctap) - rho(id_val_acc) = -0.024  95% CI (-0.048, -0.003)  -> REVERSED
+H3     rho(ctap) - rho(probe_acc) = -0.032  95% CI (-0.054, -0.016)  -> REVERSED
+H3     rho(ctap) - rho(cka) = +0.126  95% CI (+0.077, +0.181)  -> SUPPORTED
+H3 overall: NOT SUPPORTED
+
+== Exploratory ==
+expl   rho(probe_acc) - rho(id_val_acc) = +0.008  95% CI (-0.005, +0.023)  -> not significant
+expl   rho(probe_acc) - rho(cka) = +0.158  95% CI (+0.114, +0.213)  -> SUPPORTED
+expl   rho(dsi_acc) - rho(id_val_acc) = +0.013  95% CI (-0.003, +0.030)  -> not significant
+expl   rho(probe_acc) - rho(atc_ref) = +0.040  95% CI (+0.011, +0.073)  -> SUPPORTED
+expl   rho(probe_acc) - rho(doc_ref) = +0.018  95% CI (-0.006, +0.042)  -> not significant
+expl   rho(ctaf_t0.9) - rho(id_val_acc) = -0.008  95% CI (-0.027, +0.010)  -> not significant

@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N s6_probe_oh
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=10:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s6_probe_oh.log
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+echo "$(date "+%F %T") s6_probe_oh start analyze3 officehome" >> $HOME/ace/logs/progress.txt
+for S in 0 1; do $PY analyze3.py --dataset officehome --shard $S --nshards 2 >> $HOME/ace/logs/s6_probe_oh.an$S 2>&1 & done; wait
+echo "$(date "+%F %T") s6_probe_oh done" >> $HOME/ace/logs/progress.txt

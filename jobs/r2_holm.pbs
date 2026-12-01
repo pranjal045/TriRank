@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N r2_holm
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/r2_holm.log
+# CPU only: Holm over fresh tests.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r2_holm start"
+sha256sum explore/review2_holm.py > $HOME/ace/results/r2_holm.txt
+$PY explore/review2_holm.py >> $HOME/ace/results/r2_holm.txt 2>&1
+step "r2_holm done2"

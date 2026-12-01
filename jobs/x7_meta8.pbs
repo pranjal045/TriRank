@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N x7_meta8
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/x7_meta8.log
+# CPU only: Phase 5 pre-registered selection on the 5 seen datasets.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "x7_meta8 start"
+sha256sum explore/meta8.py > $HOME/ace/results/x7_meta8.txt
+$PY explore/meta8.py >> $HOME/ace/results/x7_meta8.txt 2>&1
+step "x7_meta8 done"

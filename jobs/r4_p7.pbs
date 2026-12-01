@@ -1,0 +1,18 @@
+#!/bin/bash
+#PBS -N r4_p7
+#PBS -l select=1:ncpus=2:mem=12gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/r4_p7.log
+# CPU only: Phase 7 analysis (frozen GL2 on all datasets with complete LOSO) + pass-2 analyses. Env: TAG.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; O=$HOME/ace/results/r4_p7_${TAG}.txt
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r4_p7 $TAG start"
+sha256sum explore/review4.py explore/review3.py explore/review1.py tools/eval_p6.py > $O
+DSL="iwildcam terra iwildcam2 pacs camelyon officehome domainnet fmow"
+$PY explore/review4.py $DSL >> $O 2>&1
+$PY explore/review3.py $DSL >> $O 2>&1
+$PY explore/review1.py $DSL >> $O 2>&1
+step "r4_p7 $TAG done"

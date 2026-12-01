@@ -1,0 +1,19 @@
+48856431955b90d713ea5126a99017d3c08c8f125203e9c21597c06b580546f6  explore/meta10.py
+
+######## iwildcam: 160 learners, 160 with complete LOSO (3 folds)
+per-target rho:
+  C120         id_val_acc=+0.766 csb2=+0.747 rt_loso=+0.812 rt_min=+0.758 rt_gap=-0.114 rt_idv=+0.759 rt_plus_id=+0.836 id_plus_gap=+0.628 rt_plus_csb2=+0.819
+  C2           id_val_acc=+0.714 csb2=+0.716 rt_loso=+0.660 rt_min=+0.791 rt_gap=-0.335 rt_idv=+0.699 rt_plus_id=+0.702 id_plus_gap=+0.558 rt_plus_csb2=+0.710
+  C26          id_val_acc=+0.776 csb2=+0.771 rt_loso=+0.737 rt_min=+0.598 rt_gap=-0.416 rt_idv=+0.787 rt_plus_id=+0.892 id_plus_gap=+0.514 rt_plus_csb2=+0.887
+  C54          id_val_acc=+0.338 csb2=+0.406 rt_loso=+0.635 rt_min=+0.694 rt_gap=-0.175 rt_idv=+0.502 rt_plus_id=+0.532 id_plus_gap=+0.406 rt_plus_csb2=+0.560
+mean:       id_val_acc=+0.648 csb2=+0.660 rt_loso=+0.711 rt_min=+0.710 rt_gap=-0.260 rt_idv=+0.687 rt_plus_id=+0.741 id_plus_gap=+0.526 rt_plus_csb2=+0.744
+iwildc rho(csb2) - rho(id_val_acc) = +0.011  95% CI (-0.020, +0.046)  -> not significant
+iwildc rho(rt_loso) - rho(id_val_acc) = +0.063  95% CI (-0.060, +0.181)  -> not significant
+iwildc rho(rt_min) - rho(id_val_acc) = +0.062  95% CI (-0.056, +0.172)  -> not significant
+iwildc rho(rt_gap) - rho(id_val_acc) = -0.908  95% CI (-1.156, -0.634)  -> REVERSED
+iwildc rho(rt_idv) - rho(id_val_acc) = +0.038  95% CI (-0.007, +0.084)  -> not significant
+iwildc rho(rt_plus_id) - rho(id_val_acc) = +0.092  95% CI (+0.030, +0.158)  -> SUPPORTED
+iwildc rho(id_plus_gap) - rho(id_val_acc) = -0.122  95% CI (-0.306, +0.060)  -> not significant
+iwildc rho(rt_plus_csb2) - rho(id_val_acc) = +0.096  95% CI (+0.033, +0.164)  -> SUPPORTED
+iwildc rho(rt_loso) - rho(csb2) = +0.051  95% CI (-0.068, +0.166)  -> not significant
+iwildc rho(rt_plus_id) - rho(csb2) = +0.081  95% CI (+0.016, +0.147)  -> SUPPORTED

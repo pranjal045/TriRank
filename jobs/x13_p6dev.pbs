@@ -1,0 +1,16 @@
+#!/bin/bash
+#PBS -N x13_p6dev
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/x13_p6dev.log
+# CPU only: sanity run of tools/eval_p6.py on SEEN iWildCam and Terra (dev), before freezing its hash.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; R=$HOME/ace/results; O=$R/phase6_dev_seen.txt
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "x13_p6dev start"
+sha256sum tools/eval_p6.py > $O
+for DS in iwildcam terra; do echo "#### $DS" >> $O; BASE=$R/train $PY tools/eval_p6.py $DS 4 40 >> $O 2>&1; done
+echo "#### refusal check (wrong n)" >> $O; BASE=$R/train $PY tools/eval_p6.py iwildcam 4 41 >> $O 2>&1
+step "x13_p6dev done"

@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N s15_cam_eval
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s15_cam_eval.log
+# CPU: the ONE pre-registered evaluation of frozen SBA-3 on Camelyon17 (fresh test set).
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "s15_cam_eval start"
+sha256sum tools/eval_p3.py analyze5.py > $HOME/ace/results/phase3_camelyon_test.txt
+BASE=$HOME/ace/results/train $PY tools/eval_p3.py camelyon >> $HOME/ace/results/phase3_camelyon_test.txt 2> $HOME/ace/logs/s15_cam_eval.ev
+step "s15_cam_eval done"

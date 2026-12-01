@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N s7_a4_pacs
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s7_a4_pacs.log
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+L=$HOME/ace/logs/s7_a4_pacs
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "s7_a4_pacs start smoke (vit_base x2)"
+$PY analyze4.py --dataset pacs --filter __vit_base__ --limit 2 > $L.an0 2>&1
+step "s7_a4_pacs start full pacs"
+$PY analyze4.py --dataset pacs >> $L.an0 2>&1
+step "s7_a4_pacs done"

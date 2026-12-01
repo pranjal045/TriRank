@@ -1,0 +1,14 @@
+#!/bin/bash
+#PBS -N d1_preds
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=48:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/d1_preds.log
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "d1_preds start"
+for D in pacs officehome terra iwildcam camelyon iwildcam2 fmow domainnet; do $PY tools/dump_preds.py --dataset $D; done
+step "d1_preds done"

@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N s11c_terra_fix
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=30:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s11c_terra_fix.log
+# Fix-up for s11b: its 2 parallel workers were killed when PBS summed their shared mmap pages past 32 GB (cluster max).
+# One worker here (single process, ~5 GB mapped + own memory); train.py skips learners that already exist.
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+L=$HOME/ace/logs/s11c_terra_fix
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "s11c_terra_fix start train (missing learners, 1 worker)"
+$PY train.py --dataset terra --targets L100 L38 L43 L46 --epochs 12 --regs none --archs resnet18 resnet50 vit_base vit_clip deit_small mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny >> $L.tr 2>&1
+step "s11c_terra_fix start analyze4 terra"
+$PY analyze4.py --dataset terra --probes > $L.an0 2>&1
+step "s11c_terra_fix start eval (frozen PSE-4c)"
+BASE=$HOME/ace/results/train $PY tools/eval_pse.py terra pse4c > $HOME/ace/results/phase2_terra_test.txt 2> $L.ev
+step "s11c_terra_fix done"

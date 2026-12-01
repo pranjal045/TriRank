@@ -1,0 +1,41 @@
+officehome 320 learners {'Art': 80, 'Clipart': 80, 'Product': 80, 'Real World': 80}
+mean rho / per-target:
+  pse4c        0.960  0.960 0.960 0.966 0.955
+  s2           0.947  0.955 0.937 0.951 0.946
+  id_val_acc   0.931  0.902 0.908 0.970 0.944
+  probe_acc    0.936  0.927 0.944 0.950 0.921
+  loso_ncm     0.945  0.942 0.921 0.963 0.954
+  stamp        0.942  0.922 0.917 0.972 0.955
+  xstamp       0.944  0.921 0.909 0.983 0.962
+  ccka         0.832  0.835 0.820 0.797 0.874
+  dom_inv      -0.510  -0.591 -0.489 -0.412 -0.549
+  cka          0.789  0.764 0.807 0.800 0.786
+  atc_ref      0.901  0.950 0.739 0.972 0.940
+  doc_ref      0.923  0.943 0.794 0.984 0.972
+== pse4c ==
+office rho(pse4c) - rho(id_val_acc) = +0.029  95% CI (+0.010, +0.052)  -> SUPPORTED
+office rho(pse4c) - rho(probe_acc) = +0.025  95% CI (+0.007, +0.044)  -> SUPPORTED
+office rho(pse4c) - rho(loso_ncm) = +0.015  95% CI (-0.000, +0.034)  -> not significant
+office rho(pse4c) - rho(stamp) = +0.019  95% CI (+0.002, +0.038)  -> SUPPORTED
+office rho(pse4c) - rho(xstamp) = +0.017  95% CI (-0.001, +0.037)  -> not significant
+office rho(pse4c) - rho(ccka) = +0.129  95% CI (+0.089, +0.182)  -> SUPPORTED
+office rho(pse4c) - rho(dom_inv) = +1.471  95% CI (+1.360, +1.554)  -> SUPPORTED
+office rho(pse4c) - rho(cka) = +0.171  95% CI (+0.134, +0.218)  -> SUPPORTED
+office rho(pse4c) - rho(atc_ref) = +0.060  95% CI (+0.034, +0.093)  -> SUPPORTED
+office rho(pse4c) - rho(doc_ref) = +0.037  95% CI (+0.014, +0.064)  -> SUPPORTED
+== s2 ==
+office rho(s2) - rho(id_val_acc) = +0.016  95% CI (-0.009, +0.042)  -> not significant
+office rho(s2) - rho(probe_acc) = +0.011  95% CI (-0.011, +0.035)  -> not significant
+office rho(s2) - rho(loso_ncm) = +0.002  95% CI (-0.017, +0.020)  -> not significant
+office rho(s2) - rho(stamp) = +0.005  95% CI (-0.017, +0.028)  -> not significant
+office rho(s2) - rho(xstamp) = +0.003  95% CI (-0.019, +0.025)  -> not significant
+office rho(s2) - rho(ccka) = +0.115  95% CI (+0.080, +0.164)  -> SUPPORTED
+office rho(s2) - rho(dom_inv) = +1.457  95% CI (+1.344, +1.543)  -> SUPPORTED
+office rho(s2) - rho(cka) = +0.158  95% CI (+0.121, +0.204)  -> SUPPORTED
+office rho(s2) - rho(atc_ref) = +0.046  95% CI (+0.020, +0.079)  -> SUPPORTED
+office rho(s2) - rho(doc_ref) = +0.024  95% CI (-0.002, +0.050)  -> not significant
+S1:
+S1     rho(ccka) - rho(id_val_acc) = -0.099  95% CI (-0.156, -0.053)  -> REVERSED
+exploratory vs Phase-1 best:
+expl   rho(pse4c) - rho(dsi_acc) = +0.018  95% CI (+0.005, +0.035)  -> SUPPORTED
+pse4c within-arch rho 0.869

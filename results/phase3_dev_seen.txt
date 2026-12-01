@@ -1,0 +1,112 @@
+pacs 384 learners {'art_painting': 96, 'cartoon': 96, 'photo': 96, 'sketch': 96}
+  art_painting: weights fda_b05=0.89 bat=0.94 bat_lowcon=0.94
+  cartoon: weights fda_b05=0.67 bat=0.84 bat_lowcon=0.80
+  photo: weights fda_b05=0.92 bat=0.93 bat_lowcon=0.94
+  sketch: weights fda_b05=0.91 bat=0.95 bat_lowcon=0.93
+mean rho / per-target:
+  sba3         0.715  0.863 0.805 0.789 0.404
+  id_val_acc   0.651  0.718 0.724 0.748 0.414
+  pse4c        0.745  0.846 0.804 0.800 0.530
+  stamp        0.607  0.670 0.632 0.720 0.407
+  xstamp       0.613  0.699 0.665 0.715 0.374
+  probe_acc    0.739  0.711 0.760 0.761 0.726
+  loso_ncm     0.664  0.753 0.712 0.759 0.431
+  bat          0.730  0.849 0.846 0.826 0.398
+  fda_b05      0.605  0.805 0.465 0.691 0.460
+  ccka         0.757  0.876 0.876 0.799 0.476
+  atc_ref      0.443  0.644 0.077 0.690 0.362
+  doc_ref      0.621  0.761 0.490 0.682 0.552
+== sba3 ==
+pacs   rho(sba3) - rho(id_val_acc) = +0.064  95% CI (+0.035, +0.096)  -> SUPPORTED
+pacs   rho(sba3) - rho(pse4c) = -0.030  95% CI (-0.050, -0.008)  -> REVERSED
+pacs   rho(sba3) - rho(stamp) = +0.108  95% CI (+0.075, +0.145)  -> SUPPORTED
+pacs   rho(sba3) - rho(xstamp) = +0.102  95% CI (+0.069, +0.139)  -> SUPPORTED
+pacs   rho(sba3) - rho(probe_acc) = -0.024  95% CI (-0.065, +0.018)  -> not significant
+pacs   rho(sba3) - rho(loso_ncm) = +0.051  95% CI (+0.018, +0.087)  -> SUPPORTED
+pacs   rho(sba3) - rho(bat) = -0.015  95% CI (-0.031, +0.001)  -> not significant
+pacs   rho(sba3) - rho(fda_b05) = +0.110  95% CI (+0.065, +0.156)  -> SUPPORTED
+pacs   rho(sba3) - rho(ccka) = -0.042  95% CI (-0.077, -0.010)  -> REVERSED
+pacs   rho(sba3) - rho(atc_ref) = +0.272  95% CI (+0.194, +0.360)  -> SUPPORTED
+pacs   rho(sba3) - rho(doc_ref) = +0.094  95% CI (+0.030, +0.157)  -> SUPPORTED
+officehome 320 learners {'Art': 80, 'Clipart': 80, 'Product': 80, 'Real World': 80}
+  Art: weights fda_b05=0.91 bat=0.95 bat_lowcon=0.91
+  Clipart: weights fda_b05=0.92 bat=0.96 bat_lowcon=0.94
+  Product: weights fda_b05=0.94 bat=0.97 bat_lowcon=0.95
+  Real World: weights fda_b05=0.92 bat=0.96 bat_lowcon=0.93
+mean rho / per-target:
+  sba3         0.974  0.971 0.962 0.986 0.977
+  id_val_acc   0.931  0.902 0.908 0.970 0.944
+  pse4c        0.960  0.960 0.960 0.966 0.955
+  stamp        0.942  0.922 0.917 0.972 0.955
+  xstamp       0.944  0.921 0.909 0.983 0.962
+  probe_acc    0.936  0.927 0.944 0.950 0.921
+  loso_ncm     0.945  0.942 0.921 0.963 0.954
+  bat          0.965  0.963 0.944 0.982 0.972
+  fda_b05      0.945  0.929 0.967 0.957 0.926
+  ccka         0.832  0.835 0.820 0.797 0.874
+  atc_ref      0.901  0.950 0.739 0.972 0.940
+  doc_ref      0.923  0.943 0.794 0.984 0.972
+== sba3 ==
+office rho(sba3) - rho(id_val_acc) = +0.043  95% CI (+0.028, +0.065)  -> SUPPORTED
+office rho(sba3) - rho(pse4c) = +0.014  95% CI (+0.006, +0.024)  -> SUPPORTED
+office rho(sba3) - rho(stamp) = +0.033  95% CI (+0.020, +0.050)  -> SUPPORTED
+office rho(sba3) - rho(xstamp) = +0.031  95% CI (+0.017, +0.049)  -> SUPPORTED
+office rho(sba3) - rho(probe_acc) = +0.039  95% CI (+0.023, +0.059)  -> SUPPORTED
+office rho(sba3) - rho(loso_ncm) = +0.029  95% CI (+0.015, +0.048)  -> SUPPORTED
+office rho(sba3) - rho(bat) = +0.009  95% CI (+0.004, +0.016)  -> SUPPORTED
+office rho(sba3) - rho(fda_b05) = +0.029  95% CI (+0.020, +0.044)  -> SUPPORTED
+office rho(sba3) - rho(ccka) = +0.143  95% CI (+0.104, +0.197)  -> SUPPORTED
+office rho(sba3) - rho(atc_ref) = +0.074  95% CI (+0.048, +0.106)  -> SUPPORTED
+office rho(sba3) - rho(doc_ref) = +0.051  95% CI (+0.031, +0.076)  -> SUPPORTED
+domainnet 160 learners {'clipart': 40, 'painting': 40, 'real': 40, 'sketch': 40}
+  clipart: weights fda_b05=0.96 bat=0.98 bat_lowcon=0.96
+  painting: weights fda_b05=0.97 bat=0.98 bat_lowcon=0.97
+  real: weights fda_b05=0.98 bat=0.98 bat_lowcon=0.97
+  sketch: weights fda_b05=0.96 bat=0.98 bat_lowcon=0.96
+mean rho / per-target:
+  sba3         0.980  0.974 0.973 0.985 0.987
+  id_val_acc   0.970  0.983 0.935 0.981 0.979
+  pse4c        0.965  0.964 0.969 0.951 0.974
+  stamp        0.971  0.981 0.943 0.966 0.995
+  xstamp       0.975  0.977 0.955 0.974 0.993
+  probe_acc    0.972  0.994 0.942 0.970 0.985
+  loso_ncm     0.944  0.913 0.968 0.939 0.954
+  bat          0.980  0.982 0.967 0.984 0.987
+  fda_b05      0.972  0.973 0.964 0.969 0.984
+  ccka         0.774  0.764 0.759 0.747 0.824
+== sba3 ==
+domain rho(sba3) - rho(id_val_acc) = +0.010  95% CI (-0.003, +0.029)  -> not significant
+domain rho(sba3) - rho(pse4c) = +0.015  95% CI (+0.004, +0.033)  -> SUPPORTED
+domain rho(sba3) - rho(stamp) = +0.009  95% CI (-0.004, +0.024)  -> not significant
+domain rho(sba3) - rho(xstamp) = +0.005  95% CI (-0.006, +0.018)  -> not significant
+domain rho(sba3) - rho(probe_acc) = +0.007  95% CI (-0.006, +0.024)  -> not significant
+domain rho(sba3) - rho(loso_ncm) = +0.036  95% CI (+0.019, +0.065)  -> SUPPORTED
+domain rho(sba3) - rho(bat) = -0.000  95% CI (-0.007, +0.006)  -> not significant
+domain rho(sba3) - rho(fda_b05) = +0.008  95% CI (-0.003, +0.023)  -> not significant
+domain rho(sba3) - rho(ccka) = +0.206  95% CI (+0.137, +0.305)  -> SUPPORTED
+terra 160 learners {'L100': 40, 'L38': 40, 'L43': 40, 'L46': 40}
+  L100: weights fda_b05=0.90 bat=0.91 bat_lowcon=0.93
+  L38: weights fda_b05=0.86 bat=0.92 bat_lowcon=0.92
+  L43: weights fda_b05=0.90 bat=0.93 bat_lowcon=0.93
+  L46: weights fda_b05=0.89 bat=0.93 bat_lowcon=0.93
+mean rho / per-target:
+  sba3         0.779  0.944 0.361 0.964 0.845
+  id_val_acc   0.760  0.950 0.322 0.961 0.807
+  pse4c        0.731  0.916 0.285 0.947 0.776
+  stamp        0.791  0.935 0.463 0.919 0.848
+  xstamp       0.752  0.896 0.488 0.864 0.760
+  probe_acc    0.561  0.685 0.084 0.791 0.683
+  loso_ncm     0.560  0.723 0.176 0.698 0.644
+  bat          0.760  0.910 0.320 0.965 0.844
+  fda_b05      0.744  0.933 0.378 0.902 0.765
+  ccka         0.199  0.182 0.205 0.226 0.182
+== sba3 ==
+terra  rho(sba3) - rho(id_val_acc) = +0.019  95% CI (-0.006, +0.044)  -> not significant
+terra  rho(sba3) - rho(pse4c) = +0.048  95% CI (+0.001, +0.098)  -> SUPPORTED
+terra  rho(sba3) - rho(stamp) = -0.012  95% CI (-0.086, +0.057)  -> not significant
+terra  rho(sba3) - rho(xstamp) = +0.027  95% CI (-0.059, +0.120)  -> not significant
+terra  rho(sba3) - rho(probe_acc) = +0.218  95% CI (+0.122, +0.318)  -> SUPPORTED
+terra  rho(sba3) - rho(loso_ncm) = +0.218  95% CI (+0.115, +0.330)  -> SUPPORTED
+terra  rho(sba3) - rho(bat) = +0.019  95% CI (-0.010, +0.049)  -> not significant
+terra  rho(sba3) - rho(fda_b05) = +0.034  95% CI (-0.002, +0.077)  -> not significant
+terra  rho(sba3) - rho(ccka) = +0.580  95% CI (+0.404, +0.763)  -> SUPPORTED

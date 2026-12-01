@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N x8_p5dev
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/x8_p5dev.log
+# CPU only: check eval_p5.py (wrapper around frozen eval_p4.py) on seen data, incl. the guard.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; R=$HOME/ace/results; O=$R/phase5_dev_seen.txt
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "x8_p5dev start"; sha256sum tools/eval_p4.py tools/eval_p5.py > $O
+BASE=$R/train $PY tools/eval_p5.py camelyon 5 40 >> $O 2>&1
+echo "--- guard test (expect REFUSED):" >> $O; BASE=$R/train $PY tools/eval_p5.py camelyon 5 41 >> $O 2>&1
+step "x8_p5dev done"

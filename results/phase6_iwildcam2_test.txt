@@ -1,0 +1,18 @@
+6e9c85458aa47b3e91b8b44c2007e6cc3f2656fff6056e1f7a84a0823249eed4  tools/eval_p6.py
+5197949e036cf36075d09c8507112ee795182b763e0b051234d98fe12fd9db2d  tools/eval_p4.py
+be375d8cc0f248145a461527f684a4c14c1586bd45a7fe3c4b15850dd54756fa  tools/eval_p3.py
+88cfa5283de1d8ba5758a8d39275ce8a1b2a72b9c329cc6a90f746a6168b4415  analyze5.py
+cf221a359b456ccb30591e75a7ba049377808d55ce68c699f91a9bffc63bf072  prep_iwildcam2.py
+C230         rID 0.581 rL 0.688 w 0.458 | rho gl2 +0.701  ID +0.543  rlid +0.686  csb2 +0.637
+C255         rID 0.517 rL 0.505 w 0.506 | rho gl2 +0.820  ID +0.776  rlid +0.812  csb2 +0.699
+C296         rID 0.510 rL 0.543 w 0.484 | rho gl2 +0.594  ID +0.476  rlid +0.595  csb2 +0.595
+C307         rID 0.611 rL 0.796 w 0.434 | rho gl2 +0.692  ID +0.505  rlid +0.683  csb2 +0.562
+
+== PRIMARY ==
+prim   rho(gl2) - rho(id_val_acc) = +0.126  95% CI (+0.062, +0.194)  -> SUPPORTED
+
+== secondary ==
+csb2   rho(gl2) - rho(csb2) = +0.078  95% CI (+0.011, +0.145)  -> SUPPORTED
+rlid   rho(rlid) - rho(id_val_acc) = +0.119  95% CI (+0.055, +0.183)  -> SUPPORTED
+hard targets: ['C230', 'C255', 'C296', 'C307']
+hard   rho(gl2) - rho(id_val_acc) = +0.126  95% CI (+0.062, +0.194)  -> SUPPORTED

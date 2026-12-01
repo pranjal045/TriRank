@@ -1,0 +1,30 @@
+#!/bin/bash
+#PBS -N s11a_terra_prep
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=05:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s11a_terra_prep.log
+# CPU only: download (LILA GCS mirror) + DomainBed-style TerraIncognita construction. No GPU used.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+R=$HOME/ace/data/terra_raw; O=$HOME/ace/data/terra_npz
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+set -e
+step "s11a_terra_prep start download"
+mkdir -p $R
+$PY - <<PYEOF
+import urllib.request, shutil, os, time
+B="https://storage.googleapis.com/public-datasets-lila/caltechcameratraps/"
+for f in ["labels/caltech_camera_traps.json.zip", "eccv_18_all_images_sm.tar.gz"]:
+    out=os.path.join("$R", f.split("/")[-1])
+    if os.path.exists(out): print("have", out, flush=True); continue
+    t=time.time()
+    with urllib.request.urlopen(B+f, timeout=120) as r, open(out+".part","wb") as o: shutil.copyfileobj(r,o,1<<22)
+    os.rename(out+".part", out); print("downloaded", out, os.path.getsize(out), round(time.time()-t), "s", flush=True)
+PYEOF
+step "s11a_terra_prep start prep"
+$PY prep_terra.py $R $O
+ls -la $O
+rm -f $R/eccv_18_all_images_sm.tar.gz   # re-downloadable; keep only the prepared arrays
+step "s11a_terra_prep done"

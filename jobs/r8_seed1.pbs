@@ -1,0 +1,36 @@
+#!/bin/bash
+#PBS -N r8_seed1
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=40:00:00
+#PBS -j oe
+# Reviewer round (R1): seed-1 replicate of a Phase 8 fresh set: base pool + LOSO folds with --seeds 1 (same recipe:
+# 12 epochs, reg none, 10 archs x 4 objs), then seed-1 predictions (base learners, full softmax) -> results/preds_s1.
+# Variables (qsub -v): DS, DOMS, TGTS, NP (pool size), NL (LOSO size).
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+D=$HOME/ace/data; R=$HOME/ace/results; L=$HOME/ace/logs/r8_seed1_$DS
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+ARCHS="resnet18 resnet50 vit_base vit_clip deit_small mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny"
+step "r8_seed1 $DS start"
+np() { ls $R/train | grep "^${DS}__" | grep -c "__s1.json"; }
+nl() { ls $R/train | grep "^${DS}_x" | grep -c "__s1.json"; }
+for i in $(seq 1 60); do
+  [ $(np) -ge $NP ] && break
+  step "r8_seed1 $DS pool attempt $i ($(np)/$NP)"
+  $PY train.py --dataset $DS --targets $TGTS --epochs 12 --regs none --seeds 1 --archs $ARCHS >> $L.tr 2>&1; sleep 5
+done
+for i in $(seq 1 60); do
+  [ $(nl) -ge $NL ] && break
+  step "r8_seed1 $DS loso attempt $i ($(nl)/$NL)"
+  for T in $TGTS; do
+    V=${DS}_x${T}; [ -f $D/${V}_npz/meta.json ] || { step "r8_seed1 $DS missing view $V"; exit 1; }
+    SRC=$($PY -c "import json;print(\" \".join(json.load(open(\"$D/${V}_npz/meta.json\"))[\"domains\"]))")
+    $PY train.py --dataset $V --targets $SRC --epochs 12 --regs none --seeds 1 --archs $ARCHS >> $L.tr 2>&1
+  done
+  sleep 5
+done
+step "r8_seed1 $DS training finished pool=$(np) loso=$(nl)"
+for i in 1 2 3; do $PY tools/dump_preds.py --dataset $DS --seed 1 --base-only --full --outdir preds_s1 >> $L.dump 2>&1 && break; sleep 30; done
+step "r8_seed1 $DS done (preds $(ls $R/preds_s1 | grep -c ^${DS}__)/10; SANITY_FAIL $(grep -c SANITY_FAIL $L.dump))"

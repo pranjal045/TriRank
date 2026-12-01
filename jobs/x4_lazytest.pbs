@@ -1,0 +1,9 @@
+#!/bin/bash
+#PBS -N x4_lazytest
+#PBS -l select=1:ncpus=2:mem=16gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/x4_lazytest.log
+cd $HOME/ace/code_test
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+$HOME/.local/share/mamba/envs/ood/bin/python explore/test_lazy.py

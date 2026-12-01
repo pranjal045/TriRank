@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N s1_pacs
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=10:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s1_pacs.log
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+L=$HOME/ace/logs/s1_pacs
+step() { echo "$(date '+%F %T') $*" >> $HOME/ace/logs/progress.txt; }
+step "s1_pacs start analyze pacs/photo"
+for S in 0 1; do $PY analyze.py --dataset pacs  --filter "__photo__" --shard $S --nshards 2 >> $L.an$S 2>&1 & done; wait
+step "s1_pacs start analyze2 pacs/photo"
+for S in 0 1; do $PY analyze2.py --dataset pacs --filter "__photo__" --shard $S --nshards 2 >> $L.a2$S 2>&1 & done; wait
+step "s1_pacs start train pacs/sketch"
+$PY train.py --dataset pacs --targets sketch --archs resnet34 vit_base vit_clip --regs none dropout > $L.trA 2>&1 &
+$PY train.py --dataset pacs --targets sketch --archs efficientnet_b0 convnext_tiny deit_small --regs none dropout > $L.trB 2>&1 &
+wait
+step "s1_pacs start analyze pacs/sketch"
+for S in 0 1; do $PY analyze.py --dataset pacs  --filter "__sketch__" --shard $S --nshards 2 >> $L.an$S 2>&1 & done; wait
+step "s1_pacs start analyze2 pacs/sketch"
+for S in 0 1; do $PY analyze2.py --dataset pacs --filter "__sketch__" --shard $S --nshards 2 >> $L.a2$S 2>&1 & done; wait
+step "s1_pacs done"

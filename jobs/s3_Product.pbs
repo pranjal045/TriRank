@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N s3_Product
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=20:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s3_Product.log
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+L=$HOME/ace/logs/s3_Product
+step() { echo "$(date '+%F %T') $*" >> $HOME/ace/logs/progress.txt; }
+step "s3_Product start train officehome/Product"
+$PY train.py --dataset officehome --targets Product --archs resnet18 resnet50 vit_base vit_clip deit_small --regs none dropout > $L.trA 2>&1 &
+$PY train.py --dataset officehome --targets Product --archs mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny --regs none dropout > $L.trB 2>&1 &
+wait
+step "s3_Product start analyze officehome/Product"
+for S in 0 1; do $PY analyze.py --dataset officehome --K 60 --filter "__Product__" --shard $S --nshards 2 >> $L.an$S 2>&1 & done; wait
+step "s3_Product start analyze2 officehome/Product"
+for S in 0 1; do $PY analyze2.py --dataset officehome --filter "__Product__" --shard $S --nshards 2 >> $L.a2$S 2>&1 & done; wait
+step "s3_Product done"

@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N r8_cpu
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+# Reviewer round (Phase 8, POST HOC): one section of explore/review8.py. qsub -v SEC=<section>,DSETS="<datasets or empty>"
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r8_cpu $SEC start"
+$PY explore/review8.py $SEC $DSETS > $HOME/ace/results/review8_$SEC.txt 2>&1
+step "r8_cpu $SEC exit $?"

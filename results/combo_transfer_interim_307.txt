@@ -1,0 +1,21 @@
+## transfer pacs->officehome
+ID only                            mean=0.931 min=0.902 Art=0.902 Clipar=0.908 Produc=0.970 Real W=0.945
+ID+CKA (non-circuit)               mean=0.887 min=0.872 Art=0.872 Clipar=0.899 Produc=0.901 Real W=0.877
+All non-circuit                    mean=0.800 min=0.725 Art=0.725 Clipar=0.731 Produc=0.871 Real W=0.874
+ID+circuit invariance (I, DSI)     mean=0.932 min=0.890 Art=0.890 Clipar=0.932 Produc=0.960 Real W=0.945
+ID+circuit (I, DSI, CTA, size)     mean=0.848 min=0.715 Art=0.715 Clipar=0.874 Produc=0.903 Real W=0.900
+ID+CKA+circuit (I, DSI)            mean=0.926 min=0.911 Art=0.917 Clipar=0.931 Produc=0.944 Real W=0.911
+All non-circuit + circuit          mean=0.783 min=0.672 Art=0.672 Clipar=0.724 Produc=0.868 Real W=0.867
+## with ctap
+ID only                            mean=0.931 min=0.902 Art=0.902 Clipar=0.908 Produc=0.970 Real W=0.945
+ID+CKA (non-circuit)               mean=0.887 min=0.872 Art=0.872 Clipar=0.899 Produc=0.901 Real W=0.877
+All non-circuit                    mean=0.800 min=0.725 Art=0.725 Clipar=0.731 Produc=0.871 Real W=0.874
+ID+circuit invariance (I, DSI)     mean=0.932 min=0.890 Art=0.890 Clipar=0.932 Produc=0.960 Real W=0.945
+ID+circuit (I, DSI, CTA, size)     mean=0.848 min=0.715 Art=0.715 Clipar=0.874 Produc=0.903 Real W=0.900
+ID+CKA+circuit (I, DSI)            mean=0.926 min=0.911 Art=0.917 Clipar=0.931 Produc=0.944 Real W=0.911
+All non-circuit + circuit          mean=0.783 min=0.672 Art=0.672 Clipar=0.724 Produc=0.868 Real W=0.867
+ID+probe_acc (non-circuit)         mean=0.936 min=0.932 Art=0.932 Clipar=0.940 Produc=0.941 Real W=0.933
+ID+CTA-P (circuit)                 mean=0.921 min=0.875 Art=0.875 Clipar=0.921 Produc=0.954 Real W=0.935
+ID+CKA+CTA-P                       mean=0.866 min=0.842 Art=0.842 Clipar=0.880 Produc=0.889 Real W=0.851
+All non-circuit + probe_acc        mean=0.899 min=0.856 Art=0.885 Clipar=0.856 Produc=0.934 Real W=0.921
+All non-circuit + CTA-P            mean=0.838 min=0.763 Art=0.787 Clipar=0.763 Produc=0.917 Real W=0.884

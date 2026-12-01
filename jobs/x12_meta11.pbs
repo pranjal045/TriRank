@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N x12_meta11
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/x12_meta11.log
+# CPU only: Phase 6 LOSO-retrain score analysis reliability-gated LOSO, Terra+iWildCam.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "x12_meta11 start"
+sha256sum explore/meta11.py > $HOME/ace/results/x12_meta11.txt
+$PY explore/meta11.py terra iwildcam >> $HOME/ace/results/x12_meta11.txt 2>&1
+step "x12_meta11 done"

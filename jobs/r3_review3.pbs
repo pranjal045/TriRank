@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N r3_review3
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/r3_review3.log
+# CPU only: reviewer pass 2 analyses.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r3_review3 start"
+sha256sum explore/review3.py > $HOME/ace/results/r3_review3.txt
+$PY explore/review3.py iwildcam terra iwildcam2 >> $HOME/ace/results/r3_review3.txt 2>&1
+step "r3_review3 done"

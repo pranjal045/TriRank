@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N r5_seed
+#PBS -l select=1:ncpus=2:mem=12gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/r5_seed.log
+# CPU only: Phase 7 analysis (frozen GL2 on all datasets with complete LOSO) + pass-2 analyses. seed robustness (pass 3).
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; O=$HOME/ace/results/r5_seed.txt
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r5_seed start"
+$PY explore/review5_seed.py iwildcam2 > $O 2>&1
+DSL="iwildcam terra iwildcam2 pacs camelyon officehome domainnet fmow"
+step "r5_seed done"

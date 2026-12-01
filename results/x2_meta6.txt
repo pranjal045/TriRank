@@ -1,0 +1,99 @@
+{'pacs': 384, 'officehome': 320, 'domainnet': 160, 'terra': 160}
+
+== single scores ==
+id_val_acc                                     pacs 0.651 offic 0.931 domai 0.970 terra 0.760 | mean 0.828 worst-tgt 0.322  0.72 0.72 0.75 0.41 0.90 0.91 0.97 0.94 0.98 0.94 0.98 0.98 0.95 0.32 0.96 0.81
+bat                                            pacs 0.730 offic 0.965 domai 0.980 terra 0.760 | mean 0.859 worst-tgt 0.320  0.85 0.85 0.83 0.40 0.96 0.94 0.98 0.97 0.98 0.97 0.98 0.99 0.91 0.32 0.97 0.84
+bat_min                                        pacs 0.675 offic 0.824 domai 0.912 terra 0.135 | mean 0.637 worst-tgt -0.026  0.70 0.64 0.77 0.59 0.66 0.94 0.89 0.81 0.92 0.87 0.91 0.94 0.02 0.34 -0.03 0.21
+bat_rel                                        pacs 0.584 offic 0.821 domai 0.719 terra -0.218 | mean 0.477 worst-tgt -0.633  0.70 0.71 0.61 0.32 0.87 0.82 0.79 0.81 0.87 0.77 0.50 0.73 -0.63 0.12 -0.26 -0.10
+bat_clean                                      pacs 0.664 offic 0.931 domai 0.973 terra 0.756 | mean 0.831 worst-tgt 0.315  0.73 0.76 0.76 0.41 0.90 0.91 0.97 0.95 0.98 0.95 0.98 0.98 0.94 0.31 0.96 0.81
+bat_hue                                        pacs 0.717 offic 0.937 domai 0.978 terra 0.755 | mean 0.847 worst-tgt 0.346  0.83 0.79 0.80 0.44 0.91 0.94 0.96 0.94 0.98 0.96 0.99 0.99 0.91 0.35 0.94 0.83
+bat_desat                                      pacs 0.684 offic 0.943 domai 0.976 terra 0.745 | mean 0.837 worst-tgt 0.278  0.72 0.79 0.81 0.41 0.93 0.91 0.97 0.95 0.98 0.95 0.99 0.99 0.94 0.28 0.96 0.79
+bat_lowcon                                     pacs 0.725 offic 0.946 domai 0.965 terra 0.768 | mean 0.851 worst-tgt 0.300  0.89 0.90 0.81 0.30 0.95 0.89 0.97 0.98 0.94 0.98 0.99 0.95 0.93 0.33 0.96 0.85
+bat_dark                                       pacs 0.772 offic 0.949 domai 0.977 terra 0.500 | mean 0.799 worst-tgt -0.059  0.88 0.81 0.85 0.55 0.94 0.92 0.97 0.96 0.96 0.98 0.99 0.97 0.70 -0.06 0.76 0.60
+bat_blur                                       pacs 0.648 offic 0.947 domai 0.971 terra -0.026 | mean 0.635 worst-tgt -0.222  0.80 0.93 0.65 0.20 0.98 0.89 0.95 0.97 0.97 0.97 0.98 0.96 -0.12 0.13 -0.22 0.10
+bat_noise                                      pacs 0.711 offic 0.967 domai 0.981 terra 0.552 | mean 0.803 worst-tgt 0.375  0.76 0.84 0.84 0.41 0.96 0.95 0.98 0.97 0.98 0.97 0.98 0.99 0.38 0.38 0.78 0.68
+bat_shuffle                                    pacs 0.675 offic 0.817 domai 0.911 terra 0.546 | mean 0.737 worst-tgt 0.367  0.70 0.64 0.77 0.60 0.65 0.92 0.89 0.81 0.92 0.87 0.91 0.94 0.58 0.37 0.59 0.65
+bat_zoom                                       pacs 0.691 offic 0.955 domai 0.969 terra 0.749 | mean 0.841 worst-tgt 0.367  0.82 0.78 0.79 0.37 0.96 0.90 0.97 0.98 0.98 0.96 0.98 0.97 0.87 0.37 0.95 0.81
+
+== reference ensembles ==
+zmean PSE-4c                                   pacs 0.745 offic 0.960 domai 0.965 terra 0.731 | mean 0.850 worst-tgt 0.285  0.85 0.80 0.80 0.53 0.96 0.96 0.97 0.96 0.96 0.97 0.95 0.97 0.92 0.29 0.95 0.78
+agree PSE-4c                                   pacs 0.744 offic 0.960 domai 0.968 terra 0.729 | mean 0.850 worst-tgt 0.221  0.84 0.81 0.80 0.53 0.96 0.96 0.97 0.96 0.97 0.97 0.96 0.98 0.93 0.22 0.97 0.79
+zmean id+bat                                   pacs 0.698 offic 0.952 domai 0.979 terra 0.767 | mean 0.849 worst-tgt 0.315  0.78 0.80 0.80 0.41 0.94 0.93 0.98 0.96 0.98 0.96 0.99 0.99 0.93 0.32 0.98 0.84
+agree id+bat                                   pacs 0.698 offic 0.952 domai 0.979 terra 0.767 | mean 0.849 worst-tgt 0.315  0.78 0.80 0.80 0.41 0.94 0.93 0.98 0.96 0.98 0.96 0.99 0.99 0.93 0.32 0.98 0.84
+zmean id+stamp+bat                             pacs 0.667 offic 0.951 domai 0.978 terra 0.759 | mean 0.839 worst-tgt 0.294  0.72 0.75 0.79 0.41 0.94 0.93 0.98 0.96 0.99 0.96 0.98 0.99 0.94 0.29 0.98 0.83
+agree id+stamp+bat                             pacs 0.667 offic 0.951 domai 0.978 terra 0.759 | mean 0.839 worst-tgt 0.294  0.72 0.75 0.79 0.41 0.94 0.93 0.98 0.96 0.99 0.96 0.98 0.99 0.94 0.29 0.98 0.83
+zmean PSE-4c+bat                               pacs 0.744 offic 0.962 domai 0.970 terra 0.729 | mean 0.851 worst-tgt 0.256  0.85 0.82 0.80 0.51 0.96 0.96 0.97 0.96 0.97 0.97 0.96 0.98 0.92 0.26 0.96 0.78
+agree PSE-4c+bat                               pacs 0.742 offic 0.963 domai 0.971 terra 0.744 | mean 0.855 worst-tgt 0.237  0.84 0.82 0.80 0.50 0.96 0.96 0.97 0.96 0.97 0.97 0.96 0.98 0.94 0.24 0.97 0.82
+zmean id+bat_min                               pacs 0.703 offic 0.923 domai 0.960 terra 0.507 | mean 0.773 worst-tgt 0.332  0.70 0.75 0.81 0.55 0.85 0.97 0.95 0.92 0.98 0.92 0.96 0.99 0.55 0.33 0.54 0.61
+agree id+bat_min                               pacs 0.703 offic 0.923 domai 0.960 terra 0.372 | mean 0.740 worst-tgt 0.000  0.70 0.75 0.81 0.55 0.85 0.97 0.95 0.92 0.98 0.92 0.96 0.99 0.55 0.33 0.00 0.61
+zmean id+stamp+fda+bat                         pacs 0.705 offic 0.966 domai 0.975 terra 0.752 | mean 0.850 worst-tgt 0.385  0.80 0.76 0.79 0.46 0.96 0.96 0.98 0.96 0.98 0.95 0.97 0.99 0.91 0.38 0.92 0.79
+agree id+stamp+fda+bat                         pacs 0.704 offic 0.966 domai 0.975 terra 0.758 | mean 0.851 worst-tgt 0.376  0.80 0.76 0.79 0.46 0.96 0.96 0.98 0.96 0.98 0.95 0.97 0.99 0.92 0.38 0.94 0.80
+
+== exhaustive search (selection rule above) ==
+size 1 0
+size 2 18
+size 3 324
+size 4 1956
+size 5 8076
+0.866 OK  ag fda_b50 + bat + bat_hue + bat_lowcon + bat_blur                             pacs 0.737 offic 0.974 domai 0.982 terra 0.774 worst-tgt 0.39
+0.866 OK  ag fda_b50 + ccka + bat_hue + bat_lowcon + bat_zoom                            pacs 0.744 offic 0.967 domai 0.973 terra 0.779 worst-tgt 0.42
+0.866 OK  ag fda_b50 + bat_hue + bat_lowcon + bat_blur + bat_zoom                        pacs 0.730 offic 0.974 domai 0.982 terra 0.776 worst-tgt 0.40
+0.865 OK  ag fda_b05 + bat_hue + bat_lowcon + bat_blur + bat_zoom                        pacs 0.721 offic 0.975 domai 0.981 terra 0.784 worst-tgt 0.38
+0.865 OK  ag fda_b50 + ccka + bat + bat_hue + bat_zoom                                   pacs 0.746 offic 0.966 domai 0.973 terra 0.777 worst-tgt 0.41
+0.865 OK  ag fda_b05 + bat + bat_lowcon + bat_blur + bat_zoom                            pacs 0.719 offic 0.975 domai 0.981 terra 0.785 worst-tgt 0.37
+0.865 OK  ag fda_b50 + bat + bat_hue + bat_lowcon + bat_zoom                             pacs 0.727 offic 0.971 domai 0.983 terra 0.779 worst-tgt 0.40
+0.865 OK  ag ccka + bat + bat_hue + bat_lowcon + bat_zoom                                pacs 0.741 offic 0.963 domai 0.968 terra 0.786 worst-tgt 0.37
+0.865 OK  ag fda_b05 + bat + bat_lowcon + bat_blur                                       pacs 0.723 offic 0.975 domai 0.981 terra 0.779 worst-tgt 0.37
+0.865 OK  ag fda_b50 + bat + bat_lowcon + bat_blur + bat_zoom                            pacs 0.729 offic 0.975 domai 0.982 terra 0.772 worst-tgt 0.39
+0.865 OK  ag fda_b50 + bat_hue + bat_desat + bat_lowcon + bat_blur                       pacs 0.730 offic 0.973 domai 0.982 terra 0.773 worst-tgt 0.40
+0.865 OK  ag fda_b50 + ccka + bat + bat_hue + bat_lowcon                                 pacs 0.747 offic 0.966 domai 0.973 terra 0.771 worst-tgt 0.38
+0.864 OK  ag fda_b05 + bat_lowcon + bat_blur + bat_zoom                                  pacs 0.717 offic 0.975 domai 0.980 terra 0.785 worst-tgt 0.36
+0.864 OK  ag fda_b50 + bat_hue + bat_lowcon + bat_dark + bat_zoom                        pacs 0.737 offic 0.971 domai 0.983 terra 0.766 worst-tgt 0.36
+0.864 OK  ag fda_b50 + bat + bat_hue + bat_lowcon                                        pacs 0.731 offic 0.972 domai 0.981 terra 0.773 worst-tgt 0.39
+0.864 OK  ag fda_b05 + bat + bat_hue + bat_lowcon + bat_blur                             pacs 0.726 offic 0.974 domai 0.982 terra 0.775 worst-tgt 0.36
+0.864 OK  ag probe_acc + fda_b50 + ccka + bat_lowcon + bat_zoom                          pacs 0.751 offic 0.968 domai 0.972 terra 0.765 worst-tgt 0.34
+0.864 OK  ag fda_b05 + bat_lowcon + bat_blur + bat_noise + bat_shuffle                   pacs 0.718 offic 0.968 domai 0.982 terra 0.788 worst-tgt 0.41
+0.864 OK  ag fda_b05 + bat + bat_lowcon + bat_shuffle + bat_zoom                         pacs 0.725 offic 0.963 domai 0.979 terra 0.788 worst-tgt 0.38
+0.864 OK  ag fda_b05 + ccka + bat + bat_lowcon + bat_zoom                                pacs 0.734 offic 0.968 domai 0.971 terra 0.782 worst-tgt 0.37
+0.864 OK  ag bat + bat_hue + bat_lowcon + bat_blur + bat_zoom                            pacs 0.728 offic 0.971 domai 0.978 terra 0.778 worst-tgt 0.35
+0.864 OK  ag fda_b05 + bat_lowcon + bat_blur + bat_shuffle + bat_zoom                    pacs 0.718 offic 0.970 domai 0.981 terra 0.786 worst-tgt 0.40
+0.864 OK  ag ccka + bat + bat_hue + bat_lowcon + bat_noise                               pacs 0.744 offic 0.964 domai 0.971 terra 0.776 worst-tgt 0.39
+0.864 OK  ag fda_b05 + bat_min + bat_lowcon + bat_zoom                                   pacs 0.726 offic 0.962 domai 0.978 terra 0.789 worst-tgt 0.40
+0.864 OK  ag fda_b05 + bat_lowcon + bat_shuffle + bat_zoom                               pacs 0.726 offic 0.961 domai 0.978 terra 0.789 worst-tgt 0.41
+0.864 OK  ag fda_b50 + ccka + bat_hue + bat_desat + bat_lowcon                           pacs 0.743 offic 0.966 domai 0.974 terra 0.772 worst-tgt 0.40
+0.864 OK  ag bat + bat_lowcon + bat_blur + bat_zoom                                      pacs 0.731 offic 0.971 domai 0.974 terra 0.779 worst-tgt 0.34
+0.864 OK  ag id_val_acc + fda_b50 + bat_hue + bat_lowcon + bat_blur                      pacs 0.725 offic 0.972 domai 0.981 terra 0.775 worst-tgt 0.41
+0.864 OK  ag fda_b05 + ccka + bat_hue + bat_lowcon + bat_zoom                            pacs 0.735 offic 0.967 domai 0.971 terra 0.781 worst-tgt 0.37
+0.864 OK  ag fda_b50 + bat_hue + bat_lowcon + bat_zoom                                   pacs 0.725 offic 0.972 domai 0.981 terra 0.776 worst-tgt 0.42
+0.864 OK  ag id_val_acc + fda_b50 + ccka + bat_hue + bat_lowcon                          pacs 0.739 offic 0.966 domai 0.973 terra 0.776 worst-tgt 0.40
+0.863 OK  ag fda_b50 + bat + bat_hue + bat_desat + bat_lowcon                            pacs 0.728 offic 0.969 domai 0.982 terra 0.775 worst-tgt 0.38
+0.863 OK  ag bat + bat_hue + bat_lowcon + bat_blur + bat_noise                           pacs 0.733 offic 0.972 domai 0.977 terra 0.772 worst-tgt 0.37
+0.863 OK  ag fda_b50 + ccka + bat + bat_lowcon + bat_zoom                                pacs 0.744 offic 0.967 domai 0.973 terra 0.770 worst-tgt 0.41
+0.863 OK  ag fda_b05 + bat + bat_min + bat_lowcon + bat_zoom                             pacs 0.725 offic 0.965 domai 0.979 terra 0.785 worst-tgt 0.40
+0.863 OK  ag fda_b50 + ccka + bat_hue + bat_lowcon + bat_blur                            pacs 0.744 offic 0.967 domai 0.973 terra 0.770 worst-tgt 0.40
+0.863 OK  ag fda_b05 + ccka + bat_lowcon + bat_noise + bat_shuffle                       pacs 0.748 offic 0.955 domai 0.967 terra 0.784 worst-tgt 0.44
+0.863 OK  ag fda_b05 + ccka + bat + bat_lowcon + bat_noise                               pacs 0.740 offic 0.968 domai 0.970 terra 0.775 worst-tgt 0.39
+0.863 OK  z  fda_b05 + bat + bat_lowcon + bat_shuffle + bat_zoom                         pacs 0.725 offic 0.962 domai 0.979 terra 0.786 worst-tgt 0.39
+0.863 OK  ag probe_acc + fda_b50 + bat + bat_lowcon + bat_zoom                           pacs 0.731 offic 0.973 domai 0.982 terra 0.767 worst-tgt 0.33
+0.863 OK  ag fda_b50 + bat + bat_lowcon + bat_zoom                                       pacs 0.732 offic 0.973 domai 0.982 terra 0.765 worst-tgt 0.39
+0.863 OK  ag fda_b05 + ccka + bat_desat + bat_lowcon + bat_zoom                          pacs 0.733 offic 0.968 domai 0.973 terra 0.779 worst-tgt 0.37
+0.863 OK  ag bat + bat_hue + bat_lowcon + bat_blur                                       pacs 0.736 offic 0.972 domai 0.977 terra 0.767 worst-tgt 0.30
+0.863 OK  ag fda_b05 + bat_lowcon + bat_noise + bat_shuffle + bat_zoom                   pacs 0.720 offic 0.965 domai 0.980 terra 0.787 worst-tgt 0.43
+0.863 OK  ag probe_acc + fda_b50 + bat_lowcon + bat_blur + bat_zoom                      pacs 0.734 offic 0.975 domai 0.982 terra 0.761 worst-tgt 0.34
+0.863 OK  ag fda_b05 + bat_hue + bat_lowcon + bat_blur                                   pacs 0.724 offic 0.975 domai 0.981 terra 0.771 worst-tgt 0.36
+0.863 OK  ag fda_b05 + bat + bat_blur + bat_shuffle + bat_zoom                           pacs 0.724 offic 0.966 domai 0.980 terra 0.781 worst-tgt 0.40
+0.863 OK  ag fda_b50 + bat_lowcon + bat_blur + bat_shuffle + bat_zoom                    pacs 0.733 offic 0.969 domai 0.978 terra 0.771 worst-tgt 0.43
+0.863 OK  ag fda_b05 + bat + bat_lowcon + bat_zoom                                       pacs 0.712 offic 0.973 domai 0.981 terra 0.785 worst-tgt 0.38
+0.863 OK  ag fda_b05 + ccka + bat + bat_hue + bat_zoom                                   pacs 0.736 offic 0.967 domai 0.972 terra 0.775 worst-tgt 0.36
+
+SELECTED by rule: ag fda_b05 + bat + bat_lowcon mean 0.862 {'pacs': 0.715, 'officehome': 0.974, 'domainnet': 0.98, 'terra': 0.779}
+runners-up within .005:
+   ag fda_b05 + bat_lowcon + bat_zoom 0.862
+   ag fda_b05 + bat + bat_lowcon + bat_blur 0.865
+   ag fda_b05 + bat_lowcon + bat_blur + bat_zoom 0.864
+   ag fda_b50 + bat + bat_hue + bat_lowcon 0.864
+   ag fda_b05 + bat_min + bat_lowcon + bat_zoom 0.864
+   ag fda_b05 + bat_lowcon + bat_shuffle + bat_zoom 0.864
+   ag bat + bat_lowcon + bat_blur + bat_zoom 0.864
+   ag fda_b50 + bat_hue + bat_lowcon + bat_zoom 0.864
+   ag fda_b50 + bat + bat_lowcon + bat_zoom 0.863

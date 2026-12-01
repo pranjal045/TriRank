@@ -1,0 +1,22 @@
+#!/bin/bash
+#PBS -N s29_iwc2_seed1
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=47:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s29_iwc2_seed1.log
+# Phase 7 (review): seed-1 replicate of the fresh iwildcam2 pool (160 learners) for the ground-truth noise ceiling and
+# seed stability of GL2. LOSO seed 1 is a separate job (s27 with SEED=1).
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; R=$HOME/ace/results; L=$HOME/ace/logs/s29_iwc2_seed1
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+TG=$($PY -c "import json;print(' '.join(json.load(open('$HOME/ace/data/iwildcam2_npz/meta.json'))['domains']))")
+n() { ls $R/train | grep "^iwildcam2__" | grep -c "__s1.json"; }
+for i in $(seq 1 60); do
+  [ $(n) -ge 160 ] && break
+  step "s29_iwc2_seed1 attempt $i ($(n)/160)"
+  $PY train.py --dataset iwildcam2 --targets $TG --epochs 12 --regs none --seeds 1 --archs resnet18 resnet50 vit_base vit_clip deit_small mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny >> $L.tr 2>&1
+  sleep 5
+done
+step "s29_iwc2_seed1 done ($(n)/160)"

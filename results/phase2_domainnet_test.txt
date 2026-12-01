@@ -1,0 +1,28 @@
+domainnet 160 learners {'clipart': 40, 'painting': 40, 'real': 40, 'sketch': 40}
+mean rho / per-target:
+  pse4c        0.965  0.964 0.969 0.951 0.974
+  s2           0.929  0.920 0.952 0.910 0.933
+  id_val_acc   0.970  0.983 0.935 0.981 0.979
+  probe_acc    0.972  0.994 0.942 0.970 0.985
+  loso_ncm     0.944  0.913 0.968 0.939 0.954
+  stamp        0.971  0.981 0.943 0.966 0.995
+  xstamp       0.975  0.977 0.955 0.974 0.993
+  ccka         0.774  0.764 0.759 0.747 0.824
+  dom_inv      -0.064  -0.188 0.062 0.024 -0.154
+== pse4c ==
+domain rho(pse4c) - rho(id_val_acc) = -0.005  95% CI (-0.029, +0.018)  -> not significant
+domain rho(pse4c) - rho(probe_acc) = -0.008  95% CI (-0.029, +0.010)  -> not significant
+domain rho(pse4c) - rho(loso_ncm) = +0.021  95% CI (+0.005, +0.045)  -> SUPPORTED
+domain rho(pse4c) - rho(stamp) = -0.007  95% CI (-0.026, +0.008)  -> not significant
+domain rho(pse4c) - rho(xstamp) = -0.010  95% CI (-0.028, +0.004)  -> not significant
+domain rho(pse4c) - rho(ccka) = +0.191  95% CI (+0.124, +0.285)  -> SUPPORTED
+domain rho(pse4c) - rho(dom_inv) = +1.029  95% CI (+0.860, +1.195)  -> SUPPORTED
+== s2 ==
+domain rho(s2) - rho(id_val_acc) = -0.041  95% CI (-0.083, -0.011)  -> REVERSED
+domain rho(s2) - rho(probe_acc) = -0.044  95% CI (-0.085, -0.017)  -> REVERSED
+domain rho(s2) - rho(loso_ncm) = -0.015  95% CI (-0.040, +0.002)  -> not significant
+domain rho(s2) - rho(stamp) = -0.043  95% CI (-0.080, -0.019)  -> REVERSED
+domain rho(s2) - rho(xstamp) = -0.046  95% CI (-0.083, -0.023)  -> REVERSED
+domain rho(s2) - rho(ccka) = +0.155  95% CI (+0.096, +0.230)  -> SUPPORTED
+domain rho(s2) - rho(dom_inv) = +0.993  95% CI (+0.816, +1.157)  -> SUPPORTED
+S1     rho(ccka) - rho(id_val_acc) = -0.196  95% CI (-0.295, -0.124)  -> REVERSED

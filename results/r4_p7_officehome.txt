@@ -1,0 +1,389 @@
+d0b9c5baff4f1011a8c78dc17dfe8f44cc79e81574c817b4a3404a563a80e493  explore/review4.py
+d64751e18eaca0d18d8fa3a4dc30f4a5b3548a5e4b1d6da1d372735e9586e437  explore/review3.py
+8312007ffde900e2e82212929e4e0e1e9f177306dba85007ec7d343dcda545b7  explore/review1.py
+6e9c85458aa47b3e91b8b44c2007e6cc3f2656fff6056e1f7a84a0823249eed4  tools/eval_p6.py
+
+######## iwildcam (dev)  n/target 40
+  per target: C120: ID +0.766 GL2 +0.839 w 0.50  C2: ID +0.714 GL2 +0.701 w 0.49  C26: ID +0.776 GL2 +0.892 w 0.50  C54: ID +0.338 GL2 +0.543 w 0.45
+  GL2 − id        +0.096  CI (+0.032,+0.161)  cluster CI (+0.024,+0.197)  GL2 better
+  GL2 − sba3      +0.072  CI (+0.005,+0.152)  cluster CI (+0.015,+0.150)  GL2 better
+  GL2 − probe_acc +0.270  CI (+0.159,+0.390)  cluster CI (+0.133,+0.441)  GL2 better
+  GL2 − bat       +0.129  CI (+0.054,+0.218)  cluster CI (+0.046,+0.230)  GL2 better
+  GL2 − fda_b05   +0.109  CI (+0.016,+0.204)  cluster CI (+0.027,+0.201)  GL2 better
+  GL2 − csb2      +0.084  CI (+0.020,+0.150)  cluster CI (+0.011,+0.171)  GL2 better
+  GL2 − stamp     +0.117  CI (+0.048,+0.187)  cluster CI (+0.033,+0.229)  GL2 better
+
+######## terra (dev)  n/target 40
+  per target: L100: ID +0.950 GL2 +0.913 w 0.54  L38: ID +0.322 GL2 +0.354 w 0.54  L43: ID +0.961 GL2 +0.909 w 0.52  L46: ID +0.807 GL2 +0.818 w 0.78
+  GL2 − id        -0.012  CI (-0.062,+0.034)  cluster CI (-0.060,+0.031)  n.s.
+  GL2 − sba3      -0.030  CI (-0.081,+0.017)  cluster CI (-0.087,+0.016)  n.s.
+  GL2 − probe_acc +0.188  CI (+0.096,+0.277)  cluster CI (+0.072,+0.333)  GL2 better
+  GL2 − bat       -0.011  CI (-0.069,+0.042)  cluster CI (-0.063,+0.035)  n.s.
+  GL2 − fda_b05   +0.004  CI (-0.058,+0.068)  cluster CI (-0.060,+0.072)  n.s.
+  GL2 − csb2      -0.017  CI (-0.061,+0.024)  cluster CI (-0.068,+0.029)  n.s.
+  GL2 − stamp     -0.043  CI (-0.126,+0.029)  cluster CI (-0.128,+0.023)  n.s.
+
+######## iwildcam2 (fresh)  n/target 40
+  per target: C230: ID +0.543 GL2 +0.701 w 0.46  C255: ID +0.776 GL2 +0.820 w 0.51  C296: ID +0.476 GL2 +0.594 w 0.48  C307: ID +0.505 GL2 +0.692 w 0.43
+  GL2 − id        +0.126  CI (+0.061,+0.193)  cluster CI (+0.044,+0.225)  GL2 better
+  GL2 − sba3      -0.037  CI (-0.092,+0.009)  cluster CI (-0.106,+0.022)  n.s.
+  GL2 − probe_acc -0.034  CI (-0.139,+0.059)  cluster CI (-0.136,+0.051)  n.s.
+  GL2 − bat       +0.001  CI (-0.054,+0.052)  cluster CI (-0.058,+0.065)  n.s.
+  GL2 − fda_b05   +0.003  CI (-0.084,+0.093)  cluster CI (-0.097,+0.088)  n.s.
+  GL2 − csb2      +0.078  CI (+0.015,+0.145)  cluster CI (+0.005,+0.161)  GL2 better
+  GL2 − stamp     +0.056  CI (-0.011,+0.124)  cluster CI (-0.026,+0.142)  n.s.
+
+######## pacs (external)  n/target 40
+  per target: art_painting: ID +0.762 GL2 +0.811 w 0.49  cartoon: ID +0.797 GL2 +0.884 w 0.49  photo: ID +0.794 GL2 +0.849 w 0.52  sketch: ID +0.486 GL2 +0.402 w 0.50
+  GL2 − id        +0.027  CI (-0.027,+0.084)  cluster CI (-0.017,+0.085)  n.s.
+  GL2 − sba3      -0.020  CI (-0.065,+0.030)  cluster CI (-0.058,+0.022)  n.s.
+  GL2 − probe_acc -0.048  CI (-0.126,+0.026)  cluster CI (-0.104,+0.001)  n.s.
+  GL2 − bat       -0.038  CI (-0.081,-0.000)  cluster CI (-0.085,-0.004)  GL2 WORSE
+  GL2 − fda_b05   +0.075  CI (-0.004,+0.157)  cluster CI (+0.014,+0.157)  n.s.
+  GL2 − csb2      -0.036  CI (-0.078,+0.004)  cluster CI (-0.085,+0.002)  n.s.
+  GL2 − stamp     +0.053  CI (-0.005,+0.119)  cluster CI (+0.003,+0.133)  n.s.
+
+######## camelyon (external)  n/target 40
+  per target: H0: ID +0.766 GL2 +0.731 w 0.72  H1: ID +0.912 GL2 +0.870 w 0.68  H2: ID +0.845 GL2 +0.769 w 0.76  H3: ID +0.504 GL2 +0.433 w 0.57  H4: ID -0.090 GL2 -0.152 w 0.53
+  GL2 − id        -0.057  CI (-0.092,-0.028)  cluster CI (-0.105,-0.025)  GL2 WORSE
+  GL2 − sba3      -0.075  CI (-0.137,-0.013)  cluster CI (-0.146,-0.008)  GL2 WORSE
+  GL2 − probe_acc +0.115  CI (-0.023,+0.252)  cluster CI (+0.013,+0.215)  n.s.
+  GL2 − bat       -0.108  CI (-0.171,-0.056)  cluster CI (-0.189,-0.038)  GL2 WORSE
+  GL2 − fda_b05   +0.295  CI (+0.113,+0.459)  cluster CI (+0.119,+0.478)  GL2 better
+  GL2 − csb2      -0.082  CI (-0.176,+0.021)  cluster CI (-0.166,+0.001)  n.s.
+  GL2 − stamp     -0.012  CI (-0.068,+0.061)  cluster CI (-0.071,+0.062)  n.s.
+
+######## officehome (external)  n/target 40
+  per target: Art: ID +0.889 GL2 +0.959 w 0.48  Clipart: ID +0.899 GL2 +0.932 w 0.50  Product: ID +0.973 GL2 +0.992 w 0.50  Real World: ID +0.937 GL2 +0.979 w 0.48
+  GL2 − id        +0.041  CI (+0.020,+0.076)  cluster CI (+0.012,+0.095)  GL2 better
+  GL2 − sba3      -0.007  CI (-0.023,+0.006)  cluster CI (-0.023,+0.008)  n.s.
+  GL2 − probe_acc +0.033  CI (+0.008,+0.068)  cluster CI (+0.005,+0.092)  GL2 better
+  GL2 − bat       +0.003  CI (-0.009,+0.018)  cluster CI (-0.007,+0.018)  n.s.
+  GL2 − fda_b05   +0.020  CI (-0.004,+0.049)  cluster CI (-0.001,+0.055)  n.s.
+  GL2 − csb2      +0.011  CI (-0.002,+0.029)  cluster CI (-0.008,+0.044)  n.s.
+  GL2 − stamp     +0.025  CI (+0.011,+0.049)  cluster CI (+0.007,+0.065)  GL2 better
+
+######## domainnet: LOSO incomplete -> skipped
+
+######## fmow: LOSO incomplete -> skipped
+
+== C2 random-effects meta-analysis of Δρ(GL2 − ID) (SE from recipe-cluster bootstrap) ==
+  external (not used to select GL2)    k=3  pooled +0.003  95% CI (-0.061,+0.066)  one-sided p 0.4669  tau² 0.0027   [pacs +0.027, camelyon -0.057, officehome +0.041]
+  external + fresh                     k=4  pooled +0.027  95% CI (-0.039,+0.093)  one-sided p 0.2106  tau² 0.0037   [iwildcam2 +0.126, pacs +0.027, camelyon -0.057, officehome +0.041]
+  all                                  k=6  pooled +0.027  95% CI (-0.021,+0.075)  one-sided p 0.1329  tau² 0.0027   [iwildcam +0.096, terra -0.012, iwildcam2 +0.126, pacs +0.027, camelyon -0.057, officehome +0.041]
+
+######## iwildcam  targets ['C120', 'C2', 'C26', 'C54']
+B1 mean rho (Δ vs ID 0.648): loso_lin -0.048  loso_ncm -0.122  stamp -0.022  xstamp -0.006  fda_b05 -0.013  probe_acc -0.174  bat -0.034  csb2 +0.011  pse4c -0.136  sba3 +0.024  gl2 +0.096
+B2 cost curve (GL2 from m of K-1 folds; mean over fold subsets):
+   m=1 (1x extra training): Δρ vs ID +0.069   per target +0.066 -0.017 +0.037 +0.191
+   m=2 (2x extra training): Δρ vs ID +0.085   per target +0.068 -0.013 +0.083 +0.201
+   m=3 (3x extra training): Δρ vs ID +0.096   per target +0.073 -0.012 +0.117 +0.205
+B3 sub-pool robustness  (GL2 − ID):
+   CNN only         +0.072
+   ViT only         +0.048
+   without erm      +0.086
+   without irm      +0.124
+   without coral    +0.091
+   without dann     +0.061
+   leave-one-arch-out: min +0.064  mean +0.094  max +0.118  (removed arch at min: vit_clip)
+
+######## terra  targets ['L100', 'L38', 'L43', 'L46']
+B1 mean rho (Δ vs ID 0.760): loso_lin -0.062  loso_ncm -0.200  stamp +0.031  xstamp -0.008  fda_b05 -0.016  probe_acc -0.199  bat -0.000  csb2 +0.005  pse4c -0.029  sba3 +0.019  gl2 -0.012
+B2 cost curve (GL2 from m of K-1 folds; mean over fold subsets):
+   m=1 (1x extra training): Δρ vs ID -0.094   per target -0.069 +0.032 -0.117 -0.223
+   m=2 (2x extra training): Δρ vs ID -0.064   per target -0.042 +0.020 -0.062 -0.172
+   m=3 (3x extra training): Δρ vs ID -0.012   per target -0.038 +0.032 -0.051 +0.010
+B3 sub-pool robustness  (GL2 − ID):
+   CNN only         +0.036
+   ViT only         -0.015
+   without erm      +0.001
+   without irm      -0.006
+   without coral    -0.021
+   without dann     -0.022
+   leave-one-arch-out: min -0.040  mean -0.012  max +0.000  (removed arch at min: efficientnet_b0)
+
+######## iwildcam2  targets ['C230', 'C255', 'C296', 'C307']
+B1 mean rho (Δ vs ID 0.575): loso_lin +0.012  loso_ncm -0.249  stamp +0.071  xstamp +0.079  fda_b05 +0.123  probe_acc +0.160  bat +0.125  csb2 +0.048  pse4c +0.094  sba3 +0.164  gl2 +0.126
+B2 cost curve (GL2 from m of K-1 folds; mean over fold subsets):
+   m=1 (1x extra training): Δρ vs ID +0.093   per target +0.101 -0.021 +0.109 +0.182
+   m=2 (2x extra training): Δρ vs ID +0.121   per target +0.133 +0.037 +0.126 +0.190
+   m=3 (3x extra training): Δρ vs ID +0.126   per target +0.158 +0.043 +0.118 +0.187
+B3 sub-pool robustness  (GL2 − ID):
+   CNN only         +0.081
+   ViT only         +0.019
+   without erm      +0.136
+   without irm      +0.135
+   without coral    +0.109
+   without dann     +0.111
+   leave-one-arch-out: min +0.091  mean +0.126  max +0.167  (removed arch at min: mobilenetv2)
+
+######## pacs  targets ['art_painting', 'cartoon', 'photo', 'sketch']
+B1 mean rho (Δ vs ID 0.710): loso_lin +0.012  loso_ncm +0.007  stamp -0.027  xstamp -0.025  fda_b05 -0.048  probe_acc +0.075  bat +0.065  csb2 +0.062  pse4c +0.075  sba3 +0.047  gl2 +0.027
+B2 cost curve (GL2 from m of K-1 folds; mean over fold subsets):
+   m=1 (1x extra training): Δρ vs ID -0.048   per target -0.101 +0.059 -0.041 -0.108
+   m=2 (2x extra training): Δρ vs ID -0.003   per target -0.007 +0.080 +0.017 -0.100
+   m=3 (3x extra training): Δρ vs ID +0.027   per target +0.048 +0.087 +0.056 -0.084
+B3 sub-pool robustness  (GL2 − ID):
+   CNN only         -0.037
+   ViT only         -0.004
+   without erm      +0.031
+   without irm      +0.030
+   without coral    +0.023
+   without dann     +0.017
+   leave-one-arch-out: min -0.001  mean +0.027  max +0.045  (removed arch at min: mobilenetv2)
+
+######## camelyon  targets ['H0', 'H1', 'H2', 'H3', 'H4']
+B1 mean rho (Δ vs ID 0.588): loso_lin -0.091  loso_ncm -0.063  stamp -0.046  xstamp -0.045  fda_b05 -0.352  probe_acc -0.173  bat +0.051  csb2 +0.024  pse4c -0.040  sba3 +0.018  gl2 -0.057
+B2 cost curve (GL2 from m of K-1 folds; mean over fold subsets):
+   m=1 (1x extra training): Δρ vs ID -0.137   per target -0.101 -0.146 -0.239 -0.150 -0.048
+   m=2 (2x extra training): Δρ vs ID -0.029   per target -0.015 -0.019 -0.006 -0.039 -0.065
+   m=3 (3x extra training): Δρ vs ID -0.034   per target -0.008 -0.030 -0.002 -0.060 -0.071
+   m=4 (4x extra training): Δρ vs ID -0.057   per target -0.035 -0.042 -0.077 -0.071 -0.062
+B3 sub-pool robustness  (GL2 − ID):
+   CNN only         -0.071
+   ViT only         -0.046
+   without erm      -0.051
+   without irm      -0.055
+   without coral    -0.051
+   without dann     -0.073
+   leave-one-arch-out: min -0.069  mean -0.057  max -0.039  (removed arch at min: vit_clip)
+
+######## officehome  targets ['Art', 'Clipart', 'Product', 'Real World']
+B1 mean rho (Δ vs ID 0.925): loso_lin +0.006  loso_ncm +0.018  stamp +0.016  xstamp +0.015  fda_b05 +0.021  probe_acc +0.008  bat +0.038  csb2 +0.030  pse4c +0.034  sba3 +0.048  gl2 +0.041
+B2 cost curve (GL2 from m of K-1 folds; mean over fold subsets):
+   m=1 (1x extra training): Δρ vs ID +0.033   per target +0.065 +0.023 +0.009 +0.036
+   m=2 (2x extra training): Δρ vs ID +0.040   per target +0.068 +0.029 +0.019 +0.042
+   m=3 (3x extra training): Δρ vs ID +0.041   per target +0.070 +0.033 +0.019 +0.042
+B3 sub-pool robustness  (GL2 − ID):
+   CNN only         +0.027
+   ViT only         +0.004
+   without erm      +0.040
+   without irm      +0.044
+   without coral    +0.042
+   without dann     +0.042
+   leave-one-arch-out: min +0.021  mean +0.042  max +0.056  (removed arch at min: resnet50)
+
+######## domainnet: LOSO incomplete, skipped
+
+######## fmow: LOSO incomplete, skipped
+
+B4 per target: w (weight on ID), rho(LOSO)-rho(ID), rho(GL2)-rho(ID)
+   iwildcam   C120         w 0.498  LOSO−ID +0.046  GL2−ID +0.073
+   iwildcam   C2           w 0.486  LOSO−ID -0.054  GL2−ID -0.012
+   iwildcam   C26          w 0.503  LOSO−ID -0.039  GL2−ID +0.117
+   iwildcam   C54          w 0.453  LOSO−ID +0.297  GL2−ID +0.205
+   terra      L100         w 0.542  LOSO−ID -0.171  GL2−ID -0.038
+   terra      L38          w 0.543  LOSO−ID +0.041  GL2−ID +0.032
+   terra      L43          w 0.515  LOSO−ID -0.161  GL2−ID -0.051
+   terra      L46          w 0.784  LOSO−ID -0.294  GL2−ID +0.010
+   iwildcam2  C230         w 0.458  LOSO−ID +0.162  GL2−ID +0.158
+   iwildcam2  C255         w 0.506  LOSO−ID -0.100  GL2−ID +0.043
+   iwildcam2  C296         w 0.484  LOSO−ID +0.223  GL2−ID +0.118
+   iwildcam2  C307         w 0.434  LOSO−ID +0.230  GL2−ID +0.187
+   pacs       art_painting w 0.485  LOSO−ID -0.036  GL2−ID +0.048
+   pacs       cartoon      w 0.487  LOSO−ID +0.042  GL2−ID +0.087
+   pacs       photo        w 0.525  LOSO−ID +0.023  GL2−ID +0.056
+   pacs       sketch       w 0.500  LOSO−ID -0.170  GL2−ID -0.084
+   camelyon   H0           w 0.716  LOSO−ID -0.274  GL2−ID -0.035
+   camelyon   H1           w 0.678  LOSO−ID -0.436  GL2−ID -0.042
+   camelyon   H2           w 0.759  LOSO−ID -0.461  GL2−ID -0.077
+   camelyon   H3           w 0.566  LOSO−ID -0.270  GL2−ID -0.071
+   camelyon   H4           w 0.527  LOSO−ID -0.126  GL2−ID -0.062
+   officehome Art          w 0.482  LOSO−ID +0.083  GL2−ID +0.070
+   officehome Clipart      w 0.496  LOSO−ID +0.022  GL2−ID +0.033
+   officehome Product      w 0.497  LOSO−ID +0.014  GL2−ID +0.019
+   officehome Real World   w 0.484  LOSO−ID +0.036  GL2−ID +0.042
+corr over 25 targets: Spearman(1-w, LOSO−ID) = +0.845
+
+################ iwildcam: 160 learners, targets ['C120', 'C2', 'C26', 'C54'], LOSO complete: True
+A1/A4 mean over targets:  score: rho | tau | within-arch rho | partial rho|ID | top1-regret(pp) | top5-hit
+  id_val_acc  +0.648 | +0.505 | +0.563 | +nan |  3.60 | 0.75
+  worst_val   +0.644 | +0.502 | +0.557 | +0.094 |  3.65 | 0.75
+  rt_idv      +0.687 | +0.537 | +0.539 | +0.243 |  1.04 | 1.00
+  loso        +0.711 | +0.528 | +0.280 | +0.553 |  3.17 | 0.75
+  rlid        +0.741 | +0.585 | +0.548 | +0.490 |  1.04 | 1.00
+  gl2         +0.744 | +0.588 | +0.548 | +0.496 |  1.04 | 1.00
+  csb2        +0.660 | +0.514 | +0.578 | +0.146 |  3.58 | 0.75
+per-target rho (C120, C2, C26, C54):
+  id_val_acc  +0.766 +0.714 +0.776 +0.338
+  worst_val   +0.683 +0.698 +0.842 +0.351
+  rt_idv      +0.759 +0.699 +0.787 +0.502
+  loso        +0.812 +0.660 +0.737 +0.635
+  rlid        +0.836 +0.702 +0.892 +0.532
+  gl2         +0.839 +0.701 +0.892 +0.543
+  csb2        +0.747 +0.716 +0.771 +0.406
+A3 Δρ vs ID: point | learner-in-target bootstrap CI, p1 | recipe-cluster bootstrap CI, p1 | targets>0
+  gl2        +0.096 | (+0.034,+0.163) p=0.0010 | (+0.019,+0.199) p=0.0050 | 3/4
+  rlid       +0.092 | (+0.033,+0.156) p=0.0020 | (+0.016,+0.196) p=0.0060 | 3/4
+  loso       +0.063 | (-0.053,+0.177) p=0.1640 | (-0.066,+0.202) p=0.1760 | 2/4
+  rt_idv     +0.038 | (-0.007,+0.083) p=0.0455 | (-0.009,+0.089) p=0.0495 | 2/4
+  worst_val  -0.005 | (-0.044,+0.032) p=0.5800 | (-0.040,+0.026) p=0.6065 | 2/4
+  csb2       +0.011 | (-0.020,+0.043) p=0.2435 | (-0.025,+0.048) p=0.2495 | 2/4
+A5 ground-truth noise (binomial SE of target acc; split-half-free reliability = var(true)/var(observed)):
+  C120         n=2295 mean acc 0.557 sd 0.053  noise sd 0.0103  reliability 0.962
+  C2           n=2460 mean acc 0.480 sd 0.095  noise sd 0.0099  reliability 0.989
+  C26          n=3200 mean acc 0.539 sd 0.076  noise sd 0.0087  reliability 0.987
+  C54          n=2980 mean acc 0.625 sd 0.081  noise sd 0.0087  reliability 0.988
+
+################ terra: 160 learners, targets ['L100', 'L38', 'L43', 'L46'], LOSO complete: True
+A1/A4 mean over targets:  score: rho | tau | within-arch rho | partial rho|ID | top1-regret(pp) | top5-hit
+  id_val_acc  +0.760 | +0.645 | +0.502 | +nan |  1.31 | 0.75
+  worst_val   +0.749 | +0.619 | +0.485 | -0.028 |  1.52 | 0.75
+  rt_idv      +0.748 | +0.618 | +0.432 | +0.178 |  1.50 | 1.00
+  loso        +0.614 | +0.461 | +0.225 | +0.164 |  0.50 | 1.00
+  rlid        +0.726 | +0.585 | +0.428 | +0.190 |  1.31 | 1.00
+  gl2         +0.748 | +0.609 | +0.398 | +0.229 |  1.31 | 0.75
+  csb2        +0.765 | +0.645 | +0.484 | +0.211 |  1.27 | 0.75
+per-target rho (L100, L38, L43, L46):
+  id_val_acc  +0.950 +0.322 +0.961 +0.807
+  worst_val   +0.917 +0.313 +0.956 +0.812
+  rt_idv      +0.922 +0.296 +0.927 +0.846
+  loso        +0.779 +0.363 +0.800 +0.514
+  rlid        +0.904 +0.354 +0.909 +0.738
+  gl2         +0.913 +0.354 +0.909 +0.818
+  csb2        +0.939 +0.308 +0.962 +0.851
+A3 Δρ vs ID: point | learner-in-target bootstrap CI, p1 | recipe-cluster bootstrap CI, p1 | targets>0
+  gl2        -0.012 | (-0.060,+0.034) p=0.7285 | (-0.060,+0.031) p=0.7250 | 2/4
+  rlid       -0.034 | (-0.093,+0.023) p=0.8890 | (-0.101,+0.020) p=0.8895 | 1/4
+  loso       -0.146 | (-0.253,-0.054) p=0.9995 | (-0.278,-0.040) p=0.9950 | 1/4
+  rt_idv     -0.012 | (-0.055,+0.030) p=0.7390 | (-0.056,+0.031) p=0.7565 | 1/4
+  worst_val  -0.011 | (-0.037,+0.011) p=0.8400 | (-0.038,+0.013) p=0.8210 | 1/4
+  csb2       +0.005 | (-0.019,+0.029) p=0.3535 | (-0.023,+0.033) p=0.3545 | 2/4
+A5 ground-truth noise (binomial SE of target acc; split-half-free reliability = var(true)/var(observed)):
+  L100         n=4741 mean acc 0.322 sd 0.103  noise sd 0.0066  reliability 0.996
+  L38          n=9736 mean acc 0.281 sd 0.111  noise sd 0.0044  reliability 0.998
+  L43          n=3968 mean acc 0.405 sd 0.090  noise sd 0.0077  reliability 0.993
+  L46          n=5877 mean acc 0.354 sd 0.055  noise sd 0.0062  reliability 0.987
+
+################ iwildcam2: 160 learners, targets ['C230', 'C255', 'C296', 'C307'], LOSO complete: True
+A1/A4 mean over targets:  score: rho | tau | within-arch rho | partial rho|ID | top1-regret(pp) | top5-hit
+  id_val_acc  +0.575 | +0.418 | +0.372 | +nan |  2.89 | 0.50
+  worst_val   +0.547 | +0.401 | +0.395 | -0.098 |  1.80 | 0.50
+  rt_idv      +0.581 | +0.428 | +0.362 | +0.118 |  2.92 | 0.50
+  loso        +0.704 | +0.540 | +0.280 | +0.548 |  3.71 | 1.00
+  rlid        +0.694 | +0.523 | +0.407 | +0.504 |  1.63 | 0.75
+  gl2         +0.702 | +0.533 | +0.442 | +0.511 |  1.63 | 0.75
+  csb2        +0.623 | +0.464 | +0.390 | +0.272 |  1.84 | 0.50
+per-target rho (C230, C255, C296, C307):
+  id_val_acc  +0.543 +0.776 +0.476 +0.505
+  worst_val   +0.521 +0.723 +0.417 +0.525
+  rt_idv      +0.592 +0.756 +0.500 +0.477
+  loso        +0.705 +0.676 +0.699 +0.734
+  rlid        +0.686 +0.812 +0.595 +0.683
+  gl2         +0.701 +0.820 +0.594 +0.692
+  csb2        +0.637 +0.699 +0.595 +0.562
+A3 Δρ vs ID: point | learner-in-target bootstrap CI, p1 | recipe-cluster bootstrap CI, p1 | targets>0
+  gl2        +0.126 | (+0.062,+0.191) p=0.0000 | (+0.048,+0.226) p=0.0000 | 4/4
+  rlid       +0.119 | (+0.057,+0.187) p=0.0005 | (+0.042,+0.215) p=0.0015 | 4/4
+  loso       +0.129 | (+0.018,+0.236) p=0.0120 | (+0.008,+0.276) p=0.0190 | 3/4
+  rt_idv     +0.006 | (-0.038,+0.046) p=0.3680 | (-0.041,+0.055) p=0.3740 | 2/4
+  worst_val  -0.028 | (-0.068,+0.011) p=0.9195 | (-0.076,+0.012) p=0.9070 | 1/4
+  csb2       +0.048 | (-0.002,+0.101) p=0.0285 | (+0.006,+0.101) p=0.0150 | 3/4
+A5 ground-truth noise (binomial SE of target acc; split-half-free reliability = var(true)/var(observed)):
+  C230         n=4189 mean acc 0.773 sd 0.053  noise sd 0.0064  reliability 0.986
+  C255         n=2609 mean acc 0.694 sd 0.054  noise sd 0.0090  reliability 0.973
+  C296         n=2346 mean acc 0.701 sd 0.057  noise sd 0.0094  reliability 0.972
+  C307         n=2558 mean acc 0.765 sd 0.048  noise sd 0.0083  reliability 0.970
+
+################ pacs: 160 learners, targets ['art_painting', 'cartoon', 'photo', 'sketch'], LOSO complete: True
+A1/A4 mean over targets:  score: rho | tau | within-arch rho | partial rho|ID | top1-regret(pp) | top5-hit
+  id_val_acc  +0.710 | +0.572 | +0.542 | +nan |  0.44 | 1.00
+  worst_val   +0.619 | +0.493 | +0.553 | -0.444 |  0.44 | 1.00
+  rt_idv      +0.712 | +0.573 | +0.517 | +0.259 |  0.68 | 1.00
+  loso        +0.674 | +0.526 | +0.517 | +0.265 |  0.43 | 1.00
+  rlid        +0.734 | +0.599 | +0.697 | +0.301 |  0.43 | 1.00
+  gl2         +0.737 | +0.602 | +0.702 | +0.313 |  0.43 | 1.00
+  csb2        +0.772 | +0.635 | +0.513 | +0.478 |  0.81 | 1.00
+per-target rho (art_painting, cartoon, photo, sketch):
+  id_val_acc  +0.762 +0.797 +0.794 +0.486
+  worst_val   +0.702 +0.679 +0.671 +0.425
+  rt_idv      +0.822 +0.774 +0.842 +0.409
+  loso        +0.726 +0.839 +0.816 +0.316
+  rlid        +0.802 +0.881 +0.849 +0.402
+  gl2         +0.811 +0.884 +0.849 +0.402
+  csb2        +0.898 +0.895 +0.851 +0.445
+A3 Δρ vs ID: point | learner-in-target bootstrap CI, p1 | recipe-cluster bootstrap CI, p1 | targets>0
+  gl2        +0.027 | (-0.026,+0.084) p=0.1625 | (-0.016,+0.093) p=0.1265 | 3/4
+  rlid       +0.024 | (-0.028,+0.079) p=0.2045 | (-0.020,+0.082) p=0.1575 | 3/4
+  loso       -0.035 | (-0.109,+0.041) p=0.8370 | (-0.109,+0.034) p=0.8460 | 2/4
+  rt_idv     +0.002 | (-0.062,+0.068) p=0.4445 | (-0.063,+0.070) p=0.4645 | 2/4
+  worst_val  -0.091 | (-0.135,-0.052) p=1.0000 | (-0.155,-0.038) p=1.0000 | 0/4
+  csb2       +0.062 | (+0.013,+0.114) p=0.0055 | (+0.014,+0.128) p=0.0045 | 3/4
+A5 ground-truth noise (binomial SE of target acc; split-half-free reliability = var(true)/var(observed)):
+  art_painting n=2048 mean acc 0.786 sd 0.149  noise sd 0.0084  reliability 0.997
+  cartoon      n=2344 mean acc 0.637 sd 0.163  noise sd 0.0093  reliability 0.997
+  photo        n=1670 mean acc 0.929 sd 0.184  noise sd 0.0044  reliability 0.999
+  sketch       n=3929 mean acc 0.528 sd 0.164  noise sd 0.0075  reliability 0.998
+
+################ camelyon: 200 learners, targets ['H0', 'H1', 'H2', 'H3', 'H4'], LOSO complete: True
+A1/A4 mean over targets:  score: rho | tau | within-arch rho | partial rho|ID | top1-regret(pp) | top5-hit
+  id_val_acc  +0.588 | +0.457 | +0.351 | +nan |  0.35 | 1.00
+  worst_val   +0.591 | +0.462 | +0.341 | +0.104 |  0.37 | 1.00
+  rt_idv      +0.559 | +0.433 | +0.303 | +0.001 |  3.44 | 1.00
+  loso        +0.274 | +0.181 | +0.181 | -0.351 |  3.57 | 0.80
+  rlid        +0.480 | +0.357 | +0.292 | -0.352 |  0.97 | 1.00
+  gl2         +0.530 | +0.403 | +0.351 | -0.326 |  0.47 | 1.00
+  csb2        +0.612 | +0.467 | +0.470 | +0.372 |  0.52 | 0.80
+per-target rho (H0, H1, H2, H3, H4):
+  id_val_acc  +0.766 +0.912 +0.845 +0.504 -0.090
+  worst_val   +0.764 +0.921 +0.821 +0.492 -0.041
+  rt_idv      +0.719 +0.916 +0.866 +0.417 -0.124
+  loso        +0.492 +0.476 +0.384 +0.235 -0.215
+  rlid        +0.675 +0.820 +0.636 +0.422 -0.150
+  gl2         +0.731 +0.870 +0.769 +0.433 -0.152
+  csb2        +0.904 +0.654 +0.694 +0.518 +0.291
+A3 Δρ vs ID: point | learner-in-target bootstrap CI, p1 | recipe-cluster bootstrap CI, p1 | targets>0
+  gl2        -0.057 | (-0.091,-0.029) p=1.0000 | (-0.102,-0.024) p=1.0000 | 0/5
+  rlid       -0.107 | (-0.160,-0.064) p=1.0000 | (-0.178,-0.052) p=1.0000 | 0/5
+  loso       -0.313 | (-0.409,-0.226) p=1.0000 | (-0.472,-0.182) p=1.0000 | 0/5
+  rt_idv     -0.029 | (-0.059,-0.000) p=0.9760 | (-0.068,+0.005) p=0.9445 | 2/5
+  worst_val  +0.004 | (-0.022,+0.030) p=0.3815 | (-0.019,+0.025) p=0.3740 | 2/5
+  csb2       +0.024 | (-0.069,+0.122) p=0.3030 | (-0.060,+0.107) p=0.2895 | 3/5
+A5 ground-truth noise (binomial SE of target acc; split-half-free reliability = var(true)/var(observed)):
+  H0           n=6000 mean acc 0.940 sd 0.014  noise sd 0.0031  reliability 0.954
+  H1           n=6000 mean acc 0.897 sd 0.072  noise sd 0.0038  reliability 0.997
+  H2           n=6000 mean acc 0.918 sd 0.069  noise sd 0.0034  reliability 0.998
+  H3           n=6000 mean acc 0.908 sd 0.068  noise sd 0.0036  reliability 0.997
+  H4           n=6000 mean acc 0.871 sd 0.107  noise sd 0.0041  reliability 0.999
+
+################ officehome: 160 learners, targets ['Art', 'Clipart', 'Product', 'Real World'], LOSO complete: True
+A1/A4 mean over targets:  score: rho | tau | within-arch rho | partial rho|ID | top1-regret(pp) | top5-hit
+  id_val_acc  +0.925 | +0.804 | +0.861 | +nan |  0.00 | 1.00
+  worst_val   +0.876 | +0.735 | +0.760 | -0.283 |  0.00 | 1.00
+  rt_idv      +0.936 | +0.820 | +0.863 | +0.404 |  0.16 | 1.00
+  loso        +0.963 | +0.869 | +0.856 | +0.761 |  0.03 | 1.00
+  rlid        +0.965 | +0.870 | +0.881 | +0.756 |  0.00 | 1.00
+  gl2         +0.966 | +0.873 | +0.881 | +0.762 |  0.00 | 1.00
+  csb2        +0.954 | +0.850 | +0.858 | +0.650 |  0.02 | 1.00
+per-target rho (Art, Clipart, Product, Real World):
+  id_val_acc  +0.889 +0.899 +0.973 +0.937
+  worst_val   +0.823 +0.917 +0.877 +0.886
+  rt_idv      +0.902 +0.919 +0.982 +0.941
+  loso        +0.972 +0.922 +0.987 +0.973
+  rlid        +0.957 +0.932 +0.992 +0.977
+  gl2         +0.959 +0.932 +0.992 +0.979
+  csb2        +0.951 +0.916 +0.983 +0.967
+A3 Δρ vs ID: point | learner-in-target bootstrap CI, p1 | recipe-cluster bootstrap CI, p1 | targets>0
+  gl2        +0.041 | (+0.020,+0.078) p=0.0000 | (+0.013,+0.103) p=0.0000 | 4/4
+  rlid       +0.040 | (+0.019,+0.074) p=0.0000 | (+0.012,+0.098) p=0.0000 | 4/4
+  loso       +0.039 | (+0.010,+0.085) p=0.0070 | (+0.007,+0.100) p=0.0100 | 4/4
+  rt_idv     +0.011 | (-0.002,+0.029) p=0.0495 | (-0.006,+0.035) p=0.0955 | 4/4
+  worst_val  -0.049 | (-0.089,-0.019) p=1.0000 | (-0.118,-0.010) p=0.9995 | 1/4
+  csb2       +0.030 | (+0.012,+0.057) p=0.0000 | (+0.008,+0.073) p=0.0005 | 4/4
+A5 ground-truth noise (binomial SE of target acc; split-half-free reliability = var(true)/var(observed)):
+  Art          n=2427 mean acc 0.666 sd 0.099  noise sd 0.0094  reliability 0.991
+  Clipart      n=4365 mean acc 0.519 sd 0.091  noise sd 0.0074  reliability 0.993
+  Product      n=4439 mean acc 0.732 sd 0.144  noise sd 0.0063  reliability 0.998
+  Real World   n=4357 mean acc 0.772 sd 0.133  noise sd 0.0060  reliability 0.998
+
+################ domainnet: 160 learners, targets ['clipart', 'painting', 'real', 'sketch'], LOSO complete: False
+
+################ fmow: 160 learners, targets ['Africa', 'Americas', 'Asia', 'Europe'], LOSO complete: False
+
+SUMMARY GL2 vs ID (recipe-cluster bootstrap):
+  iwildcam     +0.096  CI-low +0.019  p1 0.0050
+  terra        -0.012  CI-low -0.060  p1 0.7250
+  iwildcam2    +0.126  CI-low +0.048  p1 0.0000
+  pacs         +0.027  CI-low -0.016  p1 0.1265
+  camelyon     -0.057  CI-low -0.102  p1 1.0000
+  officehome   +0.041  CI-low +0.013  p1 0.0000

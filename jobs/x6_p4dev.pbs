@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N x6_p4dev
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/x6_p4dev.log
+# CPU only: check the frozen Phase 4 evaluator reproduces the selection on seen data.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; R=$HOME/ace/results; O=$R/phase4_dev_seen.txt
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "x6_p4dev start"; sha256sum tools/eval_p4.py > $O
+for d in pacs officehome; do $PY tools/eval_p4.py $d >> $O 2>&1; done
+for d in domainnet terra camelyon; do BASE=$R/train $PY tools/eval_p4.py $d >> $O 2>&1; done
+step "x6_p4dev done"

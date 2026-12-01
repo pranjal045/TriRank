@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N s4_Real_World
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=20:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s4_Real_World.log
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+L=$HOME/ace/logs/s4_Real_World
+step() { echo "$(date '+%F %T') $*" >> $HOME/ace/logs/progress.txt; }
+step "s4_Real_World start train officehome/Real_World"
+$PY train.py --dataset officehome --targets Real_World --archs resnet18 resnet50 vit_base vit_clip deit_small --regs none dropout > $L.trA 2>&1 &
+$PY train.py --dataset officehome --targets Real_World --archs mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny --regs none dropout > $L.trB 2>&1 &
+wait
+step "s4_Real_World start analyze officehome/Real_World"
+for S in 0 1; do $PY analyze.py --dataset officehome --K 60 --filter "__Real_World__" --shard $S --nshards 2 >> $L.an$S 2>&1 & done; wait
+step "s4_Real_World start analyze2 officehome/Real_World"
+for S in 0 1; do $PY analyze2.py --dataset officehome --filter "__Real_World__" --shard $S --nshards 2 >> $L.a2$S 2>&1 & done; wait
+step "s4_Real_World done"

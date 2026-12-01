@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N p8_check
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/p8_check.log
+# CPU only: Phase 6 LOSO-retrain score analysis reliability-gated LOSO, Terra+iWildCam.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "p8_check start"
+
+$PY explore/p8_check.py pacs > $HOME/ace/results/p8_check.txt 2>&1
+step "p8_check done"

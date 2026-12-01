@@ -1,0 +1,29 @@
+be375d8cc0f248145a461527f684a4c14c1586bd45a7fe3c4b15850dd54756fa  tools/eval_p3.py
+88cfa5283de1d8ba5758a8d39275ce8a1b2a72b9c329cc6a90f746a6168b4415  analyze5.py
+camelyon 200 learners {'H0': 40, 'H1': 40, 'H2': 40, 'H3': 40, 'H4': 40}
+  H0: weights fda_b05=0.11 bat=0.54 bat_lowcon=0.50
+  H1: weights fda_b05=0.02 bat=0.53 bat_lowcon=0.39
+  H2: weights fda_b05=0.27 bat=0.61 bat_lowcon=0.52
+  H3: weights fda_b05=0.42 bat=0.70 bat_lowcon=0.59
+  H4: weights fda_b05=0.14 bat=0.56 bat_lowcon=0.51
+mean rho / per-target:
+  sba3         0.606  0.750 0.880 0.798 0.514 0.086
+  id_val_acc   0.588  0.766 0.912 0.845 0.504 -0.090
+  pse4c        0.547  0.570 0.720 0.676 0.472 0.298
+  stamp        0.542  0.708 0.791 0.865 0.477 -0.132
+  xstamp       0.543  0.711 0.787 0.852 0.482 -0.117
+  probe_acc    0.415  0.228 0.400 0.361 0.409 0.677
+  loso_ncm     0.524  0.614 0.850 0.806 0.477 -0.124
+  bat          0.639  0.789 0.919 0.816 0.574 0.097
+  fda_b05      0.235  0.389 0.109 0.287 0.242 0.150
+  ccka         0.444  0.428 0.680 0.652 0.507 -0.047
+== sba3 ==
+camely rho(sba3) - rho(id_val_acc) = +0.018  95% CI (-0.033, +0.066)  -> not significant
+camely rho(sba3) - rho(pse4c) = +0.058  95% CI (-0.031, +0.148)  -> not significant
+camely rho(sba3) - rho(stamp) = +0.064  95% CI (-0.007, +0.143)  -> not significant
+camely rho(sba3) - rho(xstamp) = +0.063  95% CI (-0.008, +0.140)  -> not significant
+camely rho(sba3) - rho(probe_acc) = +0.191  95% CI (+0.062, +0.319)  -> SUPPORTED
+camely rho(sba3) - rho(loso_ncm) = +0.081  95% CI (+0.015, +0.149)  -> SUPPORTED
+camely rho(sba3) - rho(bat) = -0.033  95% CI (-0.067, -0.004)  -> REVERSED
+camely rho(sba3) - rho(fda_b05) = +0.370  95% CI (+0.210, +0.516)  -> SUPPORTED
+camely rho(sba3) - rho(ccka) = +0.162  95% CI (+0.051, +0.283)  -> SUPPORTED

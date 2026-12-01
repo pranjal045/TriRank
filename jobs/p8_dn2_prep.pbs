@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N p8_dn2_prep
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=16:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/p8_dn2_prep.log
+# CPU only: Phase 8 FRESH DomainNet infograph+quickdraw (confirmatory #2). STREAM iWildCam-WILDS (12 GB tar.gz, never written to disk) from HF and build arrays. No GPU used.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES= HF_HUB_DISABLE_TELEMETRY=1
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+O=$HOME/ace/data/domainnet2_npz
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "p8_dn2_prep start (streaming)"
+for i in 1 2 3; do
+  [ -f $O/meta.json ] && break
+  $PY prep_domainnet2.py $O && break
+  step "p8_dn2_prep attempt $i FAILED, retrying"; sleep 60
+done
+ls -la $O; df -h /Data3 | tail -1
+[ -f $O/meta.json ] && step "p8_dn2_prep done" || step "p8_dn2_prep FAILED"

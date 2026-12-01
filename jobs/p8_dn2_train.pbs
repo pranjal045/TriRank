@@ -1,0 +1,46 @@
+#!/bin/bash
+#PBS -N p8_dn2_train
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=40:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/p8_dn2_train.log
+# Phase 8 CONFIRMATORY fresh set #2 (domainnet2; targets infograph, quickdraw): base pool (80) + leave-one-source-out
+# retraining (240), then per-sample prediction dump. Same recipe as Phase 6 (s24/s25: 12 epochs, reg none, 10 archs x 4 objs).
+# No analysis is run here; the Phase 8 analysis is frozen (hash) before it is run on this set. Auto-retries on kills.
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+D=$HOME/ace/data; R=$HOME/ace/results; L=$HOME/ace/logs/p8_dn2_train
+ARCHS="resnet18 resnet50 vit_base vit_clip deit_small mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny"
+DS=domainnet2
+for w in $(seq 1 96); do [ -f $D/${DS}_npz/meta.json ] && break; sleep 300; done
+[ -f $D/${DS}_npz/meta.json ] || { step "p8_dn2_train REFUSED: no data after 8 h"; exit 0; }
+step "p8_dn2_train start"
+DOMS="clipart infograph painting quickdraw"; TGTS="infograph quickdraw"
+np() { ls $R/train 2>/dev/null | grep -c "^${DS}__"; }
+for i in $(seq 1 60); do
+  [ $(np) -ge 80 ] && break
+  step "p8_dn2_train pool attempt $i ($(np)/80)"
+  $PY train.py --dataset $DS --targets $TGTS --epochs 12 --regs none --archs $ARCHS >> $L.tr 2>&1; sleep 5
+done
+for T in $TGTS; do
+  V=${DS}_x${T}; mkdir -p $D/${V}_npz; SRC=""
+  for s in $DOMS; do [ $s = $T ] && continue; SRC="$SRC $s"
+    ln -sf $D/${DS}_npz/${s}_X.npy $D/${V}_npz/${s}_X.npy; ln -sf $D/${DS}_npz/${s}_meta.npz $D/${V}_npz/${s}_meta.npz; done
+  $PY -c "import json;m=json.load(open(\"$D/${DS}_npz/meta.json\"));m[\"domains\"]=\"$SRC\".split();json.dump(m,open(\"$D/${V}_npz/meta.json\",\"w\"),indent=1)"
+done
+nl() { ls $R/train 2>/dev/null | grep -c "^${DS}_x"; }
+for i in $(seq 1 60); do
+  [ $(nl) -ge 240 ] && break
+  step "p8_dn2_train loso attempt $i ($(nl)/240)"
+  for T in $TGTS; do
+    V=${DS}_x${T}; SRC=$($PY -c "import json;print(\" \".join(json.load(open(\"$D/${V}_npz/meta.json\"))[\"domains\"]))")
+    $PY train.py --dataset $V --targets $SRC --epochs 12 --regs none --archs $ARCHS >> $L.tr 2>&1
+  done
+  sleep 5
+done
+step "p8_dn2_train training finished pool=$(np) loso=$(nl)"
+for i in 1 2 3; do $PY tools/dump_preds.py --dataset $DS >> $L.dump 2>&1 && break; sleep 30; done
+step "p8_dn2_train done (preds $(ls $R/preds | grep -c ^${DS}__)/10)"

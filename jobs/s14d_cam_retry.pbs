@@ -1,0 +1,33 @@
+#!/bin/bash
+#PBS -N s14d_cam_retry
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=30:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s14d_cam_retry.log
+# Camelyon: processes of this account are being SIGKILLed by something outside PBS (all at hh:mm:02, OOM counter unchanged).
+# So every step retries until complete: train.py skips existing learners; analyze4/analyze5 skip existing outputs.
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+R=$HOME/ace/results
+L=$HOME/ace/logs/s14d_cam_retry
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+n() { ls $R/$1 2>/dev/null | grep -c ^camelyon__; }
+for i in $(seq 1 60); do
+  [ $(n train) -ge 200 ] && break
+  step "s14d_cam_retry train attempt $i ($(n train)/200)"
+  $PY train.py --dataset camelyon --targets H0 H1 H2 H3 H4 --epochs 12 --regs none --archs resnet18 resnet50 vit_base vit_clip deit_small mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny >> $L.tr 2>&1
+  sleep 5
+done
+for i in $(seq 1 30); do
+  [ $(n metrics4) -ge 200 ] && break
+  step "s14d_cam_retry analyze4 attempt $i ($(n metrics4)/200)"
+  $PY analyze4.py --dataset camelyon --probes >> $L.an4 2>&1; sleep 5
+done
+for i in $(seq 1 30); do
+  [ $(n metrics5) -ge 200 ] && break
+  step "s14d_cam_retry analyze5 attempt $i ($(n metrics5)/200)"
+  $PY analyze5.py --dataset camelyon >> $L.an5 2>&1; sleep 5
+done
+step "s14d_cam_retry done train=$(n train) m4=$(n metrics4) m5=$(n metrics5)"

@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N s9_a4_pacs_addon
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s9_a4_pacs_addon.log
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+L=$HOME/ace/logs/s9_a4_pacs_addon
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "s9_a4_pacs_addon start"
+$PY analyze4.py --dataset pacs --addon > $L.an0 2>&1
+step "s9_a4_pacs_addon done"

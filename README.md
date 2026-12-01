@@ -1,0 +1,49 @@
+# TriRank: pre-registered ranking of models by out-of-distribution accuracy
+
+Code, frozen evaluation scripts, pre-registration log and result summaries for the paper
+**"Source and Target Evidence Are Complementary: Pre-Registered Ranking of Models by Out-of-Distribution Accuracy"**
+(Pranjal Kumar, Muktesh Gupta).
+
+Given a pool of models trained on labelled source domains, TriRank ranks them by their accuracy on an unseen target domain
+using unlabelled target images. It sums three within-pool ranks:
+
+- **GL2**: ID accuracy blended with leave-one-source-out retraining accuracy, weighted by source-only reliabilities
+  (`tools/eval_p6.py`);
+- **DoC**: ID accuracy minus the drop in mean max-softmax from source validation to target;
+- **elite agreement**: agreement with the leave-one-out majority vote of the top quarter of the pool ranked by
+  zr(GL2) + zr(DoC).
+
+**TriRank-0** replaces GL2 by ID accuracy and needs no retraining.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `prep_*.py` | Dataset preparation (PACS, OfficeHome, DomainNet, TerraIncognita, Camelyon17, FMoW, iWildCam, iwildcam2/3, domainnet2). Selection rules for domains and classes are scripted; large archives are streamed. |
+| `models.py`, `common.py`, `train.py` | Frozen `timm` backbones with residual adapters; ERM, IRM, CORAL, DANN; leave-one-domain-out training. |
+| `tools/eval_p8.py` | **Frozen** Phase 8 confirmatory evaluation (TriRank). SHA-256 recorded in `PREREGISTRATION.md`. |
+| `tools/eval_p6.py` | **Frozen** GL2 score (sha256 `6e9c8545…`). |
+| `tools/eval_p3.py`–`eval_p5.py`, `eval_pse.py`, `final_eval.py` | Earlier frozen evaluations (source-only phases). |
+| `tools/dump_preds.py` | Per-sample predictions of every learner on fixed samples of every domain. |
+| `explore/` | Development and post hoc analyses; `explore/review8.py` holds the reviewer analyses (exact tests, ablations, LODO selection, modern baselines, seed replication) and first checks that it reproduces the frozen TriRank exactly. |
+| `analyze*.py`, `eval_corr.py`, `combo.py` | Analysis utilities used by the phases. |
+| `jobs/` | PBS job scripts for every run (one GPU/MIG slice; set `MIG_UUID`). |
+| `results/` | Text outputs of every registered test and analysis. |
+| `PREREGISTRATION.md` | Time-stamped hypotheses, primary tests, success criteria and hashes, written before each test set was built. |
+| `REPORT.md` | Results of all phases, including negative results. |
+
+## Reproducing
+
+1. Create the environment (Python 3, PyTorch with CUDA, `timm`, `numpy`, `scipy`, `pandas`) and set
+   `PYTHONNOUSERSITE=1`.
+2. Prepare a dataset, for example `python prep_iwildcam3.py` (data are written under `~/ace/data`).
+3. Train the pool and the leave-one-source-out folds with `train.py` (see `jobs/p8_iwc3_train.pbs` for the exact arguments).
+4. Dump predictions with `python tools/dump_preds.py --dataset iwildcam3`.
+5. Run the frozen evaluation with `python tools/eval_p8.py iwildcam3 domainnet2` and compare its SHA-256 with
+   `PREREGISTRATION.md`.
+
+All runs in the paper used one NVIDIA MIG slice and were scheduled through PBS (`jobs/`).
+
+## Status
+
+The repository is private during review and will be made public on acceptance.

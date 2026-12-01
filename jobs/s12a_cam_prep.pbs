@@ -1,0 +1,26 @@
+#!/bin/bash
+#PBS -N s12a_cam_prep
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s12a_cam_prep.log
+# CPU only: download Camelyon17-WILDS parquet (HF, public) + build arrays. No GPU used.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES= HF_HUB_DISABLE_TELEMETRY=1
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+R=$HOME/ace/data/camelyon_raw; O=$HOME/ace/data/camelyon_npz
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+set -e
+step "s12a_cam_prep start download"
+mkdir -p $R
+$PY -c "import huggingface_hub" 2>/dev/null || $PY -m pip install -q huggingface_hub
+$PY - <<PYEOF
+from huggingface_hub import snapshot_download
+p = snapshot_download("wltjr1007/Camelyon17-WILDS", repo_type="dataset", local_dir="$R", allow_patterns=["*.parquet", "README.md"], max_workers=4)
+print("downloaded to", p, flush=True)
+PYEOF
+du -sh $R; find $R -name "*.parquet" | head -30
+step "s12a_cam_prep start prep"
+$PY prep_camelyon.py $R $O
+ls -la $O
+step "s12a_cam_prep done"

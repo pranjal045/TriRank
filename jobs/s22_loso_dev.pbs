@@ -1,0 +1,38 @@
+#!/bin/bash
+#PBS -N s22_loso_dev
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=40:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s22_loso_dev.log
+# Phase 6 development (SEEN data only): leave-one-source-out RETRAINING (DomainBed-style LODO validation, used here as an
+# OOD-rank predictor). For each target T, view "<ds>_x<T>" holds only T's source domains (symlinks); every source in turn is
+# held out and the same recipe is trained on the rest. Target T's images are never touched. Auto-restart on kills.
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+D=$HOME/ace/data; R=$HOME/ace/results; L=$HOME/ace/logs/s22_loso_dev
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+ARCHS="resnet18 resnet50 vit_base vit_clip deit_small mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny"
+for DS in iwildcam terra; do
+  DOMS=$($PY -c "import json;print(' '.join(json.load(open('$D/${DS}_npz/meta.json'))['domains']))")
+  for T in $DOMS; do
+    V=${DS}_x${T}; mkdir -p $D/${V}_npz; SRC=""
+    for s in $DOMS; do [ $s = $T ] && continue; SRC="$SRC $s"
+      ln -sf $D/${DS}_npz/${s}_X.npy $D/${V}_npz/${s}_X.npy; ln -sf $D/${DS}_npz/${s}_meta.npz $D/${V}_npz/${s}_meta.npz; done
+    $PY -c "import json;m=json.load(open('$D/${DS}_npz/meta.json'));m['domains']='$SRC'.split();json.dump(m,open('$D/${V}_npz/meta.json','w'),indent=1)"
+  done
+  need=$(( $(echo $DOMS | wc -w) * ($(echo $DOMS | wc -w) - 1) * 40 ))
+  n() { ls $R/train 2>/dev/null | grep -c "^${DS}_x"; }
+  for i in $(seq 1 60); do
+    [ $(n) -ge $need ] && break
+    step "s22_loso_dev $DS attempt $i ($(n)/$need)"
+    for T in $DOMS; do
+      V=${DS}_x${T}; SRC=$($PY -c "import json;print(' '.join(json.load(open('$D/${V}_npz/meta.json'))['domains']))")
+      $PY train.py --dataset $V --targets $SRC --epochs 12 --regs none --archs $ARCHS >> $L.tr 2>&1
+    done
+    sleep 5
+  done
+  step "s22_loso_dev $DS finished ($(n)/$need)"
+done
+step "s22_loso_dev done"

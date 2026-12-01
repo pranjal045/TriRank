@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N p8_conf_iwc3
+#PBS -l select=1:ncpus=2:mem=16gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/p8_conf_iwc3.log
+# CPU only: Phase 8 CONFIRMATORY evaluation of the frozen TriRank script on fresh set iwildcam3. Refuses if the hash differs.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+O=$HOME/ace/results/p8_conf_iwc3.txt
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "p8_conf_iwc3 start"
+sha256sum tools/eval_p8.py tools/eval_p6.py > $O
+grep -q 66f67c7feff076d4f3bb066c9f7150a78e65b81946fdf40e2fddb417a5c3962d $O || { echo "HASH MISMATCH: registration void" >> $O; step "p8_conf_iwc3 REFUSED hash"; exit 0; }
+$PY tools/eval_p8.py iwildcam3 >> $O 2>&1
+step "p8_conf_iwc3 done"

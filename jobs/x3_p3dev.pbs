@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N x3_p3dev
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/x3_p3dev.log
+# CPU: check tools/eval_p3.py reproduces the selection on the 4 SEEN datasets (+ bootstrap vs baselines there). No Camelyon.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; O=$HOME/ace/results/phase3_dev_seen.txt
+: > $O
+for ds in pacs officehome; do $PY tools/eval_p3.py $ds >> $O 2>&1; done
+for ds in domainnet terra; do BASE=$HOME/ace/results/train $PY tools/eval_p3.py $ds >> $O 2>&1; done

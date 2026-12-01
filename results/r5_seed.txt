@@ -1,0 +1,9 @@
+######## iwildcam2 seed robustness, targets ['C230', 'C255', 'C296', 'C307'], 40 recipes each
+S1 noise ceiling  rho(y0, y1): C230 +0.659  C255 +0.927  C296 +0.603  C307 +0.710   mean +0.725
+S2 GL2 stability  rho(g0, g1): C230 +0.944  C255 +0.942  C296 +0.907  C307 +0.938   mean +0.933
+   ID stability   rho(id0,id1): C230 +0.963  C255 +0.945  C296 +0.961  C307 +0.970
+   w seed0/seed1: C230 0.46/0.50  C255 0.51/0.53  C296 0.48/0.45  C307 0.43/0.47
+S3 seed 1: GL2_1 − ID_1 vs y1                ρ 0.821 vs 0.709  Δ +0.112  CI (+0.054,+0.173)  cluster (+0.043,+0.201)  per target +0.070 +0.109 +0.126 +0.142
+S0 seed 0 (reproduces registered): GL2_0 − ID_0 ρ 0.702 vs 0.575  Δ +0.126  CI (+0.062,+0.195)  cluster (+0.045,+0.231)  per target +0.158 +0.043 +0.118 +0.187
+S4 cross-seed: GL2_0 − ID_0 vs y1            ρ 0.798 vs 0.676  Δ +0.122  CI (+0.055,+0.195)  cluster (+0.035,+0.232)  per target +0.133 +0.105 +0.136 +0.113
+S5 2-seed mean: GL2 − ID vs mean y           ρ 0.811 vs 0.691  Δ +0.119  CI (+0.065,+0.181)  cluster (+0.049,+0.215)  per target +0.119 +0.095 +0.084 +0.179

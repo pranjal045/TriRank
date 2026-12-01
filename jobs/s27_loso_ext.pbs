@@ -1,0 +1,37 @@
+#!/bin/bash
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=47:00:00
+#PBS -j oe
+# Phase 7 (review): LOSO retraining for frozen GL2 on further datasets. Env: DS, EP (epochs = that dataset's original recipe),
+# SEED (default 0). Views "<ds>_x<T>" symlink only T's sources. Domain names may contain spaces ("Real World"): bash arrays.
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+D=$HOME/ace/data; R=$HOME/ace/results; SEED=${SEED:-0}; ST=s27_loso_${DS}_s${SEED}; L=$HOME/ace/logs/$ST
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+ARCHS="resnet18 resnet50 vit_base vit_clip deit_small mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny"
+mapfile -t DOMS < <($PY -c "import json;print('\n'.join(json.load(open('$D/${DS}_npz/meta.json'))['domains']))")
+K=${#DOMS[@]}; need=$(( K * (K - 1) * 40 ))
+for T in "${DOMS[@]}"; do
+  V="${DS}_x${T}"; mkdir -p "$D/${V}_npz"
+  for s in "${DOMS[@]}"; do [ "$s" = "$T" ] && continue
+    for f in "${s}_X.npy" "${s}_meta.npz" "${s}.npz"; do [ -e "$D/${DS}_npz/$f" ] && ln -sf "$D/${DS}_npz/$f" "$D/${V}_npz/$f"; done; done
+  $PY - "$D" "$DS" "$T" <<'PYEOF'
+import json, sys
+D, ds, T = sys.argv[1:4]
+m = json.load(open(f"{D}/{ds}_npz/meta.json")); m["domains"] = [d for d in m["domains"] if d != T]
+json.dump(m, open(f"{D}/{ds}_x{T}_npz/meta.json", "w"), indent=1)
+PYEOF
+done
+n() { ls $R/train 2>/dev/null | grep "^${DS}_x" | grep -c "__none__s${SEED}.json"; }
+for i in $(seq 1 60); do
+  [ $(n) -ge $need ] && break
+  step "$ST attempt $i ($(n)/$need)"
+  for T in "${DOMS[@]}"; do
+    SRC=(); for s in "${DOMS[@]}"; do [ "$s" = "$T" ] || SRC+=("$s"); done
+    $PY train.py --dataset "${DS}_x${T}" --targets "${SRC[@]}" --epochs $EP --regs none --seeds $SEED --archs $ARCHS >> $L.tr 2>&1
+  done
+  sleep 5
+done
+step "$ST done ($(n)/$need)"

@@ -1,0 +1,22 @@
+#!/bin/bash
+#PBS -N s8b_dn
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=30:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s8b_dn.log
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+L=$HOME/ace/logs/s8b_dn
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+# mini-DomainNet held-out pool: 10 archs x 4 objectives x reg none, 12 epochs (~1800 steps, matching OfficeHome)
+for T in clipart painting real sketch; do
+  step "s8b_dn start train domainnet/$T"
+  $PY train.py --dataset domainnet --targets $T --epochs 12 --regs none --archs resnet18 resnet50 vit_base vit_clip deit_small >> $L.trA 2>&1 &
+  $PY train.py --dataset domainnet --targets $T --epochs 12 --regs none --archs mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny >> $L.trB 2>&1 &
+  wait
+done
+step "s8b_dn start analyze4 domainnet"
+$PY analyze4.py --dataset domainnet --probes > $L.an0 2>&1
+step "s8b_dn done"

@@ -1,0 +1,34 @@
+#!/bin/bash
+#PBS -N s17_fmow_train
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=30:00:00
+#PBS -j oe
+#PBS -o $HOME/ace/logs/s17_fmow_train.log
+# FMoW (Phase 4 fresh test). Same retry design as s14d. processes of this account are being SIGKILLed by something outside PBS (all at hh:mm:02, OOM counter unchanged).
+# So every step retries until complete: train.py skips existing learners; analyze4/analyze5 skip existing outputs.
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=8 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+R=$HOME/ace/results
+L=$HOME/ace/logs/s17_fmow_train
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+[ -f $HOME/ace/data/fmow_npz/meta.json ] || { step "s17_fmow_train REFUSED: fmow_npz missing (prep failed)"; exit 0; }
+n() { ls $R/$1 2>/dev/null | grep -c ^fmow__; }
+for i in $(seq 1 60); do
+  [ $(n train) -ge 160 ] && break
+  step "s17_fmow_train train attempt $i ($(n train)/160)"
+  $PY train.py --dataset fmow --targets Africa Americas Asia Europe --epochs 12 --regs none --archs resnet18 resnet50 vit_base vit_clip deit_small mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny >> $L.tr 2>&1
+  sleep 5
+done
+for i in $(seq 1 30); do
+  [ $(n metrics4) -ge 160 ] && break
+  step "s17_fmow_train analyze4 attempt $i ($(n metrics4)/160)"
+  $PY analyze4.py --dataset fmow --probes >> $L.an4 2>&1; sleep 5
+done
+for i in $(seq 1 30); do
+  [ $(n metrics5) -ge 160 ] && break
+  step "s17_fmow_train analyze5 attempt $i ($(n metrics5)/160)"
+  $PY analyze5.py --dataset fmow >> $L.an5 2>&1; sleep 5
+done
+step "s17_fmow_train done train=$(n train) m4=$(n metrics4) m5=$(n metrics5)"

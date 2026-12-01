@@ -1,0 +1,14 @@
+# Manuscript-related files are kept out of the code repository.
+MANUSCRIPT*.md
+REVIEW.md
+paper/
+
+# Operational logs of the HPC runs (cluster-specific, not needed to reproduce).
+STATUS.md
+watchlogs/
+
+# Python / OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
