@@ -18,4 +18,4 @@ for DS in vlcs nico; do
   done
   [ -f $D/${DS}_npz/meta.json ] && step "p11_prep $DS done ($(du -sh $D/${DS}_npz | cut -f1))" || step "p11_prep $DS FAILED"
 done
-df -h /Data3 | tail -1 >> $HOME/ace/logs/p11_prep_nico.log
+df -h $HOME | tail -1 >> $HOME/ace/logs/p11_prep_nico.log
