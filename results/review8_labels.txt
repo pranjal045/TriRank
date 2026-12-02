@@ -1,0 +1,13 @@
+review8 section labels on ['pacs', 'officehome', 'terra', 'iwildcam', 'camelyon', 'iwildcam2', 'fmow', 'domainnet', 'iwildcam3', 'domainnet2']
+
+== R9: TriRank (unlabelled) vs accuracy on m LABELLED target images (random draws from the same target sample)
+  pacs       dev    TriRank 0.863 | labelled: m=10 0.674 m=20 0.770 m=50 0.871 m=100 0.914 m=200 0.950 m=500 0.980 | break-even m ≈ 50
+  officehome dev    TriRank 0.978 | labelled: m=10 0.680 m=20 0.785 m=50 0.880 m=100 0.933 m=200 0.967 m=500 0.987 | break-even m ≈ 500
+  terra      dev    TriRank 0.737 | labelled: m=10 0.563 m=20 0.681 m=50 0.813 m=100 0.889 m=200 0.939 m=500 0.970 | break-even m ≈ 50
+  iwildcam   dev    TriRank 0.803 | labelled: m=10 0.494 m=20 0.620 m=50 0.783 m=100 0.874 m=200 0.925 m=500 0.962 | break-even m ≈ 100
+  camelyon   dev    TriRank 0.797 | labelled: m=10 0.427 m=20 0.511 m=50 0.682 m=100 0.780 m=200 0.869 m=500 0.948 | break-even m ≈ 200
+  iwildcam2  dev    TriRank 0.795 | labelled: m=10 0.462 m=20 0.566 m=50 0.731 m=100 0.823 m=200 0.896 m=500 0.963 | break-even m ≈ 100
+  fmow       dev    TriRank 0.968 | labelled: m=10 0.474 m=20 0.590 m=50 0.753 m=100 0.842 m=200 0.892 m=500 0.950 | break-even m ≈ >500
+  domainnet  dev    TriRank 0.991 | labelled: m=10 0.752 m=20 0.844 m=50 0.924 m=100 0.961 m=200 0.981 m=500 0.992 | break-even m ≈ 500
+  iwildcam3  FRESH  TriRank 0.794 | labelled: m=10 0.592 m=20 0.720 m=50 0.852 m=100 0.904 m=200 0.947 m=500 0.962 | break-even m ≈ 50
+  domainnet2 FRESH  TriRank 0.927 | labelled: m=10 0.649 m=20 0.748 m=50 0.873 m=100 0.918 m=200 0.956 m=500 0.977 | break-even m ≈ 200

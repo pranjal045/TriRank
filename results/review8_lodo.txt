@@ -1,0 +1,12 @@
+review8 section lodo on ['pacs', 'officehome', 'terra', 'iwildcam', 'camelyon', 'iwildcam2', 'fmow', 'domainnet', 'iwildcam3', 'domainnet2']
+
+== R10: leave-one-dataset-out rerun of the round-2 selection rule (largest DL-pooled Δ vs ID, subject to no dataset significantly worse than ID, GL2 or DoC), on the 8 design datasets
+  all 8: selected ('ra_gl2_doc_agrtop', 0.08110363537579761)
+  hold out pacs       : selected ra_gl2_doc_agrtop (pooled Δ +0.074); held-out Δ vs ID +0.154 (+0.047,+0.288) | TriRank held-out Δ +0.154
+  hold out officehome : selected ra_gl2_doc_agrtop (pooled Δ +0.088); held-out Δ vs ID +0.053 (+0.017,+0.119) | TriRank held-out Δ +0.053
+  hold out terra      : selected ra_gl2_doc_agrtop (pooled Δ +0.100); held-out Δ vs ID -0.024 (-0.067,+0.019) | TriRank held-out Δ -0.024
+  hold out iwildcam   : selected ra_gl2_doc_agrtop (pooled Δ +0.071); held-out Δ vs ID +0.148 (+0.074,+0.243) | TriRank held-out Δ +0.148
+  hold out camelyon   : selected ra_gl2_doc_agrtop (pooled Δ +0.061); held-out Δ vs ID +0.210 (+0.125,+0.300) | TriRank held-out Δ +0.210
+  hold out iwildcam2  : selected ra_gl2_doc_agrtop (pooled Δ +0.063); held-out Δ vs ID +0.222 (+0.128,+0.335) | TriRank held-out Δ +0.222
+  hold out fmow       : selected ra_gl2_doc_agrtop (pooled Δ +0.100); held-out Δ vs ID +0.011 (-0.010,+0.042) | TriRank held-out Δ +0.011
+  hold out domainnet  : selected ra_gl2_doc_agrtop (pooled Δ +0.099); held-out Δ vs ID +0.021 (+0.004,+0.056) | TriRank held-out Δ +0.021

@@ -1,0 +1,64 @@
+review8 section ablate on ['pacs', 'officehome', 'terra', 'iwildcam', 'camelyon', 'iwildcam2', 'fmow', 'domainnet', 'iwildcam3', 'domainnet2']
+  [check] pacs: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] officehome: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] terra: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] iwildcam: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] camelyon: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] iwildcam2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] fmow: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] domainnet: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] iwildcam3: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] domainnet2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+
+== R3/R4: ablations (POST HOC). mean ρ per dataset; Δ vs ID / vs TriRank with recipe-cluster 95% CI on FRESH sets
+  trirank             pacs 0.863 office 0.978 terra 0.737 iwildc 0.803 camely 0.797 iwildc 0.795 fmow 0.968 domain 0.991 iwildc 0.794 domain 0.927 | dev mean 0.867
+      iwildcam3  vs ID +0.135 (+0.067,+0.223)   vs TriRank +0.000 (+0.000,+0.000)
+      domainnet2 vs ID +0.024 (-0.044,+0.112)   vs TriRank +0.000 (+0.000,+0.000)
+  gl2+doc             pacs 0.742 office 0.959 terra 0.715 iwildc 0.739 camely 0.687 iwildc 0.675 fmow 0.973 domain 0.983 iwildc 0.725 domain 0.910 | dev mean 0.809
+      iwildcam3  vs ID +0.065 (+0.006,+0.139)   vs TriRank -0.069 (-0.104,-0.041)
+      domainnet2 vs ID +0.008 (-0.059,+0.087)   vs TriRank -0.016 (-0.042,+0.009)
+  gl2+agrtop          pacs 0.897 office 0.986 terra 0.732 iwildc 0.831 camely 0.739 iwildc 0.845 fmow 0.954 domain 0.989 iwildc 0.816 domain 0.951 | dev mean 0.872
+      iwildcam3  vs ID +0.157 (+0.083,+0.250)   vs TriRank +0.022 (-0.001,+0.047)
+      domainnet2 vs ID +0.049 (-0.002,+0.127)   vs TriRank +0.025 (-0.005,+0.065)
+  doc+agrtop(doc)     pacs 0.843 office 0.971 terra 0.681 iwildc 0.817 camely 0.880 iwildc 0.777 fmow 0.942 domain 0.992 iwildc 0.787 domain 0.851 | dev mean 0.863
+      iwildcam3  vs ID +0.127 (+0.054,+0.221)   vs TriRank -0.007 (-0.042,+0.020)
+      domainnet2 vs ID -0.051 (-0.153,+0.052)   vs TriRank -0.075 (-0.143,-0.021)
+  trirank0(id,doc)    pacs 0.867 office 0.966 terra 0.717 iwildc 0.777 camely 0.816 iwildc 0.740 fmow 0.970 domain 0.990 iwildc 0.783 domain 0.928 | dev mean 0.855
+      iwildcam3  vs ID +0.123 (+0.057,+0.212)   vs TriRank -0.012 (-0.039,+0.011)
+      domainnet2 vs ID +0.025 (-0.035,+0.104)   vs TriRank +0.001 (-0.015,+0.019)
+  gl2+doc+agr(all)    pacs 0.852 office 0.964 terra 0.582 iwildc 0.769 camely 0.760 iwildc 0.805 fmow 0.883 domain 0.985 iwildc 0.711 domain 0.799 | dev mean 0.825
+      iwildcam3  vs ID +0.052 (-0.040,+0.152)   vs TriRank -0.083 (-0.148,-0.034)
+      domainnet2 vs ID -0.104 (-0.208,-0.017)   vs TriRank -0.128 (-0.210,-0.066)
+  q=0.10              pacs 0.873 office 0.978 terra 0.769 iwildc 0.845 camely 0.806 iwildc 0.793 fmow 0.971 domain 0.991 iwildc 0.773 domain 0.939 | dev mean 0.878
+      iwildcam3  vs ID +0.113 (+0.043,+0.201)   vs TriRank -0.021 (-0.043,+0.001)
+      domainnet2 vs ID +0.037 (-0.024,+0.124)   vs TriRank +0.013 (-0.002,+0.038)
+  q=0.50              pacs 0.867 office 0.978 terra 0.692 iwildc 0.811 camely 0.791 iwildc 0.788 fmow 0.965 domain 0.990 iwildc 0.765 domain 0.886 | dev mean 0.860
+      iwildcam3  vs ID +0.105 (+0.035,+0.191)   vs TriRank -0.029 (-0.058,-0.005)
+      domainnet2 vs ID -0.016 (-0.095,+0.065)   vs TriRank -0.040 (-0.079,-0.013)
+  gl2+atc+agrtop(atc) pacs 0.837 office 0.978 terra 0.698 iwildc 0.799 camely 0.832 iwildc 0.771 fmow 0.957 domain 0.987 iwildc 0.733 domain 0.928 | dev mean 0.857
+      iwildcam3  vs ID +0.073 (-0.008,+0.165)   vs TriRank -0.061 (-0.111,-0.018)
+      domainnet2 vs ID +0.026 (-0.048,+0.120)   vs TriRank +0.001 (-0.017,+0.022)
+  zscore              pacs 0.870 office 0.980 terra 0.739 iwildc 0.805 camely 0.723 iwildc 0.772 fmow 0.969 domain 0.991 iwildc 0.801 domain 0.924 | dev mean 0.856
+      iwildcam3  vs ID +0.141 (+0.067,+0.237)   vs TriRank +0.006 (-0.010,+0.025)
+      domainnet2 vs ID +0.021 (-0.051,+0.113)   vs TriRank -0.003 (-0.032,+0.020)
+  2*gl2               pacs 0.846 office 0.980 terra 0.742 iwildc 0.789 camely 0.707 iwildc 0.773 fmow 0.973 domain 0.988 iwildc 0.775 domain 0.941 | dev mean 0.850
+      iwildcam3  vs ID +0.116 (+0.052,+0.198)   vs TriRank -0.019 (-0.045,+0.000)
+      domainnet2 vs ID +0.039 (-0.022,+0.124)   vs TriRank +0.015 (-0.004,+0.050)
+  2*doc               pacs 0.808 office 0.964 terra 0.719 iwildc 0.789 camely 0.811 iwildc 0.748 fmow 0.969 domain 0.989 iwildc 0.777 domain 0.882 | dev mean 0.850
+      iwildcam3  vs ID +0.118 (+0.047,+0.205)   vs TriRank -0.017 (-0.034,-0.003)
+      domainnet2 vs ID -0.020 (-0.107,+0.072)   vs TriRank -0.045 (-0.090,-0.013)
+  2*agrtop            pacs 0.907 office 0.983 terra 0.723 iwildc 0.830 camely 0.834 iwildc 0.845 fmow 0.951 domain 0.993 iwildc 0.820 domain 0.934 | dev mean 0.883
+      iwildcam3  vs ID +0.160 (+0.087,+0.255)   vs TriRank +0.026 (+0.009,+0.045)
+      domainnet2 vs ID +0.032 (-0.035,+0.120)   vs TriRank +0.007 (-0.004,+0.024)
+
+== R4: training cost (sum of recorded train_time, seed 0): base pool vs LOSO folds
+  pacs        base  160 runs   5.53 GPU-h | LOSO  480 runs  10.99 GPU-h | ratio 1.99x
+  officehome  base  160 runs   9.44 GPU-h | LOSO  480 runs  24.99 GPU-h | ratio 2.65x
+  terra       base  160 runs   6.61 GPU-h | LOSO  480 runs  10.81 GPU-h | ratio 1.64x
+  iwildcam    base  160 runs   2.85 GPU-h | LOSO  480 runs   5.74 GPU-h | ratio 2.02x
+  camelyon    base  200 runs  14.08 GPU-h | LOSO  800 runs  34.00 GPU-h | ratio 2.41x
+  iwildcam2   base  160 runs   2.75 GPU-h | LOSO  480 runs   5.85 GPU-h | ratio 2.12x
+  fmow        base  160 runs   9.35 GPU-h | LOSO  480 runs  23.18 GPU-h | ratio 2.48x
+  domainnet   base  160 runs  14.62 GPU-h | LOSO  480 runs  18.20 GPU-h | ratio 1.25x
+  iwildcam3   base  160 runs   5.14 GPU-h | LOSO  480 runs   6.41 GPU-h | ratio 1.25x
+  domainnet2  base   80 runs   2.74 GPU-h | LOSO  240 runs   6.15 GPU-h | ratio 2.24x

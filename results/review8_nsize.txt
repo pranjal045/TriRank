@@ -1,0 +1,13 @@
+review8 section nsize on ['pacs', 'officehome', 'terra', 'iwildcam', 'camelyon', 'iwildcam2', 'fmow', 'domainnet', 'iwildcam3', 'domainnet2']
+
+== R7: number of unlabelled target images (GL2 unaffected; DoC/agreement/TriRank recomputed on random subsamples)
+  pacs       dev    n=50: TriRank 0.813 DoC 0.602 | n=100: TriRank 0.840 DoC 0.614 | n=250: TriRank 0.862 DoC 0.636 | n=500: TriRank 0.862 DoC 0.639 | n=1000: TriRank 0.863 DoC 0.639 | n=all: TriRank 0.863 DoC 0.639 | ID 0.709
+  officehome dev    n=50: TriRank 0.946 DoC 0.882 | n=100: TriRank 0.967 DoC 0.910 | n=250: TriRank 0.975 DoC 0.916 | n=500: TriRank 0.978 DoC 0.920 | n=1000: TriRank 0.978 DoC 0.918 | n=all: TriRank 0.978 DoC 0.918 | ID 0.926
+  terra      dev    n=50: TriRank 0.681 DoC 0.617 | n=100: TriRank 0.710 DoC 0.639 | n=250: TriRank 0.717 DoC 0.653 | n=500: TriRank 0.722 DoC 0.655 | n=1000: TriRank 0.730 DoC 0.659 | n=all: TriRank 0.737 DoC 0.660 | ID 0.761
+  iwildcam   dev    n=50: TriRank 0.768 DoC 0.679 | n=100: TriRank 0.783 DoC 0.687 | n=250: TriRank 0.798 DoC 0.695 | n=500: TriRank 0.802 DoC 0.695 | n=1000: TriRank 0.803 DoC 0.694 | n=all: TriRank 0.803 DoC 0.694 | ID 0.655
+  camelyon   dev    n=50: TriRank 0.690 DoC 0.690 | n=100: TriRank 0.738 DoC 0.743 | n=250: TriRank 0.778 DoC 0.786 | n=500: TriRank 0.792 DoC 0.804 | n=1000: TriRank 0.796 DoC 0.810 | n=all: TriRank 0.797 DoC 0.810 | ID 0.588
+  iwildcam2  dev    n=50: TriRank 0.743 DoC 0.598 | n=100: TriRank 0.749 DoC 0.584 | n=250: TriRank 0.773 DoC 0.603 | n=500: TriRank 0.788 DoC 0.603 | n=1000: TriRank 0.795 DoC 0.602 | n=all: TriRank 0.795 DoC 0.602 | ID 0.574
+  fmow       dev    n=50: TriRank 0.934 DoC 0.888 | n=100: TriRank 0.951 DoC 0.922 | n=250: TriRank 0.961 DoC 0.943 | n=500: TriRank 0.966 DoC 0.951 | n=1000: TriRank 0.968 DoC 0.956 | n=all: TriRank 0.968 DoC 0.957 | ID 0.957
+  domainnet  dev    n=50: TriRank 0.974 DoC 0.942 | n=100: TriRank 0.983 DoC 0.959 | n=250: TriRank 0.988 DoC 0.968 | n=500: TriRank 0.990 DoC 0.974 | n=1000: TriRank 0.991 DoC 0.977 | n=all: TriRank 0.991 DoC 0.977 | ID 0.969
+  iwildcam3  FRESH  n=50: TriRank 0.764 DoC 0.679 | n=100: TriRank 0.779 DoC 0.689 | n=250: TriRank 0.792 DoC 0.706 | n=500: TriRank 0.794 DoC 0.712 | n=1000: TriRank 0.794 DoC 0.712 | n=all: TriRank 0.794 DoC 0.712 | ID 0.660
+  domainnet2 FRESH  n=50: TriRank 0.908 DoC 0.707 | n=100: TriRank 0.917 DoC 0.709 | n=250: TriRank 0.927 DoC 0.716 | n=500: TriRank 0.929 DoC 0.716 | n=1000: TriRank 0.929 DoC 0.717 | n=all: TriRank 0.927 DoC 0.718 | ID 0.902

@@ -1,0 +1,39 @@
+review8 section seed on ['iwildcam3', 'domainnet2', 'iwildcam2']
+
+== R1: seed replication (seed-1 pool, seed-1 LOSO folds, seed-1 predictions in results/preds_s1)
+  iwildcam3 (FRESH), targets ['C102', 'C117', 'C221', 'C309']
+    seed 1 mean ρ: id=0.643 gl2=0.661 doc=0.710 atc=0.601 ac=0.694 agr=0.611 trirank=0.808
+    seed-1 replication TriRank − id   +0.164 (+0.087,+0.256) p = 0.0005  targets>0 4/4
+    seed-1 replication TriRank − doc  +0.097 (+0.040,+0.158) p = 0.0010  targets>0 4/4
+    seed-1 replication TriRank − gl2  +0.147 (+0.077,+0.253) p = 0.0005  targets>0 4/4
+    seed-1 replication TriRank − atc  +0.207 (+0.124,+0.292) p = 0.0005  targets>0 4/4
+    seed-1 replication TriRank − agr  +0.197 (+0.044,+0.372) p = 0.0060  targets>0 3/4
+    seed-1 replication TriRank − ac   +0.114 (+0.039,+0.195) p = 0.0040  targets>0 4/4
+    noise ceiling ρ(acc seed 0, acc seed 1) per target 0.621 0.747 0.747 0.805 mean 0.730
+    cross-seed (seed-0 scores → seed-1 acc): id=0.624 gl2=0.671 doc=0.683 trirank=0.723 | − id +0.099 (+0.008,+0.210) | − doc +0.040 (-0.006,+0.097)
+    mean of 2 seeds (scores and acc): id=0.715 gl2=0.747 doc=0.782 trirank=0.843 | − id +0.128 (+0.055,+0.231) | − doc +0.061 (+0.023,+0.106)
+    score stability across seeds: TriRank 0.914, ID 0.948
+  domainnet2 (FRESH), targets ['infograph', 'quickdraw']
+    seed 1 mean ρ: id=0.880 gl2=0.888 doc=0.733 atc=0.582 ac=0.682 agr=0.562 trirank=0.947
+    seed-1 replication TriRank − id   +0.067 (+0.011,+0.154) p = 0.0090  targets>0 2/2
+    seed-1 replication TriRank − doc  +0.214 (+0.108,+0.343) p = 0.0005  targets>0 2/2
+    seed-1 replication TriRank − gl2  +0.059 (+0.008,+0.138) p = 0.0210  targets>0 2/2
+    seed-1 replication TriRank − atc  +0.365 (+0.210,+0.541) p = 0.0005  targets>0 2/2
+    seed-1 replication TriRank − agr  +0.385 (+0.216,+0.573) p = 0.0005  targets>0 2/2
+    seed-1 replication TriRank − ac   +0.265 (+0.132,+0.432) p = 0.0005  targets>0 2/2
+    noise ceiling ρ(acc seed 0, acc seed 1) per target 0.990 0.968 mean 0.979
+    cross-seed (seed-0 scores → seed-1 acc): id=0.889 gl2=0.896 doc=0.741 trirank=0.915 | − id +0.025 (-0.034,+0.104) | − doc +0.174 (+0.074,+0.302)
+    mean of 2 seeds (scores and acc): id=0.887 gl2=0.900 doc=0.737 trirank=0.945 | − id +0.058 (-0.001,+0.147) | − doc +0.207 (+0.106,+0.338)
+    score stability across seeds: TriRank 0.966, ID 0.993
+  iwildcam2 (dev), targets ['C230', 'C255', 'C296', 'C307']
+    seed 1 mean ρ: id=0.712 gl2=0.821 doc=0.754 atc=0.642 ac=0.689 agr=0.650 trirank=0.856
+    seed-1 replication TriRank − id   +0.144 (+0.078,+0.232) p = 0.0005  targets>0 4/4
+    seed-1 replication TriRank − doc  +0.101 (+0.056,+0.159) p = 0.0005  targets>0 4/4
+    seed-1 replication TriRank − gl2  +0.034 (-0.002,+0.078) p = 0.0650  targets>0 4/4
+    seed-1 replication TriRank − atc  +0.214 (+0.142,+0.295) p = 0.0005  targets>0 4/4
+    seed-1 replication TriRank − agr  +0.206 (+0.060,+0.383) p = 0.0060  targets>0 4/4
+    seed-1 replication TriRank − ac   +0.167 (+0.081,+0.273) p = 0.0005  targets>0 4/4
+    noise ceiling ρ(acc seed 0, acc seed 1) per target 0.659 0.927 0.603 0.710 mean 0.725
+    cross-seed (seed-0 scores → seed-1 acc): id=0.678 gl2=0.798 doc=0.664 trirank=0.811 | − id +0.133 (+0.046,+0.250) | − doc +0.147 (+0.080,+0.236)
+    mean of 2 seeds (scores and acc): id=0.693 gl2=0.811 doc=0.719 trirank=0.854 | − id +0.161 (+0.087,+0.267) | − doc +0.135 (+0.073,+0.210)
+    score stability across seeds: TriRank 0.920, ID 0.961

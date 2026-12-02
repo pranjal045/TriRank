@@ -1,0 +1,23 @@
+review8 section pool on ['pacs', 'officehome', 'terra', 'iwildcam', 'camelyon', 'iwildcam2', 'fmow', 'domainnet', 'iwildcam3', 'domainnet2']
+
+== R8: pool size and composition. Δρ(TriRank − ID) and Δρ(TriRank − DoC), everything recomputed inside the sub-pool
+  pacs       dev    | k=10: vs ID +0.113 (>0 77%) vs DoC +0.185 | k=20: vs ID +0.142 (>0 94%) vs DoC +0.215 | k=30: vs ID +0.161 (>0 100%) vs DoC +0.228
+      leave-family-out: -resnet +0.290 -vit/deit -0.017 -clip +0.185 -mobile +0.149 -convnext +0.159
+  officehome dev    | k=10: vs ID +0.057 (>0 78%) vs DoC +0.053 | k=20: vs ID +0.054 (>0 96%) vs DoC +0.058 | k=30: vs ID +0.054 (>0 100%) vs DoC +0.060
+      leave-family-out: -resnet +0.066 -vit/deit +0.021 -clip +0.071 -mobile +0.062 -convnext +0.054
+  terra      dev    | k=10: vs ID -0.058 (>0 32%) vs DoC +0.040 | k=20: vs ID -0.044 (>0 35%) vs DoC +0.055 | k=30: vs ID -0.043 (>0 30%) vs DoC +0.061
+      leave-family-out: -resnet -0.003 -vit/deit +0.029 -clip -0.091 -mobile -0.032 -convnext -0.040
+  iwildcam   dev    | k=10: vs ID +0.096 (>0 73%) vs DoC +0.070 | k=20: vs ID +0.137 (>0 91%) vs DoC +0.096 | k=30: vs ID +0.147 (>0 96%) vs DoC +0.104
+      leave-family-out: -resnet +0.203 -vit/deit +0.103 -clip +0.139 -mobile +0.121 -convnext +0.105
+  camelyon   dev    | k=10: vs ID +0.145 (>0 68%) vs DoC -0.061 | k=20: vs ID +0.187 (>0 86%) vs DoC -0.029 | k=30: vs ID +0.190 (>0 88%) vs DoC -0.036
+      leave-family-out: -resnet +0.196 -vit/deit +0.179 -clip +0.204 -mobile +0.167 -convnext +0.220
+  iwildcam2  dev    | k=10: vs ID +0.150 (>0 82%) vs DoC +0.130 | k=20: vs ID +0.190 (>0 93%) vs DoC +0.159 | k=30: vs ID +0.201 (>0 94%) vs DoC +0.173
+      leave-family-out: -resnet +0.286 -vit/deit +0.161 -clip +0.177 -mobile +0.165 -convnext +0.218
+  fmow       dev    | k=10: vs ID -0.003 (>0 44%) vs DoC -0.009 | k=20: vs ID +0.010 (>0 65%) vs DoC +0.008 | k=30: vs ID +0.012 (>0 67%) vs DoC +0.010
+      leave-family-out: -resnet +0.036 -vit/deit +0.009 -clip +0.021 -mobile -0.001 -convnext +0.012
+  domainnet  dev    | k=10: vs ID +0.020 (>0 56%) vs DoC +0.014 | k=20: vs ID +0.022 (>0 88%) vs DoC +0.015 | k=30: vs ID +0.023 (>0 98%) vs DoC +0.015
+      leave-family-out: -resnet +0.036 -vit/deit -0.000 -clip +0.030 -mobile +0.019 -convnext +0.023
+  iwildcam3  FRESH  | k=10: vs ID +0.073 (>0 73%) vs DoC +0.034 | k=20: vs ID +0.118 (>0 91%) vs DoC +0.067 | k=30: vs ID +0.127 (>0 97%) vs DoC +0.074
+      leave-family-out: -resnet +0.112 -vit/deit +0.147 -clip +0.092 -mobile +0.117 -convnext +0.101
+  domainnet2 FRESH  | k=10: vs ID +0.005 (>0 57%) vs DoC +0.156 | k=20: vs ID +0.013 (>0 70%) vs DoC +0.192 | k=30: vs ID +0.022 (>0 77%) vs DoC +0.212
+      leave-family-out: -resnet +0.085 -vit/deit +0.015 -clip +0.022 -mobile -0.007 -convnext +0.054

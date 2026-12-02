@@ -1,0 +1,24 @@
+review8 section modern on ['pacs', 'officehome', 'terra', 'iwildcam', 'camelyon', 'iwildcam2', 'fmow', 'domainnet', 'iwildcam3', 'domainnet2']
+
+== R6: modern label-free baselines (POST HOC; full softmax from results/preds_full, base learners, seed 0)
+  pacs       dev   id=0.709 doc=0.639 atc=0.475 agr=0.898 nuc=0.773 cot=0.767 energy=0.358 negent=0.410 aline_d=0.904 ra_all=0.785 trirank=0.863 trirank_cot=0.893
+  officehome dev   id=0.926 doc=0.918 atc=0.895 agr=0.867 nuc=0.769 cot=0.784 energy=0.594 negent=0.634 aline_d=0.965 ra_all=0.888 trirank=0.978 trirank_cot=0.958
+  terra      dev   id=0.761 doc=0.660 atc=0.505 agr=-0.106 nuc=0.690 cot=0.603 energy=0.405 negent=0.582 aline_d=0.181 ra_all=0.643 trirank=0.737 trirank_cot=0.745
+  iwildcam   dev   id=0.655 doc=0.694 atc=0.571 agr=0.518 nuc=0.643 cot=0.466 energy=0.429 negent=0.604 aline_d=0.714 ra_all=0.720 trirank=0.803 trirank_cot=0.743
+  camelyon   dev   id=0.588 doc=0.810 atc=0.804 agr=0.555 nuc=0.766 cot=0.889 energy=0.105 negent=0.561 aline_d=0.787 ra_all=0.841 trirank=0.797 trirank_cot=0.886
+  iwildcam2  dev   id=0.574 doc=0.602 atc=0.508 agr=0.782 nuc=0.472 cot=0.517 energy=0.181 negent=0.440 aline_d=0.762 ra_all=0.658 trirank=0.795 trirank_cot=0.763
+  fmow       dev   id=0.957 doc=0.957 atc=0.881 agr=0.178 nuc=0.830 cot=0.831 energy=0.742 negent=0.833 aline_d=0.865 ra_all=0.943 trirank=0.968 trirank_cot=0.965
+  domainnet  dev   id=0.969 doc=0.977 atc=0.902 agr=0.962 nuc=0.854 cot=0.870 energy=0.677 negent=0.727 aline_d=0.990 ra_all=0.950 trirank=0.991 trirank_cot=0.976
+  iwildcam3  FRESH id=0.660 doc=0.712 atc=0.487 agr=0.421 nuc=0.628 cot=0.290 energy=0.309 negent=0.626 aline_d=0.566 ra_all=0.640 trirank=0.794 trirank_cot=0.594
+  domainnet2 FRESH id=0.902 doc=0.718 atc=0.692 agr=0.417 nuc=0.853 cot=0.902 energy=0.578 negent=0.599 aline_d=0.687 ra_all=0.817 trirank=0.927 trirank_cot=0.962
+    iwildcam3  TriRank − nuc      +0.166 (+0.105,+0.232) p = 0.0005
+    iwildcam3  TriRank − cot      +0.504 (+0.401,+0.602) p = 0.0005
+    iwildcam3  TriRank − energy   +0.485 (+0.312,+0.659) p = 0.0005
+    iwildcam3  TriRank − aline_d  +0.228 (+0.117,+0.343) p = 0.0005
+    iwildcam3  TriRank − ra_all   +0.154 (+0.085,+0.236) p = 0.0005
+    domainnet2 TriRank − nuc      +0.073 (+0.021,+0.151) p = 0.0100
+    domainnet2 TriRank − cot      +0.025 (-0.028,+0.086) p = 0.3110
+    domainnet2 TriRank − energy   +0.348 (+0.153,+0.570) p = 0.0005
+    domainnet2 TriRank − aline_d  +0.239 (+0.117,+0.396) p = 0.0005
+    domainnet2 TriRank − ra_all   +0.109 (+0.055,+0.185) p = 0.0005
+  dev mean id=0.767 doc=0.782 atc=0.693 agr=0.582 nuc=0.725 cot=0.716 energy=0.436 negent=0.599 aline_d=0.771 ra_all=0.804 trirank=0.867 trirank_cot=0.866

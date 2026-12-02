@@ -1,0 +1,100 @@
+review8 section select on ['pacs', 'officehome', 'terra', 'iwildcam', 'camelyon', 'iwildcam2', 'fmow', 'domainnet', 'iwildcam3', 'domainnet2']
+  [check] pacs: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] officehome: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] terra: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] iwildcam: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] camelyon: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] iwildcam2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] fmow: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] domainnet: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] iwildcam3: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] domainnet2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+
+== R5: model selection. per dataset mean over targets: top-1 regret (pp, lower better) | top-3 hit (best model in the score's top 3) | Kendall tau
+  pacs (dev)
+    id       regret   0.44  top3 0.75  tau +0.569
+    gl2      regret   0.43  top3 0.75  tau +0.602
+    doc      regret   0.87  top3 0.75  tau +0.460
+    atc      regret   0.24  top3 0.50  tau +0.333
+    ac       regret  55.51  top3 0.25  tau +0.337
+    agr      regret  10.99  top3 0.00  tau +0.748
+    trirank  regret   0.62  top3 0.50  tau +0.700
+  officehome (dev)
+    id       regret   0.02  top3 1.00  tau +0.805
+    gl2      regret   0.00  top3 1.00  tau +0.873
+    doc      regret   0.02  top3 1.00  tau +0.820
+    atc      regret   0.59  top3 1.00  tau +0.780
+    ac       regret   1.03  top3 0.75  tau +0.575
+    agr      regret   7.23  top3 0.75  tau +0.745
+    trirank  regret   0.00  top3 1.00  tau +0.904
+  terra (dev)
+    id       regret   1.31  top3 0.75  tau +0.645
+    gl2      regret   1.31  top3 0.75  tau +0.609
+    doc      regret   0.50  top3 0.75  tau +0.526
+    atc      regret   8.29  top3 0.50  tau +0.402
+    ac       regret  19.46  top3 0.50  tau +0.451
+    agr      regret  18.42  top3 0.00  tau -0.032
+    trirank  regret   0.50  top3 0.50  tau +0.624
+  iwildcam (dev)
+    id       regret   3.60  top3 0.75  tau +0.512
+    gl2      regret   1.04  top3 0.75  tau +0.588
+    doc      regret   9.12  top3 0.00  tau +0.548
+    atc      regret  14.96  top3 0.00  tau +0.425
+    ac       regret  16.46  top3 0.25  tau +0.478
+    agr      regret   6.17  top3 0.25  tau +0.384
+    trirank  regret   1.04  top3 0.75  tau +0.645
+  camelyon (dev)
+    id       regret   0.35  top3 0.80  tau +0.456
+    gl2      regret   0.47  top3 0.80  tau +0.403
+    doc      regret   0.05  top3 1.00  tau +0.641
+    atc      regret   0.51  top3 0.80  tau +0.646
+    ac       regret  28.17  top3 0.40  tau +0.465
+    agr      regret   2.20  top3 0.00  tau +0.431
+    trirank  regret   0.43  top3 0.80  tau +0.632
+  iwildcam2 (dev)
+    id       regret   2.89  top3 0.25  tau +0.417
+    gl2      regret   1.63  top3 0.50  tau +0.533
+    doc      regret   1.06  top3 0.50  tau +0.440
+    atc      regret   4.29  top3 0.25  tau +0.368
+    ac       regret  14.11  top3 0.25  tau +0.361
+    agr      regret   4.02  top3 0.00  tau +0.612
+    trirank  regret   1.26  top3 0.50  tau +0.630
+  fmow (dev)
+    id       regret   0.09  top3 1.00  tau +0.852
+    gl2      regret   0.06  top3 1.00  tau +0.878
+    doc      regret   0.09  top3 1.00  tau +0.853
+    atc      regret   0.00  top3 1.00  tau +0.734
+    ac       regret   1.78  top3 1.00  tau +0.686
+    agr      regret  12.89  top3 0.00  tau +0.118
+    trirank  regret   0.12  top3 1.00  tau +0.870
+  domainnet (dev)
+    id       regret   0.07  top3 1.00  tau +0.895
+    gl2      regret   0.06  top3 1.00  tau +0.896
+    doc      regret   0.12  top3 0.75  tau +0.897
+    atc      regret   0.12  top3 1.00  tau +0.772
+    ac       regret   1.44  top3 0.75  tau +0.668
+    agr      regret   7.08  top3 0.50  tau +0.854
+    trirank  regret   0.08  top3 0.75  tau +0.942
+  iwildcam3 (FRESH)
+    id       regret   8.76  top3 0.50  tau +0.491
+    gl2      regret   5.50  top3 0.00  tau +0.529
+    doc      regret   3.03  top3 0.50  tau +0.515
+    atc      regret   3.13  top3 0.25  tau +0.342
+    ac       regret   6.52  top3 0.50  tau +0.453
+    agr      regret  10.71  top3 0.00  tau +0.335
+    trirank  regret   4.39  top3 0.50  tau +0.615
+  domainnet2 (FRESH)
+    id       regret   0.41  top3 1.00  tau +0.774
+    gl2      regret   0.00  top3 1.00  tau +0.811
+    doc      regret   1.11  top3 1.00  tau +0.582
+    atc      regret   1.11  top3 1.00  tau +0.529
+    ac       regret   1.11  top3 1.00  tau +0.481
+    agr      regret  19.54  top3 0.00  tau +0.319
+    trirank  regret   0.41  top3 1.00  tau +0.802
+  mean regret over datasets id       1.79 pp (FRESH only: 4.58)
+  mean regret over datasets gl2      1.05 pp (FRESH only: 2.75)
+  mean regret over datasets doc      1.59 pp (FRESH only: 2.07)
+  mean regret over datasets atc      3.32 pp (FRESH only: 2.12)
+  mean regret over datasets ac       14.56 pp (FRESH only: 3.81)
+  mean regret over datasets agr      9.93 pp (FRESH only: 15.13)
+  mean regret over datasets trirank  0.88 pp (FRESH only: 2.40)
