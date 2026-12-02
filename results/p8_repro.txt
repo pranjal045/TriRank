@@ -1,0 +1,121 @@
+66f67c7feff076d4f3bb066c9f7150a78e65b81946fdf40e2fddb417a5c3962d  tools/eval_p8.py
+
+######## pacs: targets ['art_painting', 'cartoon', 'photo', 'sketch'], 40 recipes each
+  ρ id       mean 0.709  per target +0.761 +0.789 +0.791 +0.494
+  ρ gl2      mean 0.737  per target +0.811 +0.884 +0.849 +0.402
+  ρ doc      mean 0.639  per target +0.744 +0.617 +0.597 +0.597
+  ρ atc      mean 0.475  per target +0.559 +0.283 +0.645 +0.414
+  ρ ac       mean 0.458  per target +0.761 +0.262 +0.446 +0.362
+  ρ agr      mean 0.898  per target +0.945 +0.873 +0.957 +0.818
+  ρ trirank  mean 0.863  per target +0.881 +0.888 +0.917 +0.768
+  TriRank − id   +0.154  CI (+0.077,+0.232)  cluster CI (+0.049,+0.275)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − doc  +0.225  CI (+0.152,+0.305)  cluster CI (+0.134,+0.337)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.127  CI (+0.058,+0.199)  cluster CI (+0.041,+0.226)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − atc  +0.388  CI (+0.264,+0.517)  cluster CI (+0.233,+0.558)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − agr  -0.035  CI (-0.110,+0.031)  cluster CI (-0.097,+0.026)  wins 1/4  not significant
+  TriRank − ac   +0.406  CI (+0.261,+0.546)  cluster CI (+0.216,+0.586)  wins 4/4  SUPPORTED (TriRank better)
+
+######## officehome: targets ['Art', 'Clipart', 'Product', 'Real World'], 40 recipes each
+  ρ id       mean 0.926  per target +0.892 +0.900 +0.973 +0.937
+  ρ gl2      mean 0.966  per target +0.959 +0.932 +0.992 +0.979
+  ρ doc      mean 0.918  per target +0.963 +0.739 +0.987 +0.983
+  ρ atc      mean 0.895  per target +0.958 +0.686 +0.987 +0.949
+  ρ ac       mean 0.755  per target +0.828 +0.523 +0.829 +0.841
+  ρ agr      mean 0.867  per target +0.976 +0.609 +0.924 +0.961
+  ρ trirank  mean 0.978  per target +0.984 +0.945 +0.993 +0.992
+  TriRank − id   +0.053  CI (+0.027,+0.094)  cluster CI (+0.016,+0.122)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − doc  +0.060  CI (+0.031,+0.103)  cluster CI (+0.026,+0.111)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.013  CI (-0.000,+0.033)  cluster CI (-0.002,+0.048)  wins 4/4  not significant
+  TriRank − atc  +0.083  CI (+0.048,+0.135)  cluster CI (+0.046,+0.140)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − agr  +0.111  CI (+0.067,+0.175)  cluster CI (+0.060,+0.178)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − ac   +0.223  CI (+0.164,+0.311)  cluster CI (+0.123,+0.383)  wins 4/4  SUPPORTED (TriRank better)
+
+######## terra: targets ['L100', 'L38', 'L43', 'L46'], 40 recipes each
+  ρ id       mean 0.761  per target +0.950 +0.325 +0.964 +0.803
+  ρ gl2      mean 0.748  per target +0.913 +0.354 +0.909 +0.818
+  ρ doc      mean 0.660  per target +0.858 +0.091 +0.903 +0.789
+  ρ atc      mean 0.505  per target +0.595 -0.203 +0.832 +0.796
+  ρ ac       mean 0.601  per target +0.696 +0.324 +0.665 +0.719
+  ρ agr      mean -0.106  per target -0.205 -0.485 +0.389 -0.122
+  ρ trirank  mean 0.737  per target +0.938 +0.182 +0.954 +0.872
+  TriRank − id   -0.024  CI (-0.071,+0.026)  cluster CI (-0.066,+0.019)  wins 1/4  not significant
+  TriRank − doc  +0.076  CI (+0.029,+0.132)  cluster CI (+0.024,+0.146)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − gl2  -0.012  CI (-0.053,+0.033)  cluster CI (-0.051,+0.030)  wins 3/4  not significant
+  TriRank − atc  +0.232  CI (+0.113,+0.357)  cluster CI (+0.118,+0.342)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − agr  +0.842  CI (+0.679,+0.981)  cluster CI (+0.610,+1.041)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − ac   +0.135  CI (+0.019,+0.263)  cluster CI (+0.046,+0.244)  wins 3/4  SUPPORTED (TriRank better)
+
+######## iwildcam: targets ['C120', 'C2', 'C26', 'C54'], 40 recipes each
+  ρ id       mean 0.655  per target +0.769 +0.729 +0.779 +0.343
+  ρ gl2      mean 0.744  per target +0.839 +0.701 +0.892 +0.543
+  ρ doc      mean 0.694  per target +0.842 +0.628 +0.890 +0.415
+  ρ atc      mean 0.571  per target +0.733 +0.405 +0.868 +0.278
+  ρ ac       mean 0.630  per target +0.732 +0.517 +0.834 +0.438
+  ρ agr      mean 0.518  per target +0.292 +0.694 +0.216 +0.869
+  ρ trirank  mean 0.803  per target +0.890 +0.763 +0.904 +0.657
+  TriRank − id   +0.148  CI (+0.090,+0.213)  cluster CI (+0.076,+0.243)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − doc  +0.109  CI (+0.057,+0.166)  cluster CI (+0.039,+0.198)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.060  CI (+0.016,+0.106)  cluster CI (+0.009,+0.122)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − atc  +0.232  CI (+0.161,+0.306)  cluster CI (+0.156,+0.305)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − agr  +0.285  CI (+0.148,+0.417)  cluster CI (+0.116,+0.459)  wins 3/4  SUPPORTED (TriRank better)
+  TriRank − ac   +0.173  CI (+0.104,+0.252)  cluster CI (+0.083,+0.275)  wins 4/4  SUPPORTED (TriRank better)
+
+######## camelyon: targets ['H0', 'H1', 'H2', 'H3', 'H4'], 40 recipes each
+  ρ id       mean 0.588  per target +0.764 +0.909 +0.845 +0.505 -0.083
+  ρ gl2      mean 0.530  per target +0.731 +0.870 +0.769 +0.433 -0.152
+  ρ doc      mean 0.810  per target +0.844 +0.902 +0.793 +0.733 +0.779
+  ρ atc      mean 0.804  per target +0.846 +0.924 +0.612 +0.762 +0.876
+  ρ ac       mean 0.601  per target +0.717 +0.593 +0.470 +0.666 +0.558
+  ρ agr      mean 0.555  per target +0.173 +0.383 +0.720 +0.569 +0.930
+  ρ trirank  mean 0.797  per target +0.843 +0.951 +0.831 +0.702 +0.661
+  TriRank − id   +0.210  CI (+0.136,+0.284)  cluster CI (+0.131,+0.296)  wins 4/5  SUPPORTED (TriRank better)
+  TriRank − doc  -0.013  CI (-0.057,+0.029)  cluster CI (-0.052,+0.028)  wins 2/5  not significant
+  TriRank − gl2  +0.267  CI (+0.184,+0.353)  cluster CI (+0.169,+0.380)  wins 5/5  SUPPORTED (TriRank better)
+  TriRank − atc  -0.007  CI (-0.072,+0.057)  cluster CI (-0.065,+0.050)  wins 2/5  not significant
+  TriRank − agr  +0.242  CI (+0.115,+0.360)  cluster CI (+0.082,+0.420)  wins 4/5  SUPPORTED (TriRank better)
+  TriRank − ac   +0.197  CI (+0.067,+0.328)  cluster CI (+0.015,+0.415)  wins 5/5  SUPPORTED (TriRank better)
+
+######## iwildcam2: targets ['C230', 'C255', 'C296', 'C307'], 40 recipes each
+  ρ id       mean 0.574  per target +0.543 +0.774 +0.474 +0.505
+  ρ gl2      mean 0.702  per target +0.701 +0.820 +0.594 +0.692
+  ρ doc      mean 0.602  per target +0.566 +0.617 +0.518 +0.707
+  ρ atc      mean 0.508  per target +0.424 +0.419 +0.466 +0.723
+  ρ ac       mean 0.487  per target +0.450 +0.366 +0.542 +0.590
+  ρ agr      mean 0.782  per target +0.795 +0.644 +0.830 +0.861
+  ρ trirank  mean 0.795  per target +0.791 +0.836 +0.745 +0.810
+  TriRank − id   +0.222  CI (+0.148,+0.295)  cluster CI (+0.124,+0.335)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − doc  +0.193  CI (+0.130,+0.262)  cluster CI (+0.117,+0.285)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.094  CI (+0.046,+0.146)  cluster CI (+0.039,+0.170)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − atc  +0.287  CI (+0.201,+0.379)  cluster CI (+0.197,+0.382)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − agr  +0.013  CI (-0.083,+0.108)  cluster CI (-0.091,+0.122)  wins 1/4  not significant
+  TriRank − ac   +0.308  CI (+0.193,+0.430)  cluster CI (+0.170,+0.466)  wins 4/4  SUPPORTED (TriRank better)
+
+######## fmow: targets ['Africa', 'Americas', 'Asia', 'Europe'], 40 recipes each
+  ρ id       mean 0.957  per target +0.964 +0.948 +0.966 +0.949
+  ρ gl2      mean 0.971  per target +0.972 +0.973 +0.978 +0.961
+  ρ doc      mean 0.957  per target +0.957 +0.946 +0.971 +0.955
+  ρ atc      mean 0.881  per target +0.772 +0.887 +0.937 +0.928
+  ρ ac       mean 0.863  per target +0.844 +0.835 +0.885 +0.889
+  ρ agr      mean 0.178  per target -0.168 +0.319 +0.408 +0.155
+  ρ trirank  mean 0.968  per target +0.947 +0.979 +0.966 +0.978
+  TriRank − id   +0.011  CI (-0.009,+0.034)  cluster CI (-0.010,+0.043)  wins 3/4  not significant
+  TriRank − doc  +0.010  CI (-0.008,+0.030)  cluster CI (-0.004,+0.032)  wins 2/4  not significant
+  TriRank − gl2  -0.003  CI (-0.020,+0.011)  cluster CI (-0.020,+0.012)  wins 2/4  not significant
+  TriRank − atc  +0.087  CI (+0.046,+0.143)  cluster CI (+0.044,+0.150)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − agr  +0.789  CI (+0.629,+0.956)  cluster CI (+0.537,+1.047)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − ac   +0.104  CI (+0.064,+0.169)  cluster CI (+0.045,+0.206)  wins 4/4  SUPPORTED (TriRank better)
+
+######## domainnet: targets ['clipart', 'painting', 'real', 'sketch'], 40 recipes each
+  ρ id       mean 0.969  per target +0.984 +0.935 +0.981 +0.979
+  ρ gl2      mean 0.974  per target +0.985 +0.952 +0.986 +0.972
+  ρ doc      mean 0.977  per target +0.952 +0.978 +0.988 +0.988
+  ρ atc      mean 0.902  per target +0.789 +0.957 +0.888 +0.974
+  ρ ac       mean 0.836  per target +0.805 +0.812 +0.874 +0.854
+  ρ agr      mean 0.962  per target +0.944 +0.965 +0.977 +0.962
+  ρ trirank  mean 0.991  per target +0.992 +0.980 +0.996 +0.994
+  TriRank − id   +0.021  CI (+0.008,+0.044)  cluster CI (+0.004,+0.055)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − doc  +0.014  CI (+0.005,+0.034)  cluster CI (+0.005,+0.034)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.017  CI (+0.006,+0.036)  cluster CI (+0.004,+0.044)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − atc  +0.088  CI (+0.050,+0.150)  cluster CI (+0.044,+0.164)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − agr  +0.028  CI (+0.016,+0.055)  cluster CI (+0.013,+0.062)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − ac   +0.154  CI (+0.109,+0.230)  cluster CI (+0.075,+0.294)  wins 4/4  SUPPORTED (TriRank better)

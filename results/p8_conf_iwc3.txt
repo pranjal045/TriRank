@@ -1,0 +1,17 @@
+66f67c7feff076d4f3bb066c9f7150a78e65b81946fdf40e2fddb417a5c3962d  tools/eval_p8.py
+6e9c85458aa47b3e91b8b44c2007e6cc3f2656fff6056e1f7a84a0823249eed4  tools/eval_p6.py
+
+######## iwildcam3: targets ['C102', 'C117', 'C221', 'C309'], 40 recipes each
+  ρ id       mean 0.660  per target +0.757 +0.677 +0.722 +0.483
+  ρ gl2      mean 0.706  per target +0.757 +0.795 +0.804 +0.468
+  ρ doc      mean 0.712  per target +0.692 +0.805 +0.754 +0.600
+  ρ atc      mean 0.487  per target +0.159 +0.583 +0.674 +0.531
+  ρ ac       mean 0.633  per target +0.638 +0.781 +0.567 +0.547
+  ρ agr      mean 0.421  per target +0.057 +0.499 +0.887 +0.240
+  ρ trirank  mean 0.794  per target +0.831 +0.829 +0.852 +0.665
+  TriRank − id   +0.135  CI (+0.064,+0.211)  cluster CI (+0.065,+0.224)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − doc  +0.082  CI (+0.046,+0.128)  cluster CI (+0.044,+0.134)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.088  CI (+0.036,+0.148)  cluster CI (+0.032,+0.150)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − atc  +0.307  CI (+0.211,+0.421)  cluster CI (+0.225,+0.394)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − agr  +0.373  CI (+0.225,+0.500)  cluster CI (+0.184,+0.550)  wins 3/4  SUPPORTED (TriRank better)
+  TriRank − ac   +0.161  CI (+0.093,+0.239)  cluster CI (+0.093,+0.239)  wins 4/4  SUPPORTED (TriRank better)

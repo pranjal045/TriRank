@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N r9_cpu
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+# Reviewer round 9 (POST HOC): one section of explore/review9.py. qsub -v SEC=<uda|ft>,DSETS="<datasets or empty>",OUT=<name>
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r9_cpu $SEC start"
+for i in 1 2 3; do
+  $PY explore/review9.py $SEC $DSETS > $HOME/ace/results/review9_$OUT.txt 2>&1; rc=$?
+  [ $rc -eq 0 ] && break
+  step "r9_cpu $SEC attempt $i failed (exit $rc)"; sleep 60
+done
+step "r9_cpu $SEC exit $rc ($(grep -c MISMATCH $HOME/ace/results/review9_$OUT.txt) mismatches)"

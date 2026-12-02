@@ -1,0 +1,53 @@
+review9 section uda on ['pacs', 'officehome', 'terra', 'iwildcam', 'camelyon', 'iwildcam2', 'fmow', 'domainnet', 'iwildcam3', 'domainnet2']
+
+== R9a: UDA validation methods as rankers + joint fresh tests for every baseline (POST HOC, seed 0)
+  [check] pacs: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  pacs       dev   id=0.709 doc=0.639 entropy=0.410 snd=-0.030 iwcv=0.636 dev=0.617 nuc=0.773 cot=0.767 aline_d=0.904 trirank0=0.867 trirank=0.863 trirank_cot=0.893
+  [check] officehome: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  officehome dev   id=0.926 doc=0.918 entropy=0.634 snd=0.534 iwcv=0.953 dev=0.945 nuc=0.769 cot=0.784 aline_d=0.965 trirank0=0.966 trirank=0.978 trirank_cot=0.958
+  [check] terra: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  terra      dev   id=0.761 doc=0.660 entropy=0.582 snd=-0.628 iwcv=0.602 dev=0.610 nuc=0.690 cot=0.603 aline_d=0.181 trirank0=0.717 trirank=0.737 trirank_cot=0.745
+  [check] iwildcam: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  iwildcam   dev   id=0.655 doc=0.694 entropy=0.604 snd=-0.495 iwcv=0.695 dev=0.695 nuc=0.643 cot=0.466 aline_d=0.714 trirank0=0.777 trirank=0.803 trirank_cot=0.743
+  [check] camelyon: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  camelyon   dev   id=0.588 doc=0.810 entropy=0.561 snd=0.371 iwcv=0.314 dev=0.303 nuc=0.766 cot=0.889 aline_d=0.787 trirank0=0.816 trirank=0.797 trirank_cot=0.886
+  [check] iwildcam2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  iwildcam2  dev   id=0.574 doc=0.602 entropy=0.440 snd=0.072 iwcv=0.449 dev=0.451 nuc=0.472 cot=0.517 aline_d=0.762 trirank0=0.740 trirank=0.795 trirank_cot=0.763
+  [check] fmow: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  fmow       dev   id=0.957 doc=0.957 entropy=0.833 snd=-0.784 iwcv=0.953 dev=0.949 nuc=0.830 cot=0.831 aline_d=0.865 trirank0=0.970 trirank=0.968 trirank_cot=0.965
+  [check] domainnet: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  domainnet  dev   id=0.969 doc=0.977 entropy=0.727 snd=-0.433 iwcv=0.980 dev=0.979 nuc=0.854 cot=0.870 aline_d=0.990 trirank0=0.990 trirank=0.991 trirank_cot=0.976
+  [check] iwildcam3: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  iwildcam3  FRESH id=0.660 doc=0.712 entropy=0.626 snd=-0.413 iwcv=0.716 dev=0.720 nuc=0.628 cot=0.290 aline_d=0.566 trirank0=0.783 trirank=0.794 trirank_cot=0.594
+  [check] domainnet2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  domainnet2 FRESH id=0.902 doc=0.718 entropy=0.599 snd=-0.768 iwcv=0.680 dev=0.702 nuc=0.853 cot=0.902 aline_d=0.687 trirank0=0.928 trirank=0.927 trirank_cot=0.962
+  dev mean id=0.767 doc=0.782 entropy=0.599 snd=-0.174 iwcv=0.698 dev=0.694 nuc=0.725 cot=0.716 aline_d=0.771 trirank0=0.855 trirank=0.867 trirank_cot=0.866
+    iwildcam3  TriRank − entropy  +0.168 (+0.097,+0.248) p = 0.0005
+    iwildcam3  TriRank − snd      +1.207 (+0.946,+1.367) p = 0.0005
+    iwildcam3  TriRank − iwcv     +0.078 (+0.039,+0.131) p = 0.0005
+    iwildcam3  TriRank − dev      +0.074 (+0.038,+0.127) p = 0.0005
+    domainnet2 TriRank − entropy  +0.327 (+0.171,+0.516) p = 0.0005
+    domainnet2 TriRank − snd      +1.694 (+1.495,+1.813) p = 0.0005
+    domainnet2 TriRank − iwcv     +0.246 (+0.121,+0.397) p = 0.0005
+    domainnet2 TriRank − dev      +0.225 (+0.110,+0.366) p = 0.0005
+
+  JOINT over the 6 fresh targets (one recipe draw shared by all targets), B = 10000:
+    TriRank − id       +0.098 (+0.044,+0.162) p = 0.0008
+    TriRank − doc      +0.124 (+0.081,+0.178) p = 0.0001  (p at floor 1/B)
+    TriRank − gl2      +0.060 (+0.014,+0.112) p = 0.0078
+    TriRank − atc      +0.283 (+0.200,+0.373) p = 0.0001  (p at floor 1/B)
+    TriRank − ac       +0.202 (+0.140,+0.274) p = 0.0001  (p at floor 1/B)
+    TriRank − agr      +0.419 (+0.249,+0.590) p = 0.0001  (p at floor 1/B)
+    TriRank − entropy  +0.221 (+0.154,+0.294) p = 0.0001  (p at floor 1/B)
+    TriRank − snd      +1.369 (+1.171,+1.484) p = 0.0001  (p at floor 1/B)
+    TriRank − iwcv     +0.134 (+0.086,+0.189) p = 0.0001  (p at floor 1/B)
+    TriRank − dev      +0.125 (+0.081,+0.176) p = 0.0001  (p at floor 1/B)
+    TriRank − nuc      +0.135 (+0.090,+0.185) p = 0.0001  (p at floor 1/B)
+    TriRank − cot      +0.344 (+0.280,+0.408) p = 0.0001  (p at floor 1/B)
+    TriRank − energy   +0.440 (+0.291,+0.590) p = 0.0001  (p at floor 1/B)
+    TriRank − aline_d  +0.232 (+0.152,+0.322) p = 0.0001  (p at floor 1/B)
+    TriRank − ra_all   +0.139 (+0.092,+0.197) p = 0.0001  (p at floor 1/B)
+    TriRank-0 − id     +0.090 (+0.037,+0.156) p = 0.0006
+    TriRank-0 − doc    +0.117 (+0.075,+0.168) p = 0.0001
+    TriRank-0 − cot    +0.337 (+0.272,+0.401) p = 0.0001
+    TriRank(COT in place of DoC) − TriRank -0.122 (-0.174,-0.070) p = 0.0001

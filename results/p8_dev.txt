@@ -1,0 +1,100 @@
+faa7e6e14aff63831b9da090ffb17a12bd0ee8268f7c7306085de6f94677dc34  explore/p8_dev.py
+pacs       art_painting id=+0.761 gl2=+0.811 ac=+0.761 doc=+0.744 atc=+0.559 agr=+0.945 hosc_sel=+0.945 hosc_lin=+0.862 | sel=agr ep_rho id:0.53 ac:0.47 doc:0.42 atc:0.16 agr:0.87 | w id:+0.01 ac:+0.23 doc:+0.05 atc:-0.10 agr:+0.50
+pacs       cartoon      id=+0.789 gl2=+0.884 ac=+0.262 doc=+0.617 atc=+0.283 agr=+0.873 hosc_sel=+0.789 hosc_lin=+0.731 | sel=id ep_rho id:0.69 ac:0.27 doc:0.21 atc:0.01 agr:0.53 | w id:+0.01 ac:+0.10 doc:+0.49 atc:+0.00 agr:+0.35
+pacs       photo        id=+0.791 gl2=+0.849 ac=+0.446 doc=+0.597 atc=+0.645 agr=+0.957 hosc_sel=+0.957 hosc_lin=+0.739 | sel=agr ep_rho id:0.64 ac:0.58 doc:0.57 atc:0.27 agr:0.76 | w id:-0.05 ac:+0.17 doc:+0.44 atc:-0.30 agr:+0.21
+pacs       sketch       id=+0.494 gl2=+0.402 ac=+0.362 doc=+0.597 atc=+0.414 agr=+0.818 hosc_sel=+0.494 hosc_lin=+0.706 | sel=id ep_rho id:0.89 ac:0.56 doc:0.65 atc:0.55 agr:0.70 | w id:+0.02 ac:+0.11 doc:+0.09 atc:+0.16 agr:+0.55
+== pacs mean ρ id=0.709 gl2=0.737 ac=0.458 doc=0.639 atc=0.475 agr=0.898 hosc_sel=0.796 hosc_lin=0.760
+   hosc_lin-id: +0.051 cluster CI (-0.086,+0.187) ns
+   hosc_sel-id: +0.087 cluster CI (+0.037,+0.158) SIG+
+   hosc_lin-agr: -0.139 cluster CI (-0.235,-0.048) SIG-
+   hosc_lin-atc: +0.284 cluster CI (+0.158,+0.424) SIG+
+   hosc_lin-gl2: +0.023 cluster CI (-0.090,+0.131) ns
+   agr-id: +0.189 cluster CI (+0.053,+0.346) SIG+
+officehome Art          id=+0.892 gl2=+0.959 ac=+0.828 doc=+0.963 atc=+0.958 agr=+0.976 hosc_sel=+0.892 hosc_lin=+0.992 | sel=id ep_rho id:0.89 ac:0.62 doc:0.82 atc:0.72 agr:0.82 | w id:-0.02 ac:-0.02 doc:+0.09 atc:+0.19 agr:+0.17
+officehome Clipart      id=+0.900 gl2=+0.932 ac=+0.523 doc=+0.739 atc=+0.686 agr=+0.609 hosc_sel=+0.686 hosc_lin=+0.840 | sel=atc ep_rho id:0.94 ac:0.75 doc:0.95 atc:0.96 agr:0.92 | w id:+0.03 ac:-0.02 doc:+0.08 atc:+0.16 agr:+0.09
+officehome Product      id=+0.973 gl2=+0.992 ac=+0.829 doc=+0.987 atc=+0.987 agr=+0.924 hosc_sel=+0.987 hosc_lin=+0.985 | sel=doc ep_rho id:0.90 ac:0.68 doc:0.91 atc:0.90 agr:0.84 | w id:-0.09 ac:-0.07 doc:+0.38 atc:+0.06 agr:+0.11
+officehome Real World   id=+0.937 gl2=+0.979 ac=+0.841 doc=+0.983 atc=+0.949 agr=+0.961 hosc_sel=+0.937 hosc_lin=+0.979 | sel=id ep_rho id:0.90 ac:0.69 doc:0.88 atc:0.85 agr:0.88 | w id:-0.03 ac:-0.01 doc:+0.18 atc:+0.04 agr:+0.20
+== officehome mean ρ id=0.926 gl2=0.966 ac=0.755 doc=0.918 atc=0.895 agr=0.867 hosc_sel=0.876 hosc_lin=0.949
+   hosc_lin-id: +0.023 cluster CI (-0.016,+0.096) ns
+   hosc_sel-id: -0.050 cluster CI (-0.094,-0.014) SIG-
+   hosc_lin-agr: +0.082 cluster CI (+0.038,+0.143) SIG+
+   hosc_lin-atc: +0.054 cluster CI (+0.027,+0.095) SIG+
+   hosc_lin-gl2: -0.017 cluster CI (-0.050,+0.023) ns
+   agr-id: -0.058 cluster CI (-0.130,+0.021) ns
+terra      L100         id=+0.950 gl2=+0.913 ac=+0.696 doc=+0.858 atc=+0.595 agr=-0.205 hosc_sel=+0.950 hosc_lin=+0.693 | sel=id ep_rho id:0.72 ac:0.72 doc:0.69 atc:0.63 agr:0.39 | w id:+0.23 ac:+0.10 doc:-0.24 atc:+0.08 agr:+0.06
+terra      L38          id=+0.325 gl2=+0.354 ac=+0.324 doc=+0.091 atc=-0.203 agr=-0.485 hosc_sel=+0.325 hosc_lin=+0.016 | sel=id ep_rho id:0.75 ac:0.74 doc:0.74 atc:0.66 agr:0.48 | w id:+0.11 ac:+0.22 doc:-0.15 atc:-0.04 agr:+0.13
+terra      L43          id=+0.964 gl2=+0.909 ac=+0.665 doc=+0.903 atc=+0.832 agr=+0.389 hosc_sel=+0.964 hosc_lin=+0.586 | sel=id ep_rho id:0.66 ac:0.56 doc:0.49 atc:0.51 agr:0.00 | w id:+0.18 ac:+0.31 doc:-0.34 atc:+0.13 agr:-0.06
+terra      L46          id=+0.803 gl2=+0.818 ac=+0.719 doc=+0.789 atc=+0.796 agr=-0.122 hosc_sel=+0.789 hosc_lin=+0.793 | sel=doc ep_rho id:0.40 ac:0.52 doc:0.54 atc:0.42 agr:0.15 | w id:-0.05 ac:+0.04 doc:+0.07 atc:+0.08 agr:+0.01
+== terra mean ρ id=0.761 gl2=0.748 ac=0.601 doc=0.660 atc=0.505 agr=-0.106 hosc_sel=0.757 hosc_lin=0.522
+   hosc_lin-id: -0.239 cluster CI (-0.329,-0.156) SIG-
+   hosc_sel-id: -0.004 cluster CI (-0.038,+0.029) ns
+   hosc_lin-agr: +0.627 cluster CI (+0.366,+0.848) SIG+
+   hosc_lin-atc: +0.017 cluster CI (-0.086,+0.125) ns
+   hosc_lin-gl2: -0.226 cluster CI (-0.331,-0.133) SIG-
+   agr-id: -0.866 cluster CI (-1.057,-0.637) SIG-
+iwildcam   C120         id=+0.769 gl2=+0.839 ac=+0.732 doc=+0.842 atc=+0.733 agr=+0.292 hosc_sel=+0.769 hosc_lin=+0.597 | sel=id ep_rho id:0.71 ac:0.64 doc:0.70 atc:0.61 agr:0.51 | w id:-0.01 ac:+0.12 doc:+0.06 atc:-0.07 agr:+0.24
+iwildcam   C2           id=+0.729 gl2=+0.701 ac=+0.517 doc=+0.628 atc=+0.405 agr=+0.694 hosc_sel=+0.628 hosc_lin=+0.745 | sel=doc ep_rho id:0.62 ac:0.61 doc:0.64 atc:0.53 agr:0.46 | w id:-0.17 ac:+0.01 doc:+0.36 atc:-0.16 agr:+0.08
+iwildcam   C26          id=+0.779 gl2=+0.892 ac=+0.834 doc=+0.890 atc=+0.868 agr=+0.216 hosc_sel=+0.890 hosc_lin=+0.751 | sel=doc ep_rho id:0.54 ac:0.50 doc:0.56 atc:0.38 agr:0.21 | w id:-0.00 ac:-0.16 doc:+0.29 atc:-0.07 agr:+0.06
+iwildcam   C54          id=+0.343 gl2=+0.543 ac=+0.438 doc=+0.415 atc=+0.278 agr=+0.869 hosc_sel=+0.415 hosc_lin=+0.545 | sel=doc ep_rho id:0.65 ac:0.64 doc:0.70 atc:0.63 agr:0.52 | w id:+0.09 ac:-0.03 doc:-0.02 atc:+0.07 agr:+0.04
+== iwildcam mean ρ id=0.655 gl2=0.744 ac=0.630 doc=0.694 atc=0.571 agr=0.518 hosc_sel=0.676 hosc_lin=0.660
+   hosc_lin-id: +0.005 cluster CI (-0.076,+0.089) ns
+   hosc_sel-id: +0.021 cluster CI (-0.049,+0.092) ns
+   hosc_lin-agr: +0.141 cluster CI (-0.017,+0.293) ns
+   hosc_lin-atc: +0.088 cluster CI (-0.022,+0.200) ns
+   hosc_lin-gl2: -0.084 cluster CI (-0.208,+0.028) ns
+   agr-id: -0.137 cluster CI (-0.319,+0.054) ns
+camelyon   H0           id=+0.764 gl2=+0.731 ac=+0.717 doc=+0.844 atc=+0.846 agr=+0.173 hosc_sel=+0.844 hosc_lin=+0.810 | sel=doc ep_rho id:0.53 ac:0.58 doc:0.82 atc:0.79 agr:0.58 | w id:-0.01 ac:+0.01 doc:+0.19 atc:-0.01 agr:+0.10
+camelyon   H1           id=+0.909 gl2=+0.870 ac=+0.593 doc=+0.902 atc=+0.924 agr=+0.383 hosc_sel=+0.902 hosc_lin=+0.890 | sel=doc ep_rho id:0.66 ac:0.60 doc:0.80 atc:0.72 agr:0.54 | w id:-0.06 ac:+0.01 doc:+0.22 atc:+0.01 agr:+0.12
+camelyon   H2           id=+0.845 gl2=+0.769 ac=+0.470 doc=+0.793 atc=+0.612 agr=+0.720 hosc_sel=+0.612 hosc_lin=+0.773 | sel=atc ep_rho id:0.47 ac:0.36 doc:0.66 atc:0.73 agr:0.57 | w id:-0.01 ac:-0.02 doc:+0.10 atc:-0.02 agr:+0.20
+camelyon   H3           id=+0.505 gl2=+0.433 ac=+0.666 doc=+0.733 atc=+0.762 agr=+0.569 hosc_sel=+0.733 hosc_lin=+0.734 | sel=doc ep_rho id:0.62 ac:0.70 doc:0.82 atc:0.81 agr:0.62 | w id:+0.03 ac:+0.03 doc:+0.06 atc:+0.04 agr:+0.11
+camelyon   H4           id=-0.083 gl2=-0.152 ac=+0.558 doc=+0.779 atc=+0.876 agr=+0.930 hosc_sel=+0.779 hosc_lin=+0.758 | sel=doc ep_rho id:0.84 ac:0.60 doc:0.84 atc:0.84 agr:0.74 | w id:+0.11 ac:+0.02 doc:+0.03 atc:-0.02 agr:+0.11
+== camelyon mean ρ id=0.588 gl2=0.530 ac=0.601 doc=0.810 atc=0.804 agr=0.555 hosc_sel=0.774 hosc_lin=0.793
+   hosc_lin-id: +0.205 cluster CI (+0.104,+0.301) SIG+
+   hosc_sel-id: +0.186 cluster CI (+0.091,+0.277) SIG+
+   hosc_lin-agr: +0.238 cluster CI (+0.102,+0.387) SIG+
+   hosc_lin-atc: -0.011 cluster CI (-0.073,+0.047) ns
+   hosc_lin-gl2: +0.263 cluster CI (+0.148,+0.382) SIG+
+   agr-id: -0.033 cluster CI (-0.216,+0.156) ns
+iwildcam2  C230         id=+0.543 gl2=+0.701 ac=+0.450 doc=+0.566 atc=+0.424 agr=+0.795 hosc_sel=+0.566 hosc_lin=+0.686 | sel=doc ep_rho id:0.58 ac:0.60 doc:0.62 atc:0.57 agr:0.58 | w id:-0.13 ac:-0.07 doc:+0.30 atc:-0.03 agr:+0.06
+iwildcam2  C255         id=+0.774 gl2=+0.820 ac=+0.366 doc=+0.617 atc=+0.419 agr=+0.644 hosc_sel=+0.617 hosc_lin=+0.527 | sel=doc ep_rho id:0.47 ac:0.47 doc:0.50 atc:0.45 agr:0.41 | w id:-0.07 ac:+0.00 doc:+0.19 atc:-0.03 agr:+0.02
+iwildcam2  C296         id=+0.474 gl2=+0.594 ac=+0.542 doc=+0.518 atc=+0.466 agr=+0.830 hosc_sel=+0.474 hosc_lin=+0.723 | sel=id ep_rho id:0.48 ac:0.47 doc:0.47 atc:0.38 agr:0.27 | w id:-0.15 ac:+0.01 doc:+0.27 atc:-0.04 agr:+0.09
+iwildcam2  C307         id=+0.505 gl2=+0.692 ac=+0.590 doc=+0.707 atc=+0.723 agr=+0.861 hosc_sel=+0.861 hosc_lin=+0.910 | sel=agr ep_rho id:0.59 ac:0.53 doc:0.59 atc:0.50 agr:0.64 | w id:-0.16 ac:+0.03 doc:+0.22 atc:-0.03 agr:+0.07
+== iwildcam2 mean ρ id=0.574 gl2=0.702 ac=0.487 doc=0.602 atc=0.508 agr=0.782 hosc_sel=0.629 hosc_lin=0.712
+   hosc_lin-id: +0.138 cluster CI (+0.017,+0.284) SIG+
+   hosc_sel-id: +0.056 cluster CI (-0.024,+0.148) ns
+   hosc_lin-agr: -0.071 cluster CI (-0.191,+0.056) ns
+   hosc_lin-atc: +0.204 cluster CI (+0.106,+0.325) SIG+
+   hosc_lin-gl2: +0.010 cluster CI (-0.083,+0.125) ns
+   agr-id: +0.209 cluster CI (+0.045,+0.375) SIG+
+fmow       Africa       id=+0.964 gl2=+0.972 ac=+0.844 doc=+0.957 atc=+0.772 agr=-0.168 hosc_sel=+0.964 hosc_lin=+0.937 | sel=id ep_rho id:0.93 ac:0.82 doc:0.93 atc:0.88 agr:0.06 | w id:-0.00 ac:+0.06 doc:+0.08 atc:+0.03 agr:+0.01
+fmow       Americas     id=+0.948 gl2=+0.973 ac=+0.835 doc=+0.946 atc=+0.887 agr=+0.319 hosc_sel=+0.946 hosc_lin=+0.954 | sel=doc ep_rho id:0.93 ac:0.84 doc:0.93 atc:0.76 agr:0.16 | w id:+0.03 ac:+0.01 doc:+0.13 atc:+0.00 agr:+0.02
+fmow       Asia         id=+0.966 gl2=+0.978 ac=+0.885 doc=+0.971 atc=+0.937 agr=+0.408 hosc_sel=+0.966 hosc_lin=+0.962 | sel=id ep_rho id:0.91 ac:0.84 doc:0.89 atc:0.83 agr:0.23 | w id:+0.05 ac:+0.02 doc:+0.13 atc:-0.01 agr:-0.01
+fmow       Europe       id=+0.949 gl2=+0.961 ac=+0.889 doc=+0.955 atc=+0.928 agr=+0.155 hosc_sel=+0.949 hosc_lin=+0.956 | sel=id ep_rho id:0.93 ac:0.84 doc:0.92 atc:0.85 agr:0.23 | w id:+0.09 ac:+0.05 doc:+0.01 atc:+0.00 agr:+0.04
+== fmow mean ρ id=0.957 gl2=0.971 ac=0.863 doc=0.957 atc=0.881 agr=0.178 hosc_sel=0.956 hosc_lin=0.952
+   hosc_lin-id: -0.005 cluster CI (-0.023,+0.015) ns
+   hosc_sel-id: -0.000 cluster CI (-0.013,+0.012) ns
+   hosc_lin-agr: +0.774 cluster CI (+0.521,+1.040) SIG+
+   hosc_lin-atc: +0.071 cluster CI (+0.032,+0.131) SIG+
+   hosc_lin-gl2: -0.019 cluster CI (-0.042,-0.004) SIG-
+   agr-id: -0.778 cluster CI (-1.037,-0.536) SIG-
+domainnet  clipart      id=+0.984 gl2=+0.985 ac=+0.805 doc=+0.952 atc=+0.789 agr=+0.944 hosc_sel=+0.952 hosc_lin=+0.890 | sel=doc ep_rho id:0.96 ac:0.77 doc:0.96 atc:0.91 agr:0.95 | w id:-0.08 ac:+0.01 doc:+0.24 atc:+0.26 agr:+0.14
+domainnet  painting     id=+0.935 gl2=+0.952 ac=+0.812 doc=+0.978 atc=+0.957 agr=+0.965 hosc_sel=+0.935 hosc_lin=+0.986 | sel=id ep_rho id:0.97 ac:0.75 doc:0.94 atc:0.85 agr:0.94 | w id:-0.09 ac:+0.01 doc:+0.29 atc:+0.08 agr:+0.20
+domainnet  real         id=+0.981 gl2=+0.986 ac=+0.874 doc=+0.988 atc=+0.888 agr=+0.977 hosc_sel=+0.988 hosc_lin=+0.991 | sel=doc ep_rho id:0.97 ac:0.79 doc:0.97 atc:0.89 agr:0.96 | w id:+0.20 ac:+0.02 doc:+0.30 atc:-0.05 agr:+0.00
+domainnet  sketch       id=+0.979 gl2=+0.972 ac=+0.854 doc=+0.988 atc=+0.974 agr=+0.962 hosc_sel=+0.988 hosc_lin=+0.977 | sel=doc ep_rho id:0.94 ac:0.75 doc:0.96 atc:0.89 agr:0.95 | w id:-0.11 ac:-0.01 doc:+0.36 atc:+0.21 agr:+0.08
+== domainnet mean ρ id=0.969 gl2=0.974 ac=0.836 doc=0.977 atc=0.902 agr=0.962 hosc_sel=0.966 hosc_lin=0.961
+   hosc_lin-id: -0.008 cluster CI (-0.040,+0.023) ns
+   hosc_sel-id: -0.004 cluster CI (-0.023,+0.012) ns
+   hosc_lin-agr: -0.001 cluster CI (-0.027,+0.032) ns
+   hosc_lin-atc: +0.059 cluster CI (+0.026,+0.113) SIG+
+   hosc_lin-gl2: -0.013 cluster CI (-0.048,+0.016) ns
+   agr-id: -0.007 cluster CI (-0.043,+0.023) ns
+
+== POOLED over datasets (unweighted mean of dataset means)
+  id        pacs 0.709 office 0.926 terra 0.761 iwildc 0.655 camely 0.588 iwildc 0.574 fmow 0.957 domain 0.969   mean 0.767
+  gl2       pacs 0.737 office 0.966 terra 0.748 iwildc 0.744 camely 0.530 iwildc 0.702 fmow 0.971 domain 0.974   mean 0.796
+  ac        pacs 0.458 office 0.755 terra 0.601 iwildc 0.630 camely 0.601 iwildc 0.487 fmow 0.863 domain 0.836   mean 0.654
+  doc       pacs 0.639 office 0.918 terra 0.660 iwildc 0.694 camely 0.810 iwildc 0.602 fmow 0.957 domain 0.977   mean 0.782
+  atc       pacs 0.475 office 0.895 terra 0.505 iwildc 0.571 camely 0.804 iwildc 0.508 fmow 0.881 domain 0.902   mean 0.693
+  agr       pacs 0.898 office 0.867 terra -0.106 iwildc 0.518 camely 0.555 iwildc 0.782 fmow 0.178 domain 0.962   mean 0.582
+  hosc_sel  pacs 0.796 office 0.876 terra 0.757 iwildc 0.676 camely 0.774 iwildc 0.629 fmow 0.956 domain 0.966   mean 0.804
+  hosc_lin  pacs 0.760 office 0.949 terra 0.522 iwildc 0.660 camely 0.793 iwildc 0.712 fmow 0.952 domain 0.961   mean 0.788

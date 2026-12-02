@@ -1,0 +1,87 @@
+bde8aaa6c847ed7c87cdbdd24be1deaeb928e070a0ba8e15b29570c1e11737e3  explore/p8_dev2.py
+pacs       art_painting id=+0.761 gl2=+0.811 ac=+0.761 doc=+0.744 atc=+0.559 agr=+0.945 hosc_sel=+0.945 hosc_lin=+0.862 | sel=agr ep_rho id:0.53 ac:0.47 doc:0.42 atc:0.16 agr:0.87 | w id:+0.01 ac:+0.23 doc:+0.05 atc:-0.10 agr:+0.50
+pacs       cartoon      id=+0.789 gl2=+0.884 ac=+0.262 doc=+0.617 atc=+0.283 agr=+0.873 hosc_sel=+0.789 hosc_lin=+0.731 | sel=id ep_rho id:0.69 ac:0.27 doc:0.21 atc:0.01 agr:0.53 | w id:+0.01 ac:+0.10 doc:+0.49 atc:+0.00 agr:+0.35
+pacs       photo        id=+0.791 gl2=+0.849 ac=+0.446 doc=+0.597 atc=+0.645 agr=+0.957 hosc_sel=+0.957 hosc_lin=+0.739 | sel=agr ep_rho id:0.64 ac:0.58 doc:0.57 atc:0.27 agr:0.76 | w id:-0.05 ac:+0.17 doc:+0.44 atc:-0.30 agr:+0.21
+pacs       sketch       id=+0.494 gl2=+0.402 ac=+0.362 doc=+0.597 atc=+0.414 agr=+0.818 hosc_sel=+0.494 hosc_lin=+0.706 | sel=id ep_rho id:0.89 ac:0.56 doc:0.65 atc:0.55 agr:0.70 | w id:+0.02 ac:+0.11 doc:+0.09 atc:+0.16 agr:+0.55
+== pacs mean ρ id=0.709 gl2=0.737 doc=0.639 atc=0.475 agr=0.898 hosc_sel=0.796 hosc_lin=0.760 ra_gl2_doc=0.742 ra_gl2_doc_atc=0.675 ra_gl2_doc_agr=0.852 relw=0.841 relw_gl2=0.814 agr_top=0.959 ra_gl2_doc_agrtop=0.863
+officehome Art          id=+0.892 gl2=+0.959 ac=+0.828 doc=+0.963 atc=+0.958 agr=+0.976 hosc_sel=+0.892 hosc_lin=+0.992 | sel=id ep_rho id:0.89 ac:0.62 doc:0.82 atc:0.72 agr:0.82 | w id:-0.02 ac:-0.02 doc:+0.09 atc:+0.19 agr:+0.17
+officehome Clipart      id=+0.900 gl2=+0.932 ac=+0.523 doc=+0.739 atc=+0.686 agr=+0.609 hosc_sel=+0.686 hosc_lin=+0.840 | sel=atc ep_rho id:0.94 ac:0.75 doc:0.95 atc:0.96 agr:0.92 | w id:+0.03 ac:-0.02 doc:+0.08 atc:+0.16 agr:+0.09
+officehome Product      id=+0.973 gl2=+0.992 ac=+0.829 doc=+0.987 atc=+0.987 agr=+0.924 hosc_sel=+0.987 hosc_lin=+0.985 | sel=doc ep_rho id:0.90 ac:0.68 doc:0.91 atc:0.90 agr:0.84 | w id:-0.09 ac:-0.07 doc:+0.38 atc:+0.06 agr:+0.11
+officehome Real World   id=+0.937 gl2=+0.979 ac=+0.841 doc=+0.983 atc=+0.949 agr=+0.961 hosc_sel=+0.937 hosc_lin=+0.979 | sel=id ep_rho id:0.90 ac:0.69 doc:0.88 atc:0.85 agr:0.88 | w id:-0.03 ac:-0.01 doc:+0.18 atc:+0.04 agr:+0.20
+== officehome mean ρ id=0.926 gl2=0.966 doc=0.918 atc=0.895 agr=0.867 hosc_sel=0.876 hosc_lin=0.949 ra_gl2_doc=0.959 ra_gl2_doc_atc=0.947 ra_gl2_doc_agr=0.964 relw=0.936 relw_gl2=0.964 agr_top=0.987 ra_gl2_doc_agrtop=0.978
+terra      L100         id=+0.950 gl2=+0.913 ac=+0.696 doc=+0.858 atc=+0.595 agr=-0.205 hosc_sel=+0.950 hosc_lin=+0.693 | sel=id ep_rho id:0.72 ac:0.72 doc:0.69 atc:0.63 agr:0.39 | w id:+0.23 ac:+0.10 doc:-0.24 atc:+0.08 agr:+0.06
+terra      L38          id=+0.325 gl2=+0.354 ac=+0.324 doc=+0.091 atc=-0.203 agr=-0.485 hosc_sel=+0.325 hosc_lin=+0.016 | sel=id ep_rho id:0.75 ac:0.74 doc:0.74 atc:0.66 agr:0.48 | w id:+0.11 ac:+0.22 doc:-0.15 atc:-0.04 agr:+0.13
+terra      L43          id=+0.964 gl2=+0.909 ac=+0.665 doc=+0.903 atc=+0.832 agr=+0.389 hosc_sel=+0.964 hosc_lin=+0.586 | sel=id ep_rho id:0.66 ac:0.56 doc:0.49 atc:0.51 agr:0.00 | w id:+0.18 ac:+0.31 doc:-0.34 atc:+0.13 agr:-0.06
+terra      L46          id=+0.803 gl2=+0.818 ac=+0.719 doc=+0.789 atc=+0.796 agr=-0.122 hosc_sel=+0.789 hosc_lin=+0.793 | sel=doc ep_rho id:0.40 ac:0.52 doc:0.54 atc:0.42 agr:0.15 | w id:-0.05 ac:+0.04 doc:+0.07 atc:+0.08 agr:+0.01
+== terra mean ρ id=0.761 gl2=0.748 doc=0.660 atc=0.505 agr=-0.106 hosc_sel=0.757 hosc_lin=0.522 ra_gl2_doc=0.715 ra_gl2_doc_atc=0.679 ra_gl2_doc_agr=0.582 relw=0.681 relw_gl2=0.722 agr_top=0.622 ra_gl2_doc_agrtop=0.737
+iwildcam   C120         id=+0.769 gl2=+0.839 ac=+0.732 doc=+0.842 atc=+0.733 agr=+0.292 hosc_sel=+0.769 hosc_lin=+0.597 | sel=id ep_rho id:0.71 ac:0.64 doc:0.70 atc:0.61 agr:0.51 | w id:-0.01 ac:+0.12 doc:+0.06 atc:-0.07 agr:+0.24
+iwildcam   C2           id=+0.729 gl2=+0.701 ac=+0.517 doc=+0.628 atc=+0.405 agr=+0.694 hosc_sel=+0.628 hosc_lin=+0.745 | sel=doc ep_rho id:0.62 ac:0.61 doc:0.64 atc:0.53 agr:0.46 | w id:-0.17 ac:+0.01 doc:+0.36 atc:-0.16 agr:+0.08
+iwildcam   C26          id=+0.779 gl2=+0.892 ac=+0.834 doc=+0.890 atc=+0.868 agr=+0.216 hosc_sel=+0.890 hosc_lin=+0.751 | sel=doc ep_rho id:0.54 ac:0.50 doc:0.56 atc:0.38 agr:0.21 | w id:-0.00 ac:-0.16 doc:+0.29 atc:-0.07 agr:+0.06
+iwildcam   C54          id=+0.343 gl2=+0.543 ac=+0.438 doc=+0.415 atc=+0.278 agr=+0.869 hosc_sel=+0.415 hosc_lin=+0.545 | sel=doc ep_rho id:0.65 ac:0.64 doc:0.70 atc:0.63 agr:0.52 | w id:+0.09 ac:-0.03 doc:-0.02 atc:+0.07 agr:+0.04
+== iwildcam mean ρ id=0.655 gl2=0.744 doc=0.694 atc=0.571 agr=0.518 hosc_sel=0.676 hosc_lin=0.660 ra_gl2_doc=0.739 ra_gl2_doc_atc=0.706 ra_gl2_doc_agr=0.769 relw=0.707 relw_gl2=0.744 agr_top=0.852 ra_gl2_doc_agrtop=0.803
+camelyon   H0           id=+0.764 gl2=+0.731 ac=+0.717 doc=+0.844 atc=+0.846 agr=+0.173 hosc_sel=+0.844 hosc_lin=+0.810 | sel=doc ep_rho id:0.53 ac:0.58 doc:0.82 atc:0.79 agr:0.58 | w id:-0.01 ac:+0.01 doc:+0.19 atc:-0.01 agr:+0.10
+camelyon   H1           id=+0.909 gl2=+0.870 ac=+0.593 doc=+0.902 atc=+0.924 agr=+0.383 hosc_sel=+0.902 hosc_lin=+0.890 | sel=doc ep_rho id:0.66 ac:0.60 doc:0.80 atc:0.72 agr:0.54 | w id:-0.06 ac:+0.01 doc:+0.22 atc:+0.01 agr:+0.12
+camelyon   H2           id=+0.845 gl2=+0.769 ac=+0.470 doc=+0.793 atc=+0.612 agr=+0.720 hosc_sel=+0.612 hosc_lin=+0.773 | sel=atc ep_rho id:0.47 ac:0.36 doc:0.66 atc:0.73 agr:0.57 | w id:-0.01 ac:-0.02 doc:+0.10 atc:-0.02 agr:+0.20
+camelyon   H3           id=+0.505 gl2=+0.433 ac=+0.666 doc=+0.733 atc=+0.762 agr=+0.569 hosc_sel=+0.733 hosc_lin=+0.734 | sel=doc ep_rho id:0.62 ac:0.70 doc:0.82 atc:0.81 agr:0.62 | w id:+0.03 ac:+0.03 doc:+0.06 atc:+0.04 agr:+0.11
+camelyon   H4           id=-0.083 gl2=-0.152 ac=+0.558 doc=+0.779 atc=+0.876 agr=+0.930 hosc_sel=+0.779 hosc_lin=+0.758 | sel=doc ep_rho id:0.84 ac:0.60 doc:0.84 atc:0.84 agr:0.74 | w id:+0.11 ac:+0.02 doc:+0.03 atc:-0.02 agr:+0.11
+== camelyon mean ρ id=0.588 gl2=0.530 doc=0.810 atc=0.804 agr=0.555 hosc_sel=0.774 hosc_lin=0.793 ra_gl2_doc=0.687 ra_gl2_doc_atc=0.767 ra_gl2_doc_agr=0.760 relw=0.820 relw_gl2=0.692 agr_top=0.867 ra_gl2_doc_agrtop=0.797
+iwildcam2  C230         id=+0.543 gl2=+0.701 ac=+0.450 doc=+0.566 atc=+0.424 agr=+0.795 hosc_sel=+0.566 hosc_lin=+0.686 | sel=doc ep_rho id:0.58 ac:0.60 doc:0.62 atc:0.57 agr:0.58 | w id:-0.13 ac:-0.07 doc:+0.30 atc:-0.03 agr:+0.06
+iwildcam2  C255         id=+0.774 gl2=+0.820 ac=+0.366 doc=+0.617 atc=+0.419 agr=+0.644 hosc_sel=+0.617 hosc_lin=+0.527 | sel=doc ep_rho id:0.47 ac:0.47 doc:0.50 atc:0.45 agr:0.41 | w id:-0.07 ac:+0.00 doc:+0.19 atc:-0.03 agr:+0.02
+iwildcam2  C296         id=+0.474 gl2=+0.594 ac=+0.542 doc=+0.518 atc=+0.466 agr=+0.830 hosc_sel=+0.474 hosc_lin=+0.723 | sel=id ep_rho id:0.48 ac:0.47 doc:0.47 atc:0.38 agr:0.27 | w id:-0.15 ac:+0.01 doc:+0.27 atc:-0.04 agr:+0.09
+iwildcam2  C307         id=+0.505 gl2=+0.692 ac=+0.590 doc=+0.707 atc=+0.723 agr=+0.861 hosc_sel=+0.861 hosc_lin=+0.910 | sel=agr ep_rho id:0.59 ac:0.53 doc:0.59 atc:0.50 agr:0.64 | w id:-0.16 ac:+0.03 doc:+0.22 atc:-0.03 agr:+0.07
+== iwildcam2 mean ρ id=0.574 gl2=0.702 doc=0.602 atc=0.508 agr=0.782 hosc_sel=0.629 hosc_lin=0.712 ra_gl2_doc=0.675 ra_gl2_doc_atc=0.638 ra_gl2_doc_agr=0.805 relw=0.662 relw_gl2=0.697 agr_top=0.884 ra_gl2_doc_agrtop=0.795
+fmow       Africa       id=+0.964 gl2=+0.972 ac=+0.844 doc=+0.957 atc=+0.772 agr=-0.168 hosc_sel=+0.964 hosc_lin=+0.937 | sel=id ep_rho id:0.93 ac:0.82 doc:0.93 atc:0.88 agr:0.06 | w id:-0.00 ac:+0.06 doc:+0.08 atc:+0.03 agr:+0.01
+fmow       Americas     id=+0.948 gl2=+0.973 ac=+0.835 doc=+0.946 atc=+0.887 agr=+0.319 hosc_sel=+0.946 hosc_lin=+0.954 | sel=doc ep_rho id:0.93 ac:0.84 doc:0.93 atc:0.76 agr:0.16 | w id:+0.03 ac:+0.01 doc:+0.13 atc:+0.00 agr:+0.02
+fmow       Asia         id=+0.966 gl2=+0.978 ac=+0.885 doc=+0.971 atc=+0.937 agr=+0.408 hosc_sel=+0.966 hosc_lin=+0.962 | sel=id ep_rho id:0.91 ac:0.84 doc:0.89 atc:0.83 agr:0.23 | w id:+0.05 ac:+0.02 doc:+0.13 atc:-0.01 agr:-0.01
+fmow       Europe       id=+0.949 gl2=+0.961 ac=+0.889 doc=+0.955 atc=+0.928 agr=+0.155 hosc_sel=+0.949 hosc_lin=+0.956 | sel=id ep_rho id:0.93 ac:0.84 doc:0.92 atc:0.85 agr:0.23 | w id:+0.09 ac:+0.05 doc:+0.01 atc:+0.00 agr:+0.04
+== fmow mean ρ id=0.957 gl2=0.971 doc=0.957 atc=0.881 agr=0.178 hosc_sel=0.956 hosc_lin=0.952 ra_gl2_doc=0.973 ra_gl2_doc_atc=0.965 ra_gl2_doc_agr=0.883 relw=0.961 relw_gl2=0.972 agr_top=0.860 ra_gl2_doc_agrtop=0.968
+domainnet  clipart      id=+0.984 gl2=+0.985 ac=+0.805 doc=+0.952 atc=+0.789 agr=+0.944 hosc_sel=+0.952 hosc_lin=+0.890 | sel=doc ep_rho id:0.96 ac:0.77 doc:0.96 atc:0.91 agr:0.95 | w id:-0.08 ac:+0.01 doc:+0.24 atc:+0.26 agr:+0.14
+domainnet  painting     id=+0.935 gl2=+0.952 ac=+0.812 doc=+0.978 atc=+0.957 agr=+0.965 hosc_sel=+0.935 hosc_lin=+0.986 | sel=id ep_rho id:0.97 ac:0.75 doc:0.94 atc:0.85 agr:0.94 | w id:-0.09 ac:+0.01 doc:+0.29 atc:+0.08 agr:+0.20
+domainnet  real         id=+0.981 gl2=+0.986 ac=+0.874 doc=+0.988 atc=+0.888 agr=+0.977 hosc_sel=+0.988 hosc_lin=+0.991 | sel=doc ep_rho id:0.97 ac:0.79 doc:0.97 atc:0.89 agr:0.96 | w id:+0.20 ac:+0.02 doc:+0.30 atc:-0.05 agr:+0.00
+domainnet  sketch       id=+0.979 gl2=+0.972 ac=+0.854 doc=+0.988 atc=+0.974 agr=+0.962 hosc_sel=+0.988 hosc_lin=+0.977 | sel=doc ep_rho id:0.94 ac:0.75 doc:0.96 atc:0.89 agr:0.95 | w id:-0.11 ac:-0.01 doc:+0.36 atc:+0.21 agr:+0.08
+== domainnet mean ρ id=0.969 gl2=0.974 doc=0.977 atc=0.902 agr=0.962 hosc_sel=0.966 hosc_lin=0.961 ra_gl2_doc=0.983 ra_gl2_doc_atc=0.974 ra_gl2_doc_agr=0.985 relw=0.979 relw_gl2=0.983 agr_top=0.993 ra_gl2_doc_agrtop=0.991
+
+== POOLED over datasets (unweighted mean of dataset means)
+  id        pacs 0.709 office 0.926 terra 0.761 iwildc 0.655 camely 0.588 iwildc 0.574 fmow 0.957 domain 0.969   mean 0.767
+  gl2       pacs 0.737 office 0.966 terra 0.748 iwildc 0.744 camely 0.530 iwildc 0.702 fmow 0.971 domain 0.974   mean 0.796
+  doc       pacs 0.639 office 0.918 terra 0.660 iwildc 0.694 camely 0.810 iwildc 0.602 fmow 0.957 domain 0.977   mean 0.782
+  atc       pacs 0.475 office 0.895 terra 0.505 iwildc 0.571 camely 0.804 iwildc 0.508 fmow 0.881 domain 0.902   mean 0.693
+  agr       pacs 0.898 office 0.867 terra -0.106 iwildc 0.518 camely 0.555 iwildc 0.782 fmow 0.178 domain 0.962   mean 0.582
+  hosc_sel  pacs 0.796 office 0.876 terra 0.757 iwildc 0.676 camely 0.774 iwildc 0.629 fmow 0.956 domain 0.966   mean 0.804
+  hosc_lin  pacs 0.760 office 0.949 terra 0.522 iwildc 0.660 camely 0.793 iwildc 0.712 fmow 0.952 domain 0.961   mean 0.788
+  ra_gl2_doc pacs 0.742 office 0.959 terra 0.715 iwildc 0.739 camely 0.687 iwildc 0.675 fmow 0.973 domain 0.983   mean 0.809
+  ra_gl2_doc_atc pacs 0.675 office 0.947 terra 0.679 iwildc 0.706 camely 0.767 iwildc 0.638 fmow 0.965 domain 0.974   mean 0.794
+  ra_gl2_doc_agr pacs 0.852 office 0.964 terra 0.582 iwildc 0.769 camely 0.760 iwildc 0.805 fmow 0.883 domain 0.985   mean 0.825
+  relw      pacs 0.841 office 0.936 terra 0.681 iwildc 0.707 camely 0.820 iwildc 0.662 fmow 0.961 domain 0.979   mean 0.823
+  relw_gl2  pacs 0.814 office 0.964 terra 0.722 iwildc 0.744 camely 0.692 iwildc 0.697 fmow 0.972 domain 0.983   mean 0.823
+  agr_top   pacs 0.959 office 0.987 terra 0.622 iwildc 0.852 camely 0.867 iwildc 0.884 fmow 0.860 domain 0.993   mean 0.878
+  ra_gl2_doc_agrtop pacs 0.863 office 0.978 terra 0.737 iwildc 0.803 camely 0.797 iwildc 0.795 fmow 0.968 domain 0.991   mean 0.867
+
+== Δρ per dataset (cluster-bootstrap CI) and DerSimonian-Laird random-effects pooled Δ over the 8 datasets
+  hosc_sel           - id   pooled +0.016 (-0.010,+0.042) ns   worst -0.050 | pacs +0.087* office -0.050! terra -0.004  iwildc +0.021  camely +0.186* iwildc +0.056  fmow -0.000  domain -0.004 
+  hosc_sel           - gl2  pooled -0.002 (-0.038,+0.035) ns   worst -0.090 | pacs +0.060* office -0.090! terra +0.009  iwildc -0.068  camely +0.243* iwildc -0.072  fmow -0.015! domain -0.008 
+  hosc_sel           - doc  pooled +0.002 (-0.022,+0.025) ns   worst -0.042 | pacs +0.158* office -0.042  terra +0.097* iwildc -0.018  camely -0.036! iwildc +0.027  fmow -0.001  domain -0.011!
+  hosc_lin           - id   pooled +0.011 (-0.043,+0.065) ns   worst -0.239 | pacs +0.051  office +0.023  terra -0.239! iwildc +0.005  camely +0.205* iwildc +0.138* fmow -0.005  domain -0.008 
+  hosc_lin           - gl2  pooled -0.012 (-0.060,+0.035) ns   worst -0.226 | pacs +0.023  office -0.017  terra -0.226! iwildc -0.084  camely +0.263* iwildc +0.010  fmow -0.019! domain -0.013 
+  hosc_lin           - doc  pooled +0.007 (-0.025,+0.039) ns   worst -0.138 | pacs +0.121* office +0.031  terra -0.138! iwildc -0.035  camely -0.017  iwildc +0.110* fmow -0.005  domain -0.016!
+  ra_gl2_doc         - id   pooled +0.033 (+0.006,+0.061) SIG+ worst -0.045 | pacs +0.033  office +0.033* terra -0.045! iwildc +0.084* camely +0.099* iwildc +0.101* fmow +0.016* domain +0.013*
+  ra_gl2_doc         - gl2  pooled +0.002 (-0.016,+0.020) ns   worst -0.033 | pacs +0.005  office -0.006  terra -0.033  iwildc -0.005  camely +0.157* iwildc -0.027  fmow +0.002  domain +0.009 
+  ra_gl2_doc         - doc  pooled +0.025 (-0.004,+0.053) ns   worst -0.123 | pacs +0.103* office +0.041* terra +0.055* iwildc +0.045  camely -0.123! iwildc +0.073* fmow +0.016* domain +0.006 
+  ra_gl2_doc_atc     - id   pooled +0.021 (-0.014,+0.056) ns   worst -0.082 | pacs -0.034  office +0.021  terra -0.082! iwildc +0.052  camely +0.180* iwildc +0.064  fmow +0.008  domain +0.004 
+  ra_gl2_doc_atc     - gl2  pooled -0.012 (-0.044,+0.020) ns   worst -0.070 | pacs -0.061  office -0.019  terra -0.070! iwildc -0.037  camely +0.237* iwildc -0.064! fmow -0.006  domain +0.000 
+  ra_gl2_doc_atc     - doc  pooled +0.009 (-0.006,+0.023) ns   worst -0.043 | pacs +0.037  office +0.029* terra +0.018  iwildc +0.012  camely -0.043! iwildc +0.036* fmow +0.007  domain -0.003 
+  ra_gl2_doc_agr     - id   pooled +0.052 (-0.014,+0.119) ns   worst -0.178 | pacs +0.143* office +0.039* terra -0.178! iwildc +0.114* camely +0.172* iwildc +0.231* fmow -0.074! domain +0.016*
+  ra_gl2_doc_agr     - gl2  pooled +0.024 (-0.026,+0.074) ns   worst -0.166 | pacs +0.116* office -0.001  terra -0.166! iwildc +0.025  camely +0.229* iwildc +0.103* fmow -0.088! domain +0.011 
+  ra_gl2_doc_agr     - doc  pooled +0.034 (-0.017,+0.084) ns   worst -0.078 | pacs +0.214* office +0.047* terra -0.078! iwildc +0.075  camely -0.051! iwildc +0.203* fmow -0.074! domain +0.008 
+  relw               - id   pooled +0.041 (+0.003,+0.079) SIG+ worst -0.080 | pacs +0.132* office +0.010  terra -0.080! iwildc +0.052  camely +0.232* iwildc +0.088* fmow +0.004  domain +0.010 
+  relw               - gl2  pooled +0.009 (-0.028,+0.046) ns   worst -0.068 | pacs +0.104* office -0.030  terra -0.068  iwildc -0.037  camely +0.290* iwildc -0.040  fmow -0.010  domain +0.005 
+  relw               - doc  pooled +0.017 (+0.002,+0.033) SIG+ worst +0.002 | pacs +0.202* office +0.018  terra +0.020  iwildc +0.012  camely +0.010  iwildc +0.060* fmow +0.004  domain +0.002 
+  relw_gl2           - id   pooled +0.046 (+0.016,+0.076) SIG+ worst -0.039 | pacs +0.105* office +0.038* terra -0.039  iwildc +0.089* camely +0.104* iwildc +0.124* fmow +0.015* domain +0.014*
+  relw_gl2           - gl2  pooled +0.011 (-0.007,+0.029) ns   worst -0.026 | pacs +0.078* office -0.002  terra -0.026  iwildc -0.000  camely +0.162* iwildc -0.004  fmow +0.001  domain +0.009*
+  relw_gl2           - doc  pooled +0.031 (+0.000,+0.062) SIG+ worst -0.118 | pacs +0.176* office +0.046* terra +0.062* iwildc +0.050  camely -0.118! iwildc +0.095* fmow +0.015* domain +0.006 
+  agr_top            - id   pooled +0.097 (+0.004,+0.190) SIG+ worst -0.138 | pacs +0.250* office +0.062* terra -0.138! iwildc +0.197* camely +0.280* iwildc +0.310* fmow -0.096! domain +0.024*
+  agr_top            - gl2  pooled +0.066 (-0.002,+0.135) ns   worst -0.126 | pacs +0.222* office +0.022* terra -0.126! iwildc +0.108* camely +0.337* iwildc +0.182* fmow -0.111! domain +0.020*
+  agr_top            - doc  pooled +0.073 (+0.012,+0.134) SIG+ worst -0.097 | pacs +0.320* office +0.069* terra -0.038  iwildc +0.158* camely +0.057* iwildc +0.282* fmow -0.097! domain +0.017*
+  ra_gl2_doc_agrtop  - id   pooled +0.082 (+0.034,+0.131) SIG+ worst -0.024 | pacs +0.154* office +0.053* terra -0.024  iwildc +0.148* camely +0.210* iwildc +0.222* fmow +0.011  domain +0.021*
+  ra_gl2_doc_agrtop  - gl2  pooled +0.044 (+0.013,+0.074) SIG+ worst -0.012 | pacs +0.127* office +0.013  terra -0.012  iwildc +0.060* camely +0.267* iwildc +0.094* fmow -0.003  domain +0.017*
+  ra_gl2_doc_agrtop  - doc  pooled +0.064 (+0.029,+0.099) SIG+ worst -0.013 | pacs +0.225* office +0.060* terra +0.076* iwildc +0.109* camely -0.013  iwildc +0.193* fmow +0.010  domain +0.014*

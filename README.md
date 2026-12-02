@@ -1,19 +1,19 @@
 # TriRank: pre-registered ranking of models by out-of-distribution accuracy
 
 Code, frozen evaluation scripts, pre-registration log and result summaries for the paper
-**"Source and Target Evidence Are Complementary: Pre-Registered Ranking of Models by Out-of-Distribution Accuracy"**
+**"Ranking Models Under Distribution Shift with Source and Target Evidence"**
 (Pranjal Kumar, Muktesh Gupta).
 
 Given a pool of models trained on labelled source domains, TriRank ranks them by their accuracy on an unseen target domain
 using unlabelled target images. It sums three within-pool ranks:
 
-- **GL2**: ID accuracy blended with leave-one-source-out retraining accuracy, weighted by source-only reliabilities
-  (`tools/eval_p6.py`);
+- **LB** (leave-one-source-out blend; `gl2` in the code): ID accuracy blended with leave-one-source-out retraining accuracy,
+  weighted by source-only reliabilities (`tools/eval_p6.py`);
 - **DoC**: ID accuracy minus the drop in mean max-softmax from source validation to target;
 - **elite agreement**: agreement with the leave-one-out majority vote of the top quarter of the pool ranked by
-  zr(GL2) + zr(DoC).
+  zr(LB) + zr(DoC).
 
-**TriRank-0** replaces GL2 by ID accuracy and needs no retraining.
+**TriRank-0** replaces LB by ID accuracy and needs no retraining.
 
 ## Repository layout
 

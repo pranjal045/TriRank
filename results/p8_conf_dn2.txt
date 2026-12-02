@@ -1,0 +1,17 @@
+66f67c7feff076d4f3bb066c9f7150a78e65b81946fdf40e2fddb417a5c3962d  tools/eval_p8.py
+6e9c85458aa47b3e91b8b44c2007e6cc3f2656fff6056e1f7a84a0823249eed4  tools/eval_p6.py
+
+######## domainnet2: targets ['infograph', 'quickdraw'], 40 recipes each
+  ρ id       mean 0.902  per target +0.933 +0.871
+  ρ gl2      mean 0.922  per target +0.976 +0.869
+  ρ doc      mean 0.718  per target +0.954 +0.482
+  ρ atc      mean 0.692  per target +0.889 +0.494
+  ρ ac       mean 0.642  per target +0.858 +0.425
+  ρ agr      mean 0.417  per target +0.765 +0.070
+  ρ trirank  mean 0.927  per target +0.972 +0.881
+  TriRank − id   +0.024  CI (-0.037,+0.090)  cluster CI (-0.048,+0.110)  wins 2/2  not significant
+  TriRank − doc  +0.208  CI (+0.105,+0.345)  cluster CI (+0.102,+0.351)  wins 2/2  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.004  CI (-0.046,+0.061)  cluster CI (-0.055,+0.065)  wins 1/2  not significant
+  TriRank − atc  +0.235  CI (+0.128,+0.374)  cluster CI (+0.125,+0.385)  wins 2/2  SUPPORTED (TriRank better)
+  TriRank − agr  +0.509  CI (+0.323,+0.707)  cluster CI (+0.302,+0.735)  wins 2/2  SUPPORTED (TriRank better)
+  TriRank − ac   +0.285  CI (+0.167,+0.443)  cluster CI (+0.156,+0.470)  wins 2/2  SUPPORTED (TriRank better)

@@ -1,0 +1,294 @@
+2026-11-17 09:14:57 s1_pacs start analyze pacs/photo
+2026-11-17 09:33:37 s1_pacs start analyze2 pacs/photo
+2026-11-17 09:33:42 s1_pacs start train pacs/sketch
+2026-11-17 10:50:51 s1_pacs start analyze pacs/sketch
+2026-11-17 11:28:57 s1_pacs start analyze2 pacs/sketch
+2026-11-17 11:33:41 s1_pacs done
+2026-11-17 11:33:44 s2_ohAC start analyze officehome/Art
+2026-11-17 15:43:11 s2_ohAC start analyze2 officehome/Art
+2026-11-17 15:51:46 s2_ohAC start analyze officehome/Clipart
+2026-11-17 18:38:44 s2_ohAC start analyze2 officehome/Clipart
+2026-11-17 18:45:28 s2_ohAC done
+2026-11-17 18:45:30 s5_probe_pacs start analyze3 pacs
+2026-11-17 19:10:23 s5_probe_pacs done
+2026-11-17 19:10:26 s3_Product start train officehome/Product
+2026-11-17 20:57:45 s3_Product start analyze officehome/Product
+2026-11-18 01:08:36 s3_Product start analyze2 officehome/Product
+2026-11-18 01:15:57 s3_Product done
+2026-11-18 01:15:59 s4_Real_World start train officehome/Real_World
+2026-11-18 01:20:00 s6_probe_oh start analyze3 officehome
+2026-11-18 01:51:03 s6_probe_oh done
+2026-11-18 01:51:05 s4b_Real_World start train officehome/Real_World
+2026-11-18 06:07:24 s4b_Real_World start analyze officehome/Real_World
+2026-11-18 13:03:44 s4b_Real_World note: killed analyze shard1 (OOM contention on shared MIG); fix-up 43709 covers its items
+2026-11-18 13:59:31 s4b_Real_World start analyze2 officehome/Real_World
+2026-11-18 14:15:44 s4b_Real_World start analyze3 officehome/Real_World
+2026-11-18 14:33:52 s4b_Real_World done
+2026-11-18 14:33:54 s4c_RW_fixup start analyze
+2026-11-18 16:21:20 s4c_RW_fixup killed externally (Exit_status 271 = SIGTERM) at ~16:17 after 5/18; resubmitting as s4d
+2026-11-18 17:18:29 s4e_RW_fixup resubmitted on user instruction
+2026-11-18 17:39:20 s4e_RW_fixup start analyze
+2026-11-18 18:03:57 s4e qdel (OOM in attributions: MIG shared, ~55 GB of others procs listed); s4f with ACE_ATTR_BS=32
+2026-11-18 18:15:32 s4f_RW_fixup start analyze
+2026-11-18 22:44:56 s4f_RW_fixup start analyze2
+2026-11-18 22:45:01 s4f_RW_fixup start analyze3
+2026-11-18 22:45:05 s4f_RW_fixup done
+2026-11-18 23:42:57 s7_a4_pacs start smoke (vit_base x2)
+2026-11-18 23:52:22 s7_a4_pacs start full pacs
+2026-11-19 00:12:10 s7 qdel (slow: ~260s/learner); s7b with CPU-side fits
+2026-11-19 00:12:12 s7b_a4_pacs start full pacs
+2026-11-19 02:12:02 s7b_a4_pacs done
+2026-11-19 02:12:04 s8_dn start train domainnet/clipart
+2026-11-19 02:13:01 s8_dn start train domainnet/painting
+2026-11-19 02:14:02 s8_dn start train domainnet/real
+2026-11-19 02:15:02 s8_dn start train domainnet/sketch
+2026-11-19 02:16:02 s8_dn start analyze4 domainnet
+2026-11-19 02:16:04 s8_dn done
+2026-11-19 02:19:32 s9_a4_pacs_addon start
+2026-11-19 02:46:24 s9_a4_pacs_addon done
+2026-11-19 02:46:26 s10_a4_oh start
+2026-11-19 05:42:54 s10_a4_oh done
+2026-11-19 05:42:57 s8b_dn start train domainnet/clipart
+2026-11-19 08:06:38 s8b_dn start train domainnet/painting
+2026-11-19 10:17:28 s8b_dn start train domainnet/real
+2026-11-19 12:27:00 s8b_dn start train domainnet/sketch
+2026-11-19 14:37:47 s8b_dn start analyze4 domainnet
+2026-11-19 16:53:39 s8b_dn done
+2026-11-19 17:31:29 s11a_terra_prep start download
+2026-11-19 17:38:06 s11a_terra_prep start prep
+2026-11-19 17:42:38 s11a_terra_prep done
+2026-11-19 22:16:25 s11b_terra start train terra/L100
+2026-11-19 23:15:55 s11b_terra start train terra/L38
+2026-11-19 23:41:02 s11b_terra start train terra/L43
+2026-11-20 00:53:03 s11b_terra start train terra/L46
+2026-11-20 01:53:59 s11b_terra start analyze4 terra
+2026-11-20 03:14:57 s11b_terra start eval (frozen PSE-4c)
+2026-11-20 03:15:16 s11b_terra done
+2026-11-20 03:15:18 s11c_terra_fix start train (missing learners, 1 worker)
+2026-11-20 04:03:22 s11c_terra_fix start analyze4 terra
+2026-11-20 04:12:23 s11c_terra_fix start eval (frozen PSE-4c)
+2026-11-20 04:12:42 s11c_terra_fix done
+2026-11-20 08:49:45 s12a_vlcs_prep start download
+2026-11-20 08:52:07 s12a_cam_prep start download
+2026-11-20 08:53:54 s13_battery start pacs
+2026-11-20 08:53:56 s12a_cam_prep start prep
+2026-11-20 08:54:41 s12a_cam_prep done
+2026-11-20 09:40:34 s13_battery start officehome
+2026-11-20 10:29:23 s13_battery start terra
+2026-11-20 10:52:34 s13_battery start domainnet
+2026-11-20 11:15:38 s13_battery done
+2026-11-20 11:15:43 s14_cam_train start train camelyon/H0
+2026-11-20 11:18:02 s14_cam_train start train camelyon/H1
+2026-11-20 11:44:02 s14_cam_train start train camelyon/H2
+2026-11-20 11:59:02 s14_cam_train start train camelyon/H3
+2026-11-20 12:00:02 s14_cam_train start train camelyon/H4
+2026-11-20 12:01:02 s14_cam_train done
+2026-11-20 12:01:04 s14b_cam_an start train fix-up
+2026-11-20 12:17:16 s14c_cam_fix start train fix-up
+2026-11-20 12:42:02 s14c_cam_fix start analyze4 camelyon
+2026-11-20 13:06:04 s14c_cam_fix start analyze5 camelyon
+2026-11-20 13:12:12 s14c_cam_fix done
+2026-11-20 13:12:15 s14d_cam_retry train attempt 1 (22/200)
+2026-11-21 02:54:59 s14d_cam_retry analyze4 attempt 1 (22/200)
+2026-11-21 05:26:31 s14d_cam_retry analyze5 attempt 1 (22/200)
+2026-11-21 06:13:15 s14d_cam_retry done train=200 m4=200 m5=200
+2026-11-21 06:13:18 s15b_cam_eval start
+2026-11-21 06:13:48 s15b_cam_eval done
+2026-11-21 09:37:58 s16_fmow_prep start (streaming)
+2026-11-21 09:37:59 x5_meta7 start
+2026-11-21 09:38:16 x5_meta7 done
+2026-11-21 09:39:03 x6_p4dev start
+2026-11-21 09:42:07 x6_p4dev done
+2026-11-21 10:49:29 s16_fmow_prep done
+2026-11-21 10:49:31 s17_fmow_train train attempt 1 (0/160)
+2026-11-21 20:41:25 s17_fmow_train analyze4 attempt 1 (0/160)
+2026-11-21 22:34:03 s17_fmow_train analyze5 attempt 1 (0/160)
+2026-11-21 23:04:51 s17_fmow_train done train=160 m4=160 m5=160
+2026-11-21 23:04:53 s18_fmow_eval start
+2026-11-21 23:05:25 s18_fmow_eval done
+2026-11-22 11:14:10 s19_iwc_prep start (streaming)
+2026-11-22 11:14:11 x7_meta8 start
+2026-11-22 11:14:30 x7_meta8 done
+2026-11-22 11:15:05 x8_p5dev start
+2026-11-22 11:15:48 x8_p5dev done
+2026-11-22 11:29:05 s19_iwc_prep done
+2026-11-22 11:29:07 s20_iwc_train targets: C120 C2 C26 C54
+2026-11-22 11:29:07 s20_iwc_train train attempt 1 (0/160)
+2026-11-22 14:36:07 s20_iwc_train analyze4 attempt 1 (0/160)
+2026-11-22 15:20:37 s20_iwc_train analyze5 attempt 1 (0/160)
+2026-11-22 15:44:23 s20_iwc_train done train=160 m4=160 m5=160
+2026-11-22 15:44:25 s21_iwc_eval start
+2026-11-22 15:45:01 s21_iwc_eval done
+2026-11-22 21:24:43 x9_meta9 start
+2026-11-22 21:26:08 x9_meta9 done
+2026-11-22 21:27:19 s22_loso_dev iwildcam attempt 1 (0/480)
+2026-11-23 03:53:40 s22_loso_dev iwildcam finished (480/480)
+2026-11-23 03:53:40 s22_loso_dev terra attempt 1 (0/480)
+2026-11-23 08:46:40 x10_meta10_iwc start
+2026-11-23 08:47:07 x10_meta10_iwc done
+2026-11-23 15:45:44 s22_loso_dev terra finished (480/480)
+2026-11-23 15:45:44 s22_loso_dev done
+2026-11-23 15:45:47 x11_meta10_terra start
+2026-11-23 15:46:41 x11_meta10_terra done
+2026-11-23 15:59:11 x12_meta11 start
+2026-11-23 15:59:33 x12_meta11 done
+2026-11-23 16:00:37 x13_p6dev start
+2026-11-23 16:00:59 x13_p6dev done
+2026-11-23 16:02:00 s23_iwc2_prep start (streaming)
+2026-11-23 16:27:24 s23_iwc2_prep attempt 1 FAILED, retrying
+2026-11-23 16:29:35 s23_iwc2_prep attempt 2 FAILED, retrying
+2026-11-23 16:53:13 s23_iwc2_prep done
+2026-11-23 16:53:15 s24_iwc2_train targets: C230 C255 C296 C307
+2026-11-23 16:53:15 s24_iwc2_train train attempt 1 (0/160)
+2026-11-23 19:54:22 s24_iwc2_train analyze4 attempt 1 (0/160)
+2026-11-23 20:49:59 s24_iwc2_train analyze5 attempt 1 (0/160)
+2026-11-23 21:14:18 s24_iwc2_train done train=160 m4=160 m5=160
+2026-11-23 21:14:21 s25_iwc2_loso iwildcam2 attempt 1 (0/480)
+2026-11-24 03:49:32 s25_iwc2_loso iwildcam2 finished (480/480)
+2026-11-24 03:49:32 s25_iwc2_loso done
+2026-11-24 03:49:34 s26_iwc2_eval start
+2026-11-24 03:49:46 s26_iwc2_eval done
+2026-11-24 10:15:40 r1_review1 start
+2026-11-24 10:15:42 s27_loso_pacs_s0 attempt 1 (0/480)
+2026-11-24 10:16:40 r1_review1 done
+2026-11-24 10:30:19 r2_holm start
+2026-11-24 10:30:40 r2_holm done
+2026-11-24 10:31:13 r2_holm start
+2026-11-24 10:31:37 r2_holm done2
+2026-11-24 10:52:13 r3_review3 start
+2026-11-24 10:52:14 r3_review3 done
+2026-11-24 10:53:39 r4_p7 test start
+2026-11-24 10:55:43 r4_p7 test done
+2026-11-24 21:50:01 s27_loso_pacs_s0 done (480/480)
+2026-11-24 21:50:04 s27_loso_camelyon_s0 attempt 1 (0/800)
+2026-11-24 21:50:05 r4_p7 pacs start
+2026-11-24 21:52:50 r4_p7 pacs done
+2026-11-26 09:40:24 s27_loso_camelyon_s0 done (800/800)
+2026-11-26 09:40:26 s29_iwc2_seed1 attempt 1 (0/160)
+2026-11-26 09:40:27 r4_p7 camelyon start
+2026-11-26 09:43:59 r4_p7 camelyon done
+2026-11-26 12:41:27 s29_iwc2_seed1 done (160/160)
+2026-11-26 12:41:30 s27_loso_iwildcam2_s1 attempt 1 (0/480)
+2026-11-26 19:11:24 s27_loso_iwildcam2_s1 done (480/480)
+2026-11-26 19:11:26 s27_loso_officehome_s0 attempt 1 (0/480)
+2026-11-26 19:11:27 r5_seed start
+2026-11-26 19:11:40 r5_seed done
+2026-11-27 21:06:44 s27_loso_officehome_s0 done (480/480)
+2026-11-27 21:06:46 s27_loso_domainnet_s0 attempt 1 (0/480)
+2026-11-27 21:06:47 r4_p7 officehome start
+2026-11-27 21:11:13 r4_p7 officehome done
+2026-11-27 21:27:35 r6_atc start
+2026-11-27 21:27:43 r6_atc done
+2026-11-27 21:28:03 r6_atc start
+2026-11-27 21:28:18 r6_atc done
+2026-11-28 16:37:08 s27_loso_domainnet_s0 done (480/480)
+2026-11-28 16:37:11 s27_loso_fmow_s0 attempt 1 (0/480)
+2026-11-28 16:38:44 r4_p7 domainnet start
+2026-11-28 16:43:28 r4_p7 domainnet done
+2026-11-29 17:20:09 s27_loso_fmow_s0 done (480/480)
+2026-11-29 17:20:12 r4_p7 fmow start
+2026-11-29 17:26:35 r4_p7 fmow done
+2026-11-29 17:45:01 r7_gate start
+2026-11-29 17:45:45 r7_gate done
+2026-11-30 13:07:48 d0_smoke start
+2026-11-30 13:09:11 d0_smoke done
+2026-11-30 13:09:13 d1_preds start
+2026-11-30 14:08:48 d1_preds done
+2026-11-30 14:08:51 p8_check start
+2026-11-30 14:08:52 p8_check done
+2026-11-30 14:08:58 p8_iwc3_prep start (streaming)
+2026-11-30 14:09:47 d1_preds 46046 KILLED (autocast weight-cache bug); preds deleted; resubmitted smoke 46059.master + held full 46060.master
+2026-11-30 14:21:52 p8_iwc3_prep attempt 1 FAILED, retrying
+2026-11-30 14:30:45 p8_iwc3_prep attempt 2 FAILED, retrying
+2026-11-30 14:40:11 p8_iwc3_prep attempt 3 FAILED, retrying
+2026-11-30 14:41:11 p8_iwc3_prep FAILED
+2026-11-30 14:41:13 d0_smoke start
+2026-11-30 14:42:33 d0_smoke done
+2026-11-30 14:43:41 p8_iwc3_prep start (streaming)
+2026-11-30 14:55:15 d1_preds start
+2026-11-30 15:01:13 p8_iwc3_prep done
+2026-11-30 16:32:20 d1_preds done
+2026-11-30 16:32:24 p8_iwc3_train start
+2026-11-30 16:32:24 p8_iwc3_train pool attempt 1 (0/160)
+2026-11-30 17:24:40 p8_dev start
+2026-11-30 17:26:24 p8_dev done
+2026-11-30 17:27:28 p8_dev2 start
+2026-11-30 17:34:56 p8_dev2 done
+2026-11-30 17:40:52 p8_repro start
+2026-11-30 17:43:59 p8_repro done
+2026-11-30 17:52:32 p8_dn2_prep start (streaming)
+2026-11-30 18:31:51 p8_dn2_prep done
+2026-11-30 22:18:41 p8_iwc3_train loso attempt 1 (0/480)
+2026-12-01 05:45:48 p8_iwc3_train training finished pool=160 loso=480
+2026-12-01 05:48:20 p8_iwc3_train done (preds 10/10)
+2026-12-01 05:48:23 p8_dn2_train start
+2026-12-01 05:48:23 p8_dn2_train pool attempt 1 (0/80)
+2026-12-01 05:48:24 p8_conf_iwc3 start
+2026-12-01 05:48:45 p8_conf_iwc3 done
+2026-12-01 08:43:28 p8_dn2_train loso attempt 1 (0/240)
+2026-12-01 15:17:32 p8_dn2_train training finished pool=80 loso=240
+2026-12-01 15:21:54 p8_dn2_train done (preds 10/10)
+2026-12-01 15:21:56 p8_conf_dn2 start
+2026-12-01 15:22:06 p8_conf_dn2 done
+2026-12-01 15:31:35 r8_full start
+2026-12-01 15:32:45 r8_full pacs done (10/10)
+2026-12-01 15:34:24 r8_full officehome done (10/10)
+2026-12-01 15:35:36 r8_cpu exact start
+2026-12-01 15:36:47 r8_full terra done (10/10)
+2026-12-01 15:37:59 r8_full iwildcam done (10/10)
+2026-12-01 15:38:27 r8_cpu exact exit 0
+2026-12-01 15:38:30 r8_cpu ablate start
+2026-12-01 15:39:31 r8_cpu ablate exit 0
+2026-12-01 15:39:34 r8_cpu select start
+2026-12-01 15:39:41 r8_cpu select exit 0
+2026-12-01 15:39:44 r8_cpu nsize start
+2026-12-01 15:40:26 r8_cpu nsize exit 0
+2026-12-01 15:40:30 r8_cpu pool start
+2026-12-01 15:41:15 r8_cpu pool exit 0
+2026-12-01 15:41:18 r8_cpu labels start
+2026-12-01 15:41:24 r8_cpu labels exit 0
+2026-12-01 15:41:27 r8_cpu lodo start
+2026-12-01 15:41:54 r8_full camelyon done (10/10)
+2026-12-01 15:43:11 r8_full iwildcam2 done (10/10)
+2026-12-01 15:45:31 r8_full fmow done (10/10)
+2026-12-01 15:47:01 r8_cpu lodo exit 0
+2026-12-01 15:48:02 r8_full domainnet done (10/10)
+2026-12-01 15:48:58 r8_full iwildcam3 done (10/10)
+2026-12-01 15:50:26 r8_full domainnet2 done (10/10)
+2026-12-01 15:51:48 r8_full done; SANITY_FAIL count 0
+2026-12-01 15:51:51 r8_seed1 iwildcam3 start
+2026-12-01 15:51:51 r8_seed1 iwildcam3 pool attempt 1 (0/160)
+2026-12-01 15:51:51 r8_cpu modern start
+2026-12-01 15:52:27 r8_cpu modern exit 0
+2026-12-01 17:56:14 r8_seed1 iwildcam3 loso attempt 1 (0/480)
+2026-12-01 22:35:13 r8_seed1 iwildcam3 training finished pool=160 loso=480
+2026-12-01 22:36:08 r8_seed1 iwildcam3 done (preds 10/10; SANITY_FAIL 0)
+2026-12-01 22:36:11 r8_seed1 domainnet2 start
+2026-12-01 22:36:11 r8_seed1 domainnet2 pool attempt 1 (0/80)
+2026-12-02 02:41:29 r8_seed1 domainnet2 loso attempt 1 (0/240)
+2026-12-02 09:42:42 r8_seed1 domainnet2 training finished pool=80 loso=240
+2026-12-02 09:43:57 r8_seed1 domainnet2 done (preds 10/10; SANITY_FAIL 0)
+2026-12-02 09:44:00 r8_cpu seed start
+2026-12-02 09:44:42 r8_cpu seed exit 0
+2026-12-02 10:56:24 r9_cpu uda start
+2026-12-02 10:56:28 r9_ft pool start
+2026-12-02 10:56:55 r9_ft smoke OK (t=4s t=8s )
+2026-12-02 10:56:55 r9_ft pool attempt 1 (0/160)
+2026-12-02 11:01:22 r9_cpu uda exit 0 (0 mismatches)
+2026-12-02 15:12:00 r9_ft pool finished (160/160, preds 160)
+2026-12-02 15:12:03 r9_cpu ft start
+2026-12-02 15:12:14 r9_cpu ft exit 0 (0 mismatches)
+2026-12-02 15:12:18 r9_ft loso start
+2026-12-02 15:12:18 r9_ft loso attempt 1 (0/480)
+2026-12-02 22:23:24 r9_ft loso attempt 2 (479/480)
+2026-12-02 22:24:25 r9_ft loso finished (480/480)
+2026-12-02 22:24:28 r9_cpu ft start
+2026-12-02 22:24:30 r9_cpu ft attempt 1 failed (exit 1)
+2026-12-02 22:25:31 r9_cpu ft attempt 2 failed (exit 1)
+2026-12-02 22:26:33 r9_cpu ft attempt 3 failed (exit 1)
+2026-12-02 22:27:33 r9_cpu ft exit 0 (0 mismatches)
+2026-12-02 22:37:56 r9_ft loso start
+2026-12-02 22:37:56 r9_ft loso attempt 1 (477/480)
+2026-12-02 22:41:36 r9_ft loso finished (480/480)
+2026-12-02 22:41:40 r9_cpu ft start
+2026-12-02 22:42:06 r9_cpu ft exit 0 (0 mismatches)

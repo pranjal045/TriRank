@@ -1,0 +1,45 @@
+#!/bin/bash
+#PBS -N r9_ft
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=44:00:00
+#PBS -j oe
+# Reviewer round 9 (POST HOC): full fine-tuning (backbone trainable) of the iwildcam3 recipes, explore/fullft.py.
+# qsub -v PART=<pool|loso>. pool: smoke test (2 learners, 1 epoch, outputs deleted) then the 160-learner pool with
+# predictions; loso: the 480 leave-one-source-out fold learners (json only). Retries until complete (external kills).
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID:?set MIG_UUID to the GPU/MIG UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+DS=iwildcam3; TGTS="C102 C117 C221 C309"; D=$HOME/ace/data; R=$HOME/ace/results; L=$HOME/ace/logs/r9_ft_$PART
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+np_() { ls $R/train_ft 2>/dev/null | grep "^${DS}__" | grep -c "\.json$"; }
+nl_() { ls $R/train_ft 2>/dev/null | grep "^${DS}_x" | grep -c "\.json$"; }
+step "r9_ft $PART start"
+if [ "$PART" = pool ]; then
+  $PY explore/fullft.py --dataset $DS --targets C102 --archs resnet18 vit_base --objs dann --epochs 1 >> $L.smoke 2>&1
+  ok=$(grep -c "ood=" $L.smoke); rm -f $R/train_ft/${DS}__* $R/preds_ft/${DS}__*
+  [ "$ok" -ge 2 ] || { step "r9_ft smoke FAILED ($ok/2)"; exit 1; }
+  step "r9_ft smoke OK ($(grep -o 't=[0-9]*s' $L.smoke | tr '\n' ' '))"
+  last=-1; stall=0
+  for i in $(seq 1 60); do
+    n=$(np_); [ $n -ge 160 ] && break
+    [ $n -eq $last ] && stall=$((stall+1)) || stall=0; last=$n; [ $stall -ge 3 ] && { step "r9_ft pool STALLED at $n"; exit 1; }
+    step "r9_ft pool attempt $i ($n/160)"
+    $PY explore/fullft.py --dataset $DS --targets $TGTS >> $L.tr 2>&1; sleep 5
+  done
+  step "r9_ft pool finished ($(np_)/160, preds $(ls $R/preds_ft | grep -c "^${DS}__"))"
+else
+  last=-1; stall=0
+  for i in $(seq 1 60); do
+    n=$(nl_); [ $n -ge 480 ] && break
+    [ $n -eq $last ] && stall=$((stall+1)) || stall=0; last=$n; [ $stall -ge 3 ] && { step "r9_ft loso STALLED at $n"; exit 1; }
+    step "r9_ft loso attempt $i ($n/480)"
+    for T in $TGTS; do
+      V=${DS}_x${T}
+      SRC=$($PY -c "import json;print(\" \".join(json.load(open(\"$D/${V}_npz/meta.json\"))[\"domains\"]))")
+      $PY explore/fullft.py --dataset $V --targets $SRC >> $L.tr 2>&1
+    done
+    sleep 5
+  done
+  step "r9_ft loso finished ($(nl_)/480)"
+fi

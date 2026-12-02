@@ -1,0 +1,13 @@
+review9 section ft on ['iwildcam3']
+
+== R9b: full fine-tuning pools (backbone trainable; POST HOC)
+  iwildcam3 full fine-tuning, targets ['C102', 'C117', 'C221', 'C309'] (LOSO folds not used)
+    mean ρ  id=0.619 doc=0.710 atc=0.553 ac=0.735 agr=0.366 entropy=0.726 trirank0=0.782
+    per target trirank0 +0.941 +0.774 +0.627 +0.786 | id +0.778 +0.672 +0.471 +0.556
+    trirank0 − id       +0.163 (+0.075,+0.265) p = 0.0005  wins 4/4
+    trirank0 − doc      +0.072 (-0.013,+0.165) p = 0.0970  wins 3/4
+    trirank0 − atc      +0.230 (+0.092,+0.370) p = 0.0010  wins 4/4
+    trirank0 − agr      +0.416 (+0.233,+0.610) p = 0.0005  wins 4/4
+    trirank0 − entropy  +0.057 (-0.076,+0.182) p = 0.3610  wins 4/4
+    target accuracy, mean over recipes: full FT 0.512 0.501 0.438 0.489 | adapters 0.523 0.564 0.473 0.539
+    ρ(target acc full FT, target acc adapters) per target +0.185 +0.173 +0.415 +0.517
