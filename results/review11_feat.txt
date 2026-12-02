@@ -1,0 +1,18 @@
+== R11b: feature-space baselines (POST HOC)
+  [check] iwildcam3: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  iwildcam3  id=0.660 doc=0.712 iwcv_f=0.492 dev_f=0.342 disp=0.003 projnorm=-0.193 trirank=0.794
+    TriRank − iwcv_f   +0.302 (+0.157,+0.473) p = 0.0005
+    TriRank − dev_f    +0.452 (+0.321,+0.577) p = 0.0005
+    TriRank − disp     +0.791 (+0.495,+1.071) p = 0.0005
+    TriRank − projnorm +0.987 (+0.711,+1.217) p = 0.0005
+  [check] domainnet2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  domainnet2 id=0.902 doc=0.718 iwcv_f=0.378 dev_f=0.580 disp=-0.234 projnorm=-0.460 trirank=0.927
+    TriRank − iwcv_f   +0.549 (+0.281,+0.823) p = 0.0005
+    TriRank − dev_f    +0.347 (+0.187,+0.568) p = 0.0005
+    TriRank − disp     +1.161 (+0.816,+1.450) p = 0.0005
+    TriRank − projnorm +1.387 (+1.036,+1.650) p = 0.0005
+  JOINT 6 fresh targets, B = 10000:
+    TriRank − iwcv_f   +0.384 (+0.241,+0.539) p = 0.0001
+    TriRank − dev_f    +0.417 (+0.321,+0.510) p = 0.0001
+    TriRank − disp     +0.915 (+0.641,+1.159) p = 0.0001
+    TriRank − projnorm +1.121 (+0.852,+1.337) p = 0.0001

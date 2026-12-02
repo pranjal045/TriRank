@@ -1,0 +1,15 @@
+== R11a: two-seed ground truth (POST HOC)
+  [check] iwildcam3: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  iwildcam3  seed-0 scores vs 2-seed acc: id=0.705 gl2=0.740 doc=0.754 trirank=0.821 | − id +0.116 (+0.036,+0.222) p=0.0020 | − doc +0.067 (+0.027,+0.121) p=0.0005 | − gl2 +0.081 (+0.024,+0.158) p=0.0050
+  [check] domainnet2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  domainnet2 seed-0 scores vs 2-seed acc: id=0.893 gl2=0.907 doc=0.742 trirank=0.923 | − id +0.030 (-0.037,+0.112) p=0.3840 | − doc +0.181 (+0.081,+0.312) p=0.0005 | − gl2 +0.017 (-0.039,+0.076) p=0.5390
+  [check] iwildcam2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  iwildcam2  seed-0 scores vs 2-seed acc: id=0.663 gl2=0.794 doc=0.673 trirank=0.858 | − id +0.195 (+0.105,+0.318) p=0.0005 | − doc +0.184 (+0.107,+0.279) p=0.0005 | − gl2 +0.064 (+0.019,+0.126) p=0.0020
+  JOINT 6 fresh targets, 2-seed ground truth, seed-0 scores, B = 10000:
+    TriRank − id   +0.087 (+0.028,+0.163) p = 0.0022
+    TriRank − doc  +0.105 (+0.061,+0.158) p = 0.0001
+    TriRank − gl2  +0.060 (+0.015,+0.117) p = 0.0066
+  JOINT 6 fresh targets, 2-seed ground truth, 2-seed scores, B = 10000:
+    TriRank − id   +0.105 (+0.048,+0.184) p = 0.0001
+    TriRank − doc  +0.110 (+0.062,+0.169) p = 0.0001
+    TriRank − gl2  +0.079 (+0.029,+0.153) p = 0.0002
