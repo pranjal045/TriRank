@@ -1,0 +1,18 @@
+#!/bin/bash
+#PBS -N clean_data
+#PBS -l select=1:ncpus=1:mem=2gb
+#PBS -l walltime=1:00:00
+#PBS -j oe
+# Delete image arrays that no pending job needs (all are rebuilt by the streaming prep scripts if ever required).
+# qsub -v DSETS="iwildcam3 domainnet2",NEED_PREDS=0   or   DSETS="vlcs nico",NEED_PREDS=1
+# With NEED_PREDS=1 a dataset is deleted only if its pool (160), folds (480) and all 10 prediction files exist.
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+R=$HOME/ace/results; D=$HOME/ace/data
+for DS in $DSETS; do
+  if [ "${NEED_PREDS:-0}" = 1 ]; then
+    np=$(ls $R/train | grep -c "^${DS}__"); nl=$(ls $R/train | grep -c "^${DS}_x"); nq=$(ls $R/preds | grep -c "^${DS}__")
+    if [ $np -lt 160 ] || [ $nl -lt 480 ] || [ $nq -lt 10 ]; then step "clean_data $DS KEPT (pool $np, folds $nl, preds $nq incomplete)"; continue; fi
+  fi
+  find $D -maxdepth 1 -type d \( -name "${DS}_npz" -o -name "${DS}_x*_npz" \) -print0 | xargs -0 rm -rf
+  step "clean_data $DS deleted; free $(df -h $HOME | tail -1 | awk '{print $4}')"
+done
