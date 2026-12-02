@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N p11_conf
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+# CPU only: Phase 11 CONFIRMATORY evaluation of the frozen scripts. Refuses if any hash differs from prereg/phase11.md.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; O=$HOME/ace/results/p11_conf.txt
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "p11_conf start"
+sha256sum tools/eval_p11.py tools/eval_p8.py tools/eval_p6.py eval_corr.py > $O
+sha256sum -c prereg/phase11.sha256 >> $O 2>&1 || { echo "HASH MISMATCH: registration void" >> $O; step "p11_conf REFUSED hash"; exit 0; }
+$PY tools/eval_p11.py >> $O 2>&1
+step "p11_conf exit $?"

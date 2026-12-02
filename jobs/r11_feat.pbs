@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N r11_feat
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+# Reviewer round 11 (POST HOC): feature-space IWCV/DEV, feature dispersion and ProjNorm for the fresh pools (explore/featbase.py).
+# qsub -v MIG_UUID=<uuid>
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID:?set MIG_UUID to the GPU/MIG UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r11_feat start"
+for DS in iwildcam3 domainnet2; do
+  for i in 1 2 3; do $PY explore/featbase.py --dataset $DS >> $HOME/ace/logs/r11_feat.log 2>&1 && break; step "r11_feat $DS attempt $i failed"; sleep 30; done
+  step "r11_feat $DS done"
+done

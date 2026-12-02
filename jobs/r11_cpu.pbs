@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N r11_cpu
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+# Reviewer round 11 (POST HOC): explore/review11.py <SEC>. qsub -v SEC=seed2|feat
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r11_cpu $SEC start"
+for i in 1 2 3; do
+  $PY explore/review11.py $SEC > $HOME/ace/results/review11_$SEC.txt 2>&1; rc=$?
+  [ $rc -eq 0 ] && break
+  step "r11_cpu $SEC attempt $i failed (exit $rc)"; sleep 60
+done
+step "r11_cpu $SEC exit $rc ($(grep -c MISMATCH $HOME/ace/results/review11_$SEC.txt) mismatches)"

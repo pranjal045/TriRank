@@ -1,0 +1,47 @@
+#!/bin/bash
+#PBS -N p11_train
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=48:00:00
+#PBS -j oe
+# Phase 11 CONFIRMATORY fresh sets vlcs and nico (all 4 targets each): base pool (160 per set) + leave-one-source-out
+# retraining (480 per set), then per-sample prediction dump. Same recipe as Phases 6-8 (12 epochs, reg none, 10 archs x
+# 4 objectives, seed 0). No analysis here; tools/eval_p11.py is frozen (hash) and run by p11_conf.pbs. Auto-retries.
+# qsub -v MIG_UUID=<uuid>,DSETS="vlcs" (one dataset per job keeps it under the 48 h limit)
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID:?set MIG_UUID to the GPU/MIG UUID}
+export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+D=$HOME/ace/data; R=$HOME/ace/results
+ARCHS="resnet18 resnet50 vit_base vit_clip deit_small mobilenetv2 vit_small resnet34 efficientnet_b0 convnext_tiny"
+for DS in ${DSETS:-vlcs nico}; do
+  L=$HOME/ace/logs/p11_train_$DS
+  [ -f $D/${DS}_npz/meta.json ] || { step "p11_train $DS REFUSED: no data"; continue; }
+  DOMS=$($PY -c "import json;print(' '.join(json.load(open('$D/${DS}_npz/meta.json'))['domains']))")
+  step "p11_train $DS start (domains $DOMS)"
+  np_() { ls $R/train 2>/dev/null | grep -c "^${DS}__"; }
+  for i in $(seq 1 60); do
+    [ $(np_) -ge 160 ] && break
+    step "p11_train $DS pool attempt $i ($(np_)/160)"
+    $PY train.py --dataset $DS --targets $DOMS --epochs 12 --regs none --archs $ARCHS >> $L.tr 2>&1; sleep 5
+  done
+  for T in $DOMS; do
+    V=${DS}_x${T}; mkdir -p $D/${V}_npz; SRC=""
+    for s in $DOMS; do [ $s = $T ] && continue; SRC="$SRC $s"
+      ln -sf $D/${DS}_npz/${s}_X.npy $D/${V}_npz/${s}_X.npy; ln -sf $D/${DS}_npz/${s}_meta.npz $D/${V}_npz/${s}_meta.npz; done
+    $PY -c "import json;m=json.load(open('$D/${DS}_npz/meta.json'));m['domains']='$SRC'.split();json.dump(m,open('$D/${V}_npz/meta.json','w'),indent=1)"
+  done
+  nl_() { ls $R/train 2>/dev/null | grep -c "^${DS}_x"; }
+  for i in $(seq 1 60); do
+    [ $(nl_) -ge 480 ] && break
+    step "p11_train $DS loso attempt $i ($(nl_)/480)"
+    for T in $DOMS; do
+      V=${DS}_x${T}; SRC=$($PY -c "import json;print(' '.join(json.load(open('$D/${V}_npz/meta.json'))['domains']))")
+      $PY train.py --dataset $V --targets $SRC --epochs 12 --regs none --archs $ARCHS >> $L.tr 2>&1
+    done
+    sleep 5
+  done
+  step "p11_train $DS training finished pool=$(np_) loso=$(nl_)"
+  for i in 1 2 3; do $PY tools/dump_preds.py --dataset $DS >> $L.dump 2>&1 && break; sleep 30; done
+  step "p11_train $DS preds $(ls $R/preds | grep -c "^${DS}__")/10, SANITY_FAIL $(grep -c SANITY_FAIL $L.dump)"
+done

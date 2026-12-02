@@ -1,0 +1,34 @@
+
+######## iwildcam3: targets ['C102', 'C117', 'C221', 'C309'], 40 recipes each
+  ρ id       mean 0.660  per target +0.757 +0.677 +0.722 +0.483
+  ρ gl2      mean 0.706  per target +0.757 +0.795 +0.804 +0.468
+  ρ doc      mean 0.712  per target +0.692 +0.805 +0.754 +0.600
+  ρ atc      mean 0.487  per target +0.159 +0.583 +0.674 +0.531
+  ρ ac       mean 0.633  per target +0.638 +0.781 +0.567 +0.547
+  ρ agr      mean 0.421  per target +0.057 +0.499 +0.887 +0.240
+  ρ trirank  mean 0.794  per target +0.831 +0.829 +0.852 +0.665
+  TriRank − id   +0.135  CI (+0.064,+0.211)  cluster CI (+0.065,+0.224)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − doc  +0.082  CI (+0.046,+0.128)  cluster CI (+0.044,+0.134)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.088  CI (+0.036,+0.148)  cluster CI (+0.032,+0.150)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − atc  +0.307  CI (+0.211,+0.421)  cluster CI (+0.225,+0.394)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − agr  +0.373  CI (+0.225,+0.500)  cluster CI (+0.184,+0.550)  wins 3/4  SUPPORTED (TriRank better)
+  TriRank − ac   +0.161  CI (+0.093,+0.239)  cluster CI (+0.093,+0.239)  wins 4/4  SUPPORTED (TriRank better)
+
+######## domainnet2: targets ['infograph', 'quickdraw'], 40 recipes each
+  ρ id       mean 0.902  per target +0.933 +0.871
+  ρ gl2      mean 0.922  per target +0.976 +0.869
+  ρ doc      mean 0.718  per target +0.954 +0.482
+  ρ atc      mean 0.692  per target +0.889 +0.494
+  ρ ac       mean 0.642  per target +0.858 +0.425
+  ρ agr      mean 0.417  per target +0.765 +0.070
+  ρ trirank  mean 0.927  per target +0.972 +0.881
+  TriRank − id   +0.024  CI (-0.037,+0.090)  cluster CI (-0.048,+0.110)  wins 2/2  not significant
+  TriRank − doc  +0.208  CI (+0.105,+0.345)  cluster CI (+0.102,+0.351)  wins 2/2  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.004  CI (-0.046,+0.061)  cluster CI (-0.055,+0.065)  wins 1/2  not significant
+  TriRank − atc  +0.235  CI (+0.128,+0.374)  cluster CI (+0.125,+0.385)  wins 2/2  SUPPORTED (TriRank better)
+  TriRank − agr  +0.509  CI (+0.323,+0.707)  cluster CI (+0.302,+0.735)  wins 2/2  SUPPORTED (TriRank better)
+  TriRank − ac   +0.285  CI (+0.167,+0.443)  cluster CI (+0.156,+0.470)  wins 2/2  SUPPORTED (TriRank better)
+CHECK trirank id ['+0.0977', '+0.0436', '+0.1617', '+0.0008', 6, 6]
+CHECK trirank doc ['+0.1239', '+0.0810', '+0.1778', '+0.0001', 6, 6]
+CHECK trirank gl2 ['+0.0602', '+0.0144', '+0.1124', '+0.0078', 5, 6]
+CHECK trirank0 id ['+0.0904', '+0.0366', '+0.1562', '+0.0006', 6, 6]

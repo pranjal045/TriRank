@@ -1,0 +1,19 @@
+#!/bin/bash
+#PBS -N p11_test
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=4:00:00
+#PBS -j oe
+# Phase 11 pre-freeze check: tools/eval_p11.py functions on the EXISTING Phase 8 fresh sets must reproduce the published
+# 6-target joint result (TriRank − ID +.098, TriRank-0 − ID +.090). No Phase 11 data exists at this point.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "p11_test start"
+$PY -c "
+import sys; sys.path.insert(0,'tools'); import eval_p11 as E
+R = E.run('iwildcam3'); R.update(E.run('domainnet2'))
+for a,b in [('trirank','id'),('trirank','doc'),('trirank','gl2'),('trirank0','id')]:
+    print('CHECK', a, b, ['%+.4f' % v if isinstance(v,float) else v for v in E.joint(R,a,b)])
+" > $HOME/ace/results/p11_test.txt 2>&1
+step "p11_test exit $?"

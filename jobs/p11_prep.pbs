@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N p11_prep
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+# CPU only: Phase 11 fresh sets vlcs and nico, STREAMED from Hugging Face (archives never written to disk). Runs only after
+# the Phase 11 pre-registration has been hashed and time-stamped (prereg/phase11.md, .ots proof).
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES= HF_HUB_DISABLE_TELEMETRY=1
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; D=$HOME/ace/data
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+for DS in vlcs nico; do
+  step "p11_prep $DS start (streaming)"
+  for i in 1 2 3; do
+    [ -f $D/${DS}_npz/meta.json ] && break
+    $PY prep_$( [ $DS = vlcs ] && echo vlcs2 || echo nico ).py $D/${DS}_npz >> $HOME/ace/logs/p11_prep_$DS.log 2>&1 && break
+    step "p11_prep $DS attempt $i FAILED, retrying"; sleep 60
+  done
+  [ -f $D/${DS}_npz/meta.json ] && step "p11_prep $DS done ($(du -sh $D/${DS}_npz | cut -f1))" || step "p11_prep $DS FAILED"
+done
+df -h /Data3 | tail -1 >> $HOME/ace/logs/p11_prep_nico.log
