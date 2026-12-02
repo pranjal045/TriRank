@@ -1,0 +1,39 @@
+== R10: rank average incl. LB (Q1), reliability weight w (Q3), elite size in small pools (Q4)  [POST HOC, seed 0]
+  [check] pacs: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  pacs       dev    trirank=0.863 ra_all=0.785 ra_all+LB=0.803 | w=0.00=0.863 w=0.25=0.860 w=0.50=0.863 w=0.75=0.864 w=1.00=0.866 | estimated w [0.49, 0.49, 0.52, 0.5]
+  [check] officehome: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  officehome dev    trirank=0.978 ra_all=0.888 ra_all+LB=0.903 | w=0.00=0.984 w=0.25=0.982 w=0.50=0.978 w=0.75=0.972 w=1.00=0.966 | estimated w [0.48, 0.5, 0.5, 0.48]
+  [check] terra: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  terra      dev    trirank=0.737 ra_all=0.643 ra_all+LB=0.660 | w=0.00=0.689 w=0.25=0.698 w=0.50=0.713 w=0.75=0.731 w=1.00=0.716 | estimated w [0.54, 0.54, 0.52, 0.78]
+  [check] iwildcam: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  iwildcam   dev    trirank=0.803 ra_all=0.720 ra_all+LB=0.727 | w=0.00=0.849 w=0.25=0.823 w=0.50=0.802 w=0.75=0.792 w=1.00=0.774 | estimated w [0.5, 0.49, 0.5, 0.45]
+  [check] camelyon: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  camelyon   dev    trirank=0.797 ra_all=0.841 ra_all+LB=0.842 | w=0.00=0.678 w=0.25=0.692 w=0.50=0.785 w=0.75=0.803 w=1.00=0.820 | estimated w [0.72, 0.68, 0.76, 0.57, 0.53]
+  [check] iwildcam2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  iwildcam2  dev    trirank=0.795 ra_all=0.658 ra_all+LB=0.676 | w=0.00=0.823 w=0.25=0.807 w=0.50=0.784 w=0.75=0.766 w=1.00=0.741 | estimated w [0.46, 0.51, 0.48, 0.43]
+  [check] fmow: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  fmow       dev    trirank=0.968 ra_all=0.943 ra_all+LB=0.951 | w=0.00=0.967 w=0.25=0.968 w=0.50=0.968 w=0.75=0.967 w=1.00=0.970 | estimated w [0.5, 0.5, 0.49, 0.51]
+  [check] domainnet: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  domainnet  dev    trirank=0.991 ra_all=0.950 ra_all+LB=0.960 | w=0.00=0.990 w=0.25=0.991 w=0.50=0.991 w=0.75=0.991 w=1.00=0.990 | estimated w [0.5, 0.5, 0.49, 0.5]
+  [check] iwildcam3: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  iwildcam3  FRESH  trirank=0.794 ra_all=0.640 ra_all+LB=0.662 | w=0.00=0.810 w=0.25=0.799 w=0.50=0.796 w=0.75=0.790 w=1.00=0.781 | estimated w [0.53, 0.39, 0.55, 0.47]
+  [check] domainnet2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  domainnet2 FRESH  trirank=0.927 ra_all=0.817 ra_all+LB=0.846 | w=0.00=0.927 w=0.25=0.929 w=0.50=0.927 w=0.75=0.930 w=1.00=0.929 | estimated w [0.49, 0.5]
+  dev mean trirank=0.867 ra_all=0.804 ra_all_lb=0.815 w=0.00=0.855 w=0.25=0.853 w=0.50=0.860 w=0.75=0.861 w=1.00=0.855
+
+  JOINT over the 6 fresh targets, B = 10000:
+    TriRank − ra_all     +0.139 (+0.092,+0.197) p = 0.0001
+    TriRank − ra_all_lb  +0.115 (+0.074,+0.165) p = 0.0001
+    TriRank − w=0.00     -0.011 (-0.030,+0.006) p = 0.2206
+    TriRank − w=0.25     -0.004 (-0.017,+0.007) p = 0.6078
+    TriRank − w=0.50     -0.001 (-0.005,+0.002) p = 0.5334
+    TriRank − w=0.75     +0.001 (-0.010,+0.015) p = 0.7786
+    TriRank − w=1.00     +0.008 (-0.008,+0.025) p = 0.3354
+    iwildcam3  TriRank − ra_all_lb  +0.132 (+0.069,+0.206) p = 0.0005
+    domainnet2 TriRank − ra_all_lb  +0.080 (+0.035,+0.147) p = 0.0005
+
+  Q4: elite fraction in random sub-pools (100 draws), mean Δρ vs ID and share of draws with Δ > 0
+    iwildcam3  k=10:  q=0.10 (elite 3) +0.073 (73%)  q=0.25 (elite 3) +0.073 (73%)  q=0.50 (elite 5) +0.075 (73%)
+    iwildcam3  k=20:  q=0.10 (elite 3) +0.115 (86%)  q=0.25 (elite 5) +0.110 (89%)  q=0.50 (elite 10) +0.088 (84%)
+    domainnet2 k=10:  q=0.10 (elite 3) +0.005 (57%)  q=0.25 (elite 3) +0.005 (57%)  q=0.50 (elite 5) -0.010 (55%)
+    domainnet2 k=20:  q=0.10 (elite 3) +0.025 (77%)  q=0.25 (elite 5) +0.015 (71%)  q=0.50 (elite 10) -0.015 (57%)

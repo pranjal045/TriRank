@@ -1,0 +1,17 @@
+#!/bin/bash
+#PBS -N r10_cpu
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+# Reviewer round 10 (POST HOC): explore/review10.py on all ten datasets.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r10_cpu start"
+for i in 1 2 3; do
+  $PY explore/review10.py > $HOME/ace/results/review10.txt 2>&1; rc=$?
+  [ $rc -eq 0 ] && break
+  step "r10_cpu attempt $i failed (exit $rc)"; sleep 60
+done
+step "r10_cpu exit $rc ($(grep -c MISMATCH $HOME/ace/results/review10.txt) mismatches)"
