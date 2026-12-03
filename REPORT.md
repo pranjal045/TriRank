@@ -355,6 +355,19 @@ elite-pool agreement gives a significantly better OOD ranker than every single e
 fails (DoC/agreement on quickdraw, GL2 on Camelyon in dev). **Limits:** no significant gain over ID when ID is already near
 ceiling (DomainNet2 ρ .90); vs GL2 the gain is significant on iwildcam3 only; 2 fresh datasets, seed 0.
 
+## 14. Phase 11: second registered test on unrelated domain families (registered 2 Dec 23:55 IST; completed 3 Dec 2026)
+Pre-registration `prereg/phase11.md` and the hashes of every script were time-stamped with OpenTimestamps before either
+dataset was built (calendars 2 Dec 23:55:43 IST; Bitcoin block 978536, 3 Dec 04:47 IST; first prediction 3 Dec 07:53).
+Datasets: VLCS (Caltech101, LabelMe, SUN09, VOC2007; 10,725 of 10,729 images, 4 truncated skipped) and NICO++ (dim, grass,
+outdoor, water; 4,000 each), streamed from Hugging Face. 160 base learners + 480 fold models per dataset. NICO++ training
+was resumed once after the shared timm cache was deleted (weights re-fetched; repositories unchanged since 2025).
+Result (`results/p11_conf.txt`, hash check OK), joint over 8 targets, B = 10000, Holm over 3:
+- P1 TriRank − ID **+0.042** (CI +0.004, +0.087), Holm p = .027, 6/8 targets — SUPPORTED
+- P2 TriRank − DoC **+0.110** (CI +0.071, +0.155), Holm p = .0003, 8/8 — SUPPORTED
+- P3 TriRank-0 − ID **+0.042** (CI +0.010, +0.081), Holm p = .018, 6/8 — SUPPORTED
+Per dataset: VLCS ID .667, TriRank .725 (+.058 n.s.); NICO++ ID .954, TriRank .980 (+.026 sig). Secondary: TriRank − GL2
++.035 (p .055, n.s.); vs ATC/AC/agreement p .0001. All 14 fresh targets: TriRank − ID +.066 (p .0001, 12/14), − DoC +.116 (14/14).
+
 ## Acknowledgment
 The authors gratefully acknowledge the High Performance Computing (HPC) facility provided by Dr. B. R. Ambedkar
 National Institute of Technology Jalandhar (NIT Jalandhar) for supporting the computational requirements of this

@@ -19,9 +19,11 @@ using unlabelled target images. It sums three within-pool ranks:
 
 | Path | Contents |
 |---|---|
-| `prep_*.py` | Dataset preparation (PACS, OfficeHome, DomainNet, TerraIncognita, Camelyon17, FMoW, iWildCam, iwildcam2/3, domainnet2). Selection rules for domains and classes are scripted; large archives are streamed. |
+| `prep_*.py` | Dataset preparation (PACS, OfficeHome, DomainNet, TerraIncognita, Camelyon17, FMoW, iWildCam, iwildcam2/3, domainnet2, and `prep_vlcs2.py`/`prep_nico.py`, which stream VLCS and NICO++ from Hugging Face). Selection rules for domains and classes are scripted; large archives are streamed. |
 | `models.py`, `common.py`, `train.py` | Frozen `timm` backbones with residual adapters; ERM, IRM, CORAL, DANN; leave-one-domain-out training. |
 | `tools/eval_p8.py` | **Frozen** Phase 8 confirmatory evaluation (TriRank). SHA-256 recorded in `PREREGISTRATION.md`. |
+| `tools/eval_p11.py` | **Frozen** Phase 11 evaluation (second registered test, VLCS + NICO++); calls `eval_p8.py` unchanged. Hashes of every script in `prereg/phase11.sha256`. |
+| `prereg/` | Phase 11 pre-registration and hash list with OpenTimestamps proofs (`*.ots`, anchored in Bitcoin block 978536); check with `ots verify`. |
 | `tools/eval_p6.py` | **Frozen** GL2 score (sha256 `6e9c8545…`). |
 | `tools/eval_p3.py`–`eval_p5.py`, `eval_pse.py`, `final_eval.py` | Earlier frozen evaluations (source-only phases). |
 | `tools/dump_preds.py` | Per-sample predictions of every learner on fixed samples of every domain. |
@@ -40,7 +42,8 @@ using unlabelled target images. It sums three within-pool ranks:
 3. Train the pool and the leave-one-source-out folds with `train.py` (see `jobs/p8_iwc3_train.pbs` for the exact arguments).
 4. Dump predictions with `python tools/dump_preds.py --dataset iwildcam3`.
 5. Run the frozen evaluation with `python tools/eval_p8.py iwildcam3 domainnet2` and compare its SHA-256 with
-   `PREREGISTRATION.md`.
+   `PREREGISTRATION.md`. For the second registered test: `sha256sum -c prereg/phase11.sha256`, then
+   `python tools/eval_p11.py` (see `jobs/p11_*.pbs`; result in `results/p11_conf.txt`).
 
 All runs in the paper used one NVIDIA MIG slice and were scheduled through PBS (`jobs/`).
 
