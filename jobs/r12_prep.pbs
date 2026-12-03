@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N r12_prep
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=6:00:00
+#PBS -j oe
+# CPU, POST HOC (reviewer round 12): rebuild VLCS and NICO++ by streaming with the frozen prep scripts, only so that the
+# full-softmax dump and the feature-space baselines can be computed; deleted again by clean_data.pbs afterwards.
+# explore/review12.py (section ident) verifies that the rebuilt data give exactly the registered predictions.
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES= HF_HUB_DISABLE_TELEMETRY=1
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; D=$HOME/ace/data
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+for DS in vlcs nico; do
+  step "r12_prep $DS start (streaming)"
+  for i in 1 2 3; do
+    [ -f $D/${DS}_npz/meta.json ] && break
+    $PY prep_$( [ $DS = vlcs ] && echo vlcs2 || echo nico ).py $D/${DS}_npz >> $HOME/ace/logs/r12_prep_$DS.log 2>&1 && break
+    step "r12_prep $DS attempt $i FAILED, retrying"; rm -rf $D/${DS}_npz; sleep 60
+  done
+  [ -f $D/${DS}_npz/meta.json ] && step "r12_prep $DS done ($(du -sh $D/${DS}_npz | cut -f1))" || { step "r12_prep $DS FAILED"; exit 1; }
+done

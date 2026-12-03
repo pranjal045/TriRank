@@ -1,0 +1,139 @@
+== R12a: identity of the re-streamed data (argmax of new full softmax vs registered predictions)
+  vlcs: sampled indices identical in 40/40 domain archives; 343040/343040 predictions identical (100.000%) over 640 learner-domain pairs; argmax(full softmax) = stored argmax for 85760/85760 (100.000%; float16 ties may differ)
+  nico: sampled indices identical in 40/40 domain archives; 512000/512000 predictions identical (100.000%) over 640 learner-domain pairs; argmax(full softmax) = stored argmax for 128000/128000 (100.000%; float16 ties may differ)
+
+== R12b: per-dataset mean rho on the new families; random effects
+  [check] vlcs: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  vlcs   id=0.667 gl2=0.665 doc=0.533 atc=0.302 ac=0.470 agr=0.518 trirank=0.725 trirank0=0.732
+    TriRank-0 − id   +0.065 (+0.001,+0.144) p = 0.0460
+    TriRank-0 − doc  +0.198 (+0.113,+0.283) p = 0.0005
+    TriRank-0 − gl2  +0.067 (-0.024,+0.159) p = 0.1500
+  [check] nico: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  nico   id=0.954 gl2=0.970 doc=0.950 atc=0.942 ac=0.847 agr=0.863 trirank=0.980 trirank0=0.973
+    TriRank-0 − id   +0.020 (+0.006,+0.044) p = 0.0010
+    TriRank-0 − doc  +0.023 (+0.007,+0.055) p = 0.0030
+    TriRank-0 − gl2  +0.003 (-0.015,+0.026) p = 0.6860
+  [check] iwildcam3: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] domainnet2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  DL trirank  − ID over 4 fresh datasets: +0.054 (CI +0.007,+0.101; 95% PI -0.132,+0.239) tau² 0.0013; per dataset +0.135 +0.024 +0.058 +0.026
+  DL trirank0 − ID over 4 fresh datasets: +0.049 (CI +0.005,+0.093; 95% PI -0.127,+0.226) tau² 0.0012; per dataset +0.123 +0.025 +0.065 +0.020
+  [check] pacs: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] officehome: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] terra: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] iwildcam: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] camelyon: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] iwildcam2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] fmow: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  [check] domainnet: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  DL trirank  − ID over all 12 datasets: +0.069 (CI +0.036,+0.103; 95% PI -0.046,+0.184) tau² 0.0024; per dataset +0.154 +0.053 -0.024 +0.148 +0.210 +0.222 +0.011 +0.021 +0.135 +0.024 +0.058 +0.026
+  DL trirank0 − ID over all 12 datasets: +0.061 (CI +0.029,+0.092; 95% PI -0.047,+0.168) tau² 0.0021; per dataset +0.158 +0.040 -0.044 +0.122 +0.229 +0.166 +0.013 +0.021 +0.123 +0.025 +0.065 +0.020
+  pacs        trirank0 = 0.867
+  officehome  trirank0 = 0.966
+  terra       trirank0 = 0.717
+  iwildcam    trirank0 = 0.777
+  camelyon    trirank0 = 0.816
+  iwildcam2   trirank0 = 0.740
+  fmow        trirank0 = 0.970
+  domainnet   trirank0 = 0.990
+
+== R12c: model selection on the 4 fresh datasets: top-1 regret (pp) | top-3 hit | Kendall tau
+  iwildcam3
+    id       regret   8.76  top3 0.50  tau +0.491
+    gl2      regret   5.50  top3 0.00  tau +0.529
+    doc      regret   3.03  top3 0.50  tau +0.515
+    trirank0 regret   4.09  top3 0.25  tau +0.600
+    trirank  regret   4.39  top3 0.50  tau +0.615
+  domainnet2
+    id       regret   0.41  top3 1.00  tau +0.774
+    gl2      regret   0.00  top3 1.00  tau +0.811
+    doc      regret   1.11  top3 1.00  tau +0.582
+    trirank0 regret   0.41  top3 1.00  tau +0.800
+    trirank  regret   0.41  top3 1.00  tau +0.802
+  vlcs
+    id       regret   2.60  top3 0.25  tau +0.517
+    gl2      regret   1.23  top3 0.50  tau +0.516
+    doc      regret   1.35  top3 0.50  tau +0.399
+    trirank0 regret   0.98  top3 0.25  tau +0.579
+    trirank  regret   1.16  top3 0.50  tau +0.575
+  nico
+    id       regret   0.30  top3 1.00  tau +0.852
+    gl2      regret   0.08  top3 1.00  tau +0.884
+    doc      regret   0.29  top3 1.00  tau +0.850
+    trirank0 regret   0.30  top3 1.00  tau +0.898
+    trirank  regret   0.08  top3 1.00  tau +0.912
+  mean regret over 4 fresh datasets id       3.02 pp; over 12 datasets 1.74 pp
+  mean regret over 4 fresh datasets gl2      1.70 pp; over 12 datasets 0.98 pp
+  mean regret over 4 fresh datasets doc      1.44 pp; over 12 datasets 1.47 pp
+  mean regret over 4 fresh datasets trirank0 1.45 pp; over 12 datasets 1.44 pp
+  mean regret over 4 fresh datasets trirank  1.51 pp; over 12 datasets 0.84 pp
+
+== R12d: ablations on the new families (variant − TriRank)
+  no_elite  | vlcs -0.024 (-0.065,+0.010) p=0.1680 | nico -0.026 (-0.057,-0.011) p=0.0005 | joint 8 -0.025 (-0.050,-0.006) p=0.0100
+  no_lb     | vlcs -0.005 (-0.045,+0.033) p=0.7500 | nico -0.005 (-0.018,+0.003) p=0.1920 | joint 8 -0.005 (-0.027,+0.014) p=0.5742
+  no_doc    | vlcs +0.029 (-0.018,+0.076) p=0.2240 | nico +0.001 (-0.008,+0.012) p=0.8610 | joint 8 +0.015 (-0.007,+0.039) p=0.1916
+  no_agr    | vlcs -0.085 (-0.139,-0.037) p=0.0005 | nico -0.014 (-0.034,-0.005) p=0.0005 | joint 8 -0.050 (-0.077,-0.026) p=0.0001
+  trirank0  | vlcs +0.007 (-0.045,+0.058) p=0.7590 | nico -0.006 (-0.022,+0.001) p=0.1280 | joint 8 +0.000 (-0.026,+0.026) p=0.9944
+
+== R12e: prediction-space baselines on the new families
+  vlcs   entropy=0.443 snd=-0.309 iwcv=0.665 dev=0.640 nuc=0.595 cot=0.505 energy=0.051 aline_d=0.513 ra_all=0.598 trirank=0.725
+    TriRank − entropy  +0.282 (+0.166,+0.397) p = 0.0005
+    TriRank − snd      +1.033 (+0.788,+1.236) p = 0.0005
+    TriRank − iwcv     +0.059 (+0.006,+0.122) p = 0.0250
+    TriRank − dev      +0.085 (+0.027,+0.154) p = 0.0010
+    TriRank − nuc      +0.130 (+0.028,+0.237) p = 0.0110
+    TriRank − cot      +0.219 (+0.102,+0.337) p = 0.0005
+    TriRank − energy   +0.674 (+0.423,+0.884) p = 0.0005
+    TriRank − aline_d  +0.211 (+0.067,+0.374) p = 0.0030
+    TriRank − ra_all   +0.126 (+0.046,+0.223) p = 0.0005
+  nico   entropy=0.764 snd=0.824 iwcv=0.960 dev=0.956 nuc=0.842 cot=0.874 energy=0.471 aline_d=0.958 ra_all=0.903 trirank=0.980
+    TriRank − entropy  +0.216 (+0.102,+0.397) p = 0.0005
+    TriRank − snd      +0.156 (+0.072,+0.291) p = 0.0005
+    TriRank − iwcv     +0.019 (+0.006,+0.046) p = 0.0010
+    TriRank − dev      +0.024 (+0.009,+0.056) p = 0.0005
+    TriRank − nuc      +0.138 (+0.059,+0.279) p = 0.0005
+    TriRank − cot      +0.106 (+0.044,+0.230) p = 0.0005
+    TriRank − energy   +0.509 (+0.297,+0.783) p = 0.0005
+    TriRank − aline_d  +0.022 (+0.010,+0.045) p = 0.0005
+    TriRank − ra_all   +0.077 (+0.034,+0.163) p = 0.0005
+  JOINT 8 new targets (8), B = 10000:
+    TriRank − entropy  +0.249 (+0.173,+0.341) p = 0.0001
+    TriRank − snd      +0.595 (+0.454,+0.724) p = 0.0001
+    TriRank − iwcv     +0.039 (+0.011,+0.075) p = 0.0054
+    TriRank − dev      +0.055 (+0.024,+0.092) p = 0.0001
+    TriRank − nuc      +0.134 (+0.074,+0.209) p = 0.0001
+    TriRank − cot      +0.163 (+0.100,+0.238) p = 0.0001
+    TriRank − energy   +0.591 (+0.428,+0.755) p = 0.0001
+    TriRank − aline_d  +0.117 (+0.044,+0.199) p = 0.0014
+    TriRank − ra_all   +0.102 (+0.057,+0.160) p = 0.0001
+  JOINT 14 fresh targets (14), B = 10000:
+    TriRank − entropy  +0.237 (+0.175,+0.311) p = 0.0001
+    TriRank − snd      +0.927 (+0.801,+1.017) p = 0.0001
+    TriRank − iwcv     +0.080 (+0.051,+0.114) p = 0.0001
+    TriRank − dev      +0.085 (+0.055,+0.119) p = 0.0001
+    TriRank − nuc      +0.134 (+0.092,+0.186) p = 0.0001
+    TriRank − cot      +0.240 (+0.200,+0.286) p = 0.0001
+    TriRank − energy   +0.526 (+0.391,+0.656) p = 0.0001
+    TriRank − aline_d  +0.166 (+0.110,+0.229) p = 0.0001
+    TriRank − ra_all   +0.118 (+0.083,+0.164) p = 0.0001
+
+== R12f: feature-space baselines on the new families
+  vlcs   iwcv_f=0.441 dev_f=0.395 disp=-0.210 projnorm=-0.254 trirank=0.725
+    TriRank − iwcv_f   +0.284 (+0.150,+0.434) p = 0.0005
+    TriRank − dev_f    +0.330 (+0.185,+0.483) p = 0.0005
+    TriRank − disp     +0.934 (+0.602,+1.215) p = 0.0005
+    TriRank − projnorm +0.979 (+0.674,+1.236) p = 0.0005
+  nico   iwcv_f=0.665 dev_f=0.766 disp=-0.164 projnorm=-0.160 trirank=0.980
+    TriRank − iwcv_f   +0.314 (+0.200,+0.439) p = 0.0005
+    TriRank − dev_f    +0.214 (+0.123,+0.334) p = 0.0005
+    TriRank − disp     +1.144 (+0.824,+1.415) p = 0.0005
+    TriRank − projnorm +1.140 (+0.829,+1.406) p = 0.0005
+  JOINT 8 new targets (8), B = 10000:
+    TriRank − iwcv_f   +0.299 (+0.196,+0.411) p = 0.0001
+    TriRank − dev_f    +0.272 (+0.172,+0.387) p = 0.0001
+    TriRank − disp     +1.039 (+0.769,+1.278) p = 0.0001
+    TriRank − projnorm +1.059 (+0.813,+1.272) p = 0.0001
+  JOINT 14 fresh targets (14), B = 10000:
+    TriRank − iwcv_f   +0.336 (+0.263,+0.412) p = 0.0001
+    TriRank − dev_f    +0.334 (+0.261,+0.412) p = 0.0001
+    TriRank − disp     +0.986 (+0.725,+1.216) p = 0.0001
+    TriRank − projnorm +1.086 (+0.842,+1.282) p = 0.0001

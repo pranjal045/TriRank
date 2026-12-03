@@ -368,6 +368,11 @@ Result (`results/p11_conf.txt`, hash check OK), joint over 8 targets, B = 10000,
 Per dataset: VLCS ID .667, TriRank .725 (+.058 n.s.); NICO++ ID .954, TriRank .980 (+.026 sig). Secondary: TriRank − GL2
 +.035 (p .055, n.s.); vs ATC/AC/agreement p .0001. All 14 fresh targets: TriRank − ID +.066 (p .0001, 12/14), − DoC +.116 (14/14).
 
+Post hoc round 12 (4 Dec, explore/review12.py, results/review12.txt): re-streamed data identical to the registered run (100% of
+predictions); TriRank-0 VLCS .732 / NICO++ .973; RE TriRank − ID over 12 datasets +.069 (CI +.036, +.103; PI −.046, +.184);
+TriRank beats all 13 further estimators over the 8 new targets (p ≤ .006); on the new families agreement and the elite vote matter,
+LB and DoC as summands do not (n.s.).
+
 ## Acknowledgment
 The authors gratefully acknowledge the High Performance Computing (HPC) facility provided by Dr. B. R. Ambedkar
 National Institute of Technology Jalandhar (NIT Jalandhar) for supporting the computational requirements of this

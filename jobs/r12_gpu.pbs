@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N r12_gpu
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+# GPU, POST HOC (reviewer round 12): full target softmax of the VLCS/NICO++ base learners (results/preds_full; the frozen
+# results/preds is not touched) and feature-space baselines (explore/featbase.py). qsub -v MIG_UUID=<uuid>
+cd $HOME/ace/code
+export CUDA_VISIBLE_DEVICES=${MIG_UUID:?set MIG_UUID to the GPU/MIG UUID}
+export HF_HUB_CACHE=$HOME/ace/hfcache PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=$HOME/.local/share/mamba/envs/ood/bin/python; L=$HOME/ace/logs/r12_gpu
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r12_gpu start"
+for DS in vlcs nico; do
+  for i in 1 2 3; do $PY tools/dump_preds.py --dataset $DS --seed 0 --base-only --full --outdir preds_full >> $L.dump 2>&1 && break; sleep 30; done
+  step "r12_gpu $DS full dump ($(ls $HOME/ace/results/preds_full | grep -c ^${DS}__)/10)"
+  for i in 1 2 3; do $PY explore/featbase.py --dataset $DS >> $L.feat 2>&1 && break; step "r12_gpu $DS featbase attempt $i failed"; sleep 30; done
+  step "r12_gpu $DS featbase done"
+done
+step "r12_gpu done; SANITY_FAIL count $(grep -c SANITY_FAIL $L.dump)"

@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N r12_cpu
+#PBS -l select=1:ncpus=4:mem=24gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+# CPU, POST HOC (reviewer round 12): explore/review12.py all -> results/review12.txt
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=4 CUDA_VISIBLE_DEVICES=
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "r12_cpu start"
+$PY explore/review12.py all > $HOME/ace/results/review12.txt 2> $HOME/ace/logs/r12_cpu.err; rc=$?
+step "r12_cpu exit $rc ($(grep -c MISMATCH $HOME/ace/results/review12.txt) mismatches)"
