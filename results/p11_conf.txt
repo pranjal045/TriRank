@@ -1,0 +1,96 @@
+88d3dbab760c4392b9a0928c30fdc66e8a588ff4ff54fcb700e775d5e86e197c  tools/eval_p11.py
+66f67c7feff076d4f3bb066c9f7150a78e65b81946fdf40e2fddb417a5c3962d  tools/eval_p8.py
+6e9c85458aa47b3e91b8b44c2007e6cc3f2656fff6056e1f7a84a0823249eed4  tools/eval_p6.py
+d804b70f62534d4ed25b0ac3e10aff6c72bd8f872bd735b81f9135ffb897eb51  eval_corr.py
+tools/eval_p11.py: OK
+tools/eval_p8.py: OK
+tools/eval_p6.py: OK
+eval_corr.py: OK
+train.py: OK
+tools/dump_preds.py: OK
+common.py: OK
+models.py: OK
+prep_vlcs2.py: OK
+prep_nico.py: OK
+
+######## vlcs: targets ['Caltech101', 'LabelMe', 'SUN09', 'VOC2007'], 40 recipes each
+  ρ id       mean 0.667  per target +0.418 +0.609 +0.905 +0.736
+  ρ gl2      mean 0.665  per target +0.333 +0.612 +0.829 +0.886
+  ρ doc      mean 0.533  per target +0.548 +0.375 +0.780 +0.431
+  ρ atc      mean 0.302  per target +0.478 +0.109 +0.445 +0.176
+  ρ ac       mean 0.470  per target +0.578 +0.332 +0.514 +0.455
+  ρ agr      mean 0.518  per target +0.760 +0.137 +0.757 +0.419
+  ρ trirank  mean 0.725  per target +0.569 +0.546 +0.883 +0.900
+  TriRank − id   +0.058  CI (-0.014,+0.135)  cluster CI (-0.013,+0.137)  wins 2/4  not significant
+  TriRank − doc  +0.191  CI (+0.101,+0.295)  cluster CI (+0.118,+0.273)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.060  CI (-0.003,+0.129)  cluster CI (-0.008,+0.140)  wins 3/4  not significant
+  TriRank − atc  +0.422  CI (+0.286,+0.564)  cluster CI (+0.298,+0.543)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − agr  +0.206  CI (+0.075,+0.328)  cluster CI (+0.095,+0.331)  wins 3/4  SUPPORTED (TriRank better)
+  TriRank − ac   +0.255  CI (+0.112,+0.398)  cluster CI (+0.143,+0.367)  wins 3/4  SUPPORTED (TriRank better)
+
+######## nico: targets ['dim', 'grass', 'outdoor', 'water'], 40 recipes each
+  ρ id       mean 0.954  per target +0.985 +0.922 +0.975 +0.933
+  ρ gl2      mean 0.970  per target +0.973 +0.963 +0.979 +0.966
+  ρ doc      mean 0.950  per target +0.980 +0.963 +0.974 +0.884
+  ρ atc      mean 0.942  per target +0.974 +0.935 +0.937 +0.921
+  ρ ac       mean 0.847  per target +0.905 +0.855 +0.844 +0.783
+  ρ agr      mean 0.863  per target +0.969 +0.875 +0.903 +0.706
+  ρ trirank  mean 0.980  per target +0.993 +0.983 +0.987 +0.957
+  TriRank − id   +0.026  CI (+0.012,+0.050)  cluster CI (+0.009,+0.061)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − doc  +0.030  CI (+0.013,+0.060)  cluster CI (+0.010,+0.070)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.010  CI (-0.002,+0.027)  cluster CI (-0.003,+0.031)  wins 3/4  not significant
+  TriRank − atc  +0.038  CI (+0.019,+0.071)  cluster CI (+0.019,+0.080)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − agr  +0.117  CI (+0.067,+0.189)  cluster CI (+0.055,+0.212)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − ac   +0.133  CI (+0.087,+0.207)  cluster CI (+0.059,+0.269)  wins 4/4  SUPPORTED (TriRank better)
+
+######## Phase 11 joint tests over the new targets [('nico', 'dim'), ('nico', 'grass'), ('nico', 'outdoor'), ('nico', 'water'), ('vlcs', 'Caltech101'), ('vlcs', 'LabelMe'), ('vlcs', 'SUN09'), ('vlcs', 'VOC2007')]
+  mean ρ id        0.810
+  mean ρ gl2       0.817
+  mean ρ doc       0.742
+  mean ρ atc       0.622
+  mean ρ ac        0.658
+  mean ρ agr       0.691
+  mean ρ trirank0  0.853
+  mean ρ trirank   0.852
+  P1 trirank − id   +0.042 CI (+0.004,+0.087) p = 0.0266 Holm p = 0.0266 wins 6/8  SUPPORTED
+  P2 trirank − doc  +0.110 CI (+0.071,+0.155) p = 0.0001 Holm p = 0.0003 wins 8/8  SUPPORTED
+  P3 trirank0 − id   +0.042 CI (+0.010,+0.081) p = 0.0092 Holm p = 0.0184 wins 6/8  SUPPORTED
+  secondary:
+    trirank − gl2  +0.035 CI (-0.001,+0.078) p = 0.0552 wins 6/8
+    trirank − atc  +0.230 CI (+0.166,+0.297) p = 0.0001 wins 8/8
+    trirank − ac   +0.194 CI (+0.132,+0.269) p = 0.0001 wins 7/8
+    trirank − agr  +0.161 CI (+0.095,+0.236) p = 0.0001 wins 7/8
+
+######## iwildcam3: targets ['C102', 'C117', 'C221', 'C309'], 40 recipes each
+  ρ id       mean 0.660  per target +0.757 +0.677 +0.722 +0.483
+  ρ gl2      mean 0.706  per target +0.757 +0.795 +0.804 +0.468
+  ρ doc      mean 0.712  per target +0.692 +0.805 +0.754 +0.600
+  ρ atc      mean 0.487  per target +0.159 +0.583 +0.674 +0.531
+  ρ ac       mean 0.633  per target +0.638 +0.781 +0.567 +0.547
+  ρ agr      mean 0.421  per target +0.057 +0.499 +0.887 +0.240
+  ρ trirank  mean 0.794  per target +0.831 +0.829 +0.852 +0.665
+  TriRank − id   +0.135  CI (+0.064,+0.211)  cluster CI (+0.065,+0.224)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − doc  +0.082  CI (+0.046,+0.128)  cluster CI (+0.044,+0.134)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.088  CI (+0.036,+0.148)  cluster CI (+0.032,+0.150)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − atc  +0.307  CI (+0.211,+0.421)  cluster CI (+0.225,+0.394)  wins 4/4  SUPPORTED (TriRank better)
+  TriRank − agr  +0.373  CI (+0.225,+0.500)  cluster CI (+0.184,+0.550)  wins 3/4  SUPPORTED (TriRank better)
+  TriRank − ac   +0.161  CI (+0.093,+0.239)  cluster CI (+0.093,+0.239)  wins 4/4  SUPPORTED (TriRank better)
+
+######## domainnet2: targets ['infograph', 'quickdraw'], 40 recipes each
+  ρ id       mean 0.902  per target +0.933 +0.871
+  ρ gl2      mean 0.922  per target +0.976 +0.869
+  ρ doc      mean 0.718  per target +0.954 +0.482
+  ρ atc      mean 0.692  per target +0.889 +0.494
+  ρ ac       mean 0.642  per target +0.858 +0.425
+  ρ agr      mean 0.417  per target +0.765 +0.070
+  ρ trirank  mean 0.927  per target +0.972 +0.881
+  TriRank − id   +0.024  CI (-0.037,+0.090)  cluster CI (-0.048,+0.110)  wins 2/2  not significant
+  TriRank − doc  +0.208  CI (+0.105,+0.345)  cluster CI (+0.102,+0.351)  wins 2/2  SUPPORTED (TriRank better)
+  TriRank − gl2  +0.004  CI (-0.046,+0.061)  cluster CI (-0.055,+0.065)  wins 1/2  not significant
+  TriRank − atc  +0.235  CI (+0.128,+0.374)  cluster CI (+0.125,+0.385)  wins 2/2  SUPPORTED (TriRank better)
+  TriRank − agr  +0.509  CI (+0.323,+0.707)  cluster CI (+0.302,+0.735)  wins 2/2  SUPPORTED (TriRank better)
+  TriRank − ac   +0.285  CI (+0.167,+0.443)  cluster CI (+0.156,+0.470)  wins 2/2  SUPPORTED (TriRank better)
+
+######## secondary: all 14 fresh targets (Phase 8 + Phase 11)
+    trirank − id   +0.066 CI (+0.031,+0.108) p = 0.0001 wins 12/14
+    trirank − doc  +0.116 CI (+0.083,+0.153) p = 0.0001 wins 14/14

@@ -1,0 +1,31 @@
+#!/bin/bash
+#PBS -N hf_weights
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+# CPU: re-fetch the 10 pretrained timm backbones into a project-local cache ($HOME/ace/hfcache) after the shared
+# ~/.cache/huggingface model folders were deleted on 3 Dec 10:29. Records each repo's commit history so we can verify the
+# weights are the ones used since 16-17 Nov (no commit after that date).
+cd $HOME/ace/code
+export PYTHONNOUSERSITE=1 OMP_NUM_THREADS=2 CUDA_VISIBLE_DEVICES= HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_CACHE=$HOME/ace/hfcache
+PY=$HOME/.local/share/mamba/envs/ood/bin/python
+step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
+step "hf_weights start"
+for i in 1 2 3; do
+$PY - > $HOME/ace/logs/hf_weights.log 2>&1 <<'PYEOF'
+import timm, hashlib, glob, os
+from huggingface_hub import HfApi
+from models import TIMM_NAMES
+api = HfApi()
+for a, n in TIMM_NAMES.items():
+    m = timm.create_model(n, pretrained=True, num_classes=0)
+    s = sum(p.numel() for p in m.parameters())
+    cs = api.list_repo_commits("timm/" + n.split(".")[0] + "." + n.split(".")[1])
+    print(a, n, "params", s, "latest_commit", cs[0].created_at.isoformat(), "n_commits", len(cs), flush=True)
+for f in sorted(glob.glob(os.environ["HF_HUB_CACHE"] + "/models--timm--*/snapshots/*/*")):
+    print(hashlib.sha256(open(f, "rb").read()).hexdigest()[:16], f.split("models--timm--")[1])
+print("ALL_OK")
+PYEOF
+grep -q ALL_OK $HOME/ace/logs/hf_weights.log && break; sleep 30
+done
+grep -q ALL_OK $HOME/ace/logs/hf_weights.log && step "hf_weights done" || { step "hf_weights FAILED"; exit 1; }

@@ -9,7 +9,7 @@
 # qsub -v MIG_UUID=<uuid>,DSETS="vlcs" (one dataset per job keeps it under the 48 h limit)
 cd $HOME/ace/code
 export CUDA_VISIBLE_DEVICES=${MIG_UUID:?set MIG_UUID to the GPU/MIG UUID}
-export PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export HF_HUB_CACHE=$HOME/ace/hfcache PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 OMP_NUM_THREADS=4 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 PY=$HOME/.local/share/mamba/envs/ood/bin/python
 step() { echo "$(date "+%F %T") $*" >> $HOME/ace/logs/progress.txt; }
 D=$HOME/ace/data; R=$HOME/ace/results
