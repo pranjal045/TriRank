@@ -373,6 +373,10 @@ predictions); TriRank-0 VLCS .732 / NICO++ .973; RE TriRank − ID over 12 datas
 TriRank beats all 13 further estimators over the 8 new targets (p ≤ .006); on the new families agreement and the elite vote matter,
 LB and DoC as summands do not (n.s.).
 
+Post hoc round 13 (4 Dec, explore/review13.py, results/review13.txt): within one backbone (4 objectives) TriRank − ID on the 14
+fresh targets +.030 (n.s.), within one objective (10 backbones) +.066 (n.s.), backbone-cluster bootstrap; on design datasets +.042 / +.100
+(the latter sig.); vs DoC significant in both. The significant fresh gain over ID is for ranking a mixed pool.
+
 ## Acknowledgment
 The authors gratefully acknowledge the High Performance Computing (HPC) facility provided by Dr. B. R. Ambedkar
 National Institute of Technology Jalandhar (NIT Jalandhar) for supporting the computational requirements of this

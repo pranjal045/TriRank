@@ -1,0 +1,60 @@
+
+== R13: within-backbone ranking (scores from the full pool of 40)
+  [check] iwildcam3: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  iwildcam3   id=+0.467 gl2=+0.462 doc=+0.512 trirank0=+0.550 trirank=+0.509
+  [check] domainnet2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  domainnet2  id=+0.750 gl2=+0.800 doc=+0.340 trirank0=+0.670 trirank=+0.710
+  [check] vlcs: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  vlcs        id=+0.542 gl2=+0.475 doc=+0.413 trirank0=+0.573 trirank=+0.555
+  [check] nico: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  nico        id=+0.741 gl2=+0.815 doc=+0.532 trirank0=+0.775 trirank=+0.811
+  [check] pacs: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  pacs        id=+0.552 gl2=+0.702 doc=+0.167 trirank0=+0.489 trirank=+0.548
+  [check] officehome: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  officehome  id=+0.848 gl2=+0.881 doc=+0.660 trirank0=+0.833 trirank=+0.861
+  [check] terra: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  terra       id=+0.517 gl2=+0.398 doc=+0.415 trirank0=+0.596 trirank=+0.550
+  [check] iwildcam: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  iwildcam    id=+0.583 gl2=+0.548 doc=+0.514 trirank0=+0.579 trirank=+0.594
+  [check] camelyon: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  camelyon    id=+0.333 gl2=+0.351 doc=+0.414 trirank0=+0.503 trirank=+0.477
+  [check] iwildcam2: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  iwildcam2   id=+0.362 gl2=+0.442 doc=+0.347 trirank0=+0.477 trirank=+0.550
+  [check] fmow: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  fmow        id=+0.758 gl2=+0.758 doc=+0.723 trirank0=+0.706 trirank=+0.711
+  [check] domainnet: max |TriRank(review) - TriRank(frozen eval_p8)| = 0.00e+00 OK
+  domainnet   id=+0.942 gl2=+0.927 doc=+0.832 trirank0=+0.907 trirank=+0.916
+  JOINT fresh (14 targets): id=+0.607 gl2=+0.615 doc=+0.465 trirank0=+0.638 trirank=+0.637
+    trirank  − id   +0.030 (-0.013,+0.073) p = 0.1710
+    trirank0 − id   +0.031 (-0.007,+0.069) p = 0.1230
+    trirank  − doc  +0.172 (+0.102,+0.243) p = 0.0005
+    trirank  − gl2  +0.022 (-0.021,+0.064) p = 0.3310
+  JOINT dev (8 datasets): id=+0.604 gl2=+0.618 doc=+0.506 trirank0=+0.632 trirank=+0.646
+    trirank  − id   +0.042 (-0.004,+0.088) p = 0.0740
+    trirank0 − id   +0.029 (-0.015,+0.071) p = 0.2320
+    trirank  − doc  +0.139 (+0.094,+0.185) p = 0.0005
+    trirank  − gl2  +0.028 (-0.007,+0.057) p = 0.1080
+
+== R13: within-objective ranking (scores from the full pool of 40)
+  iwildcam3   id=+0.642 gl2=+0.642 doc=+0.662 trirank0=+0.741 trirank=+0.778
+  domainnet2  id=+0.904 gl2=+0.918 doc=+0.746 trirank0=+0.941 trirank=+0.937
+  vlcs        id=+0.644 gl2=+0.667 doc=+0.480 trirank0=+0.692 trirank=+0.694
+  nico        id=+0.955 gl2=+0.966 doc=+0.956 trirank0=+0.976 trirank=+0.985
+  pacs        id=+0.683 gl2=+0.694 doc=+0.644 trirank0=+0.865 trirank=+0.841
+  officehome  id=+0.902 gl2=+0.952 doc=+0.919 trirank0=+0.953 trirank=+0.970
+  terra       id=+0.754 gl2=+0.741 doc=+0.647 trirank0=+0.716 trirank=+0.731
+  iwildcam    id=+0.654 gl2=+0.702 doc=+0.646 trirank0=+0.771 trirank=+0.786
+  camelyon    id=+0.597 gl2=+0.534 doc=+0.793 trirank0=+0.807 trirank=+0.807
+  iwildcam2   id=+0.602 gl2=+0.691 doc=+0.612 trirank0=+0.727 trirank=+0.777
+  fmow        id=+0.947 gl2=+0.961 doc=+0.948 trirank0=+0.968 trirank=+0.965
+  domainnet   id=+0.956 gl2=+0.958 doc=+0.979 trirank0=+0.987 trirank=+0.989
+  JOINT fresh (14 targets): id=+0.769 gl2=+0.781 doc=+0.706 trirank0=+0.822 trirank=+0.835
+    trirank  − id   +0.066 (-0.012,+0.153) p = 0.1030
+    trirank0 − id   +0.053 (-0.008,+0.124) p = 0.1060
+    trirank  − doc  +0.129 (+0.070,+0.184) p = 0.0005
+    trirank  − gl2  +0.054 (-0.007,+0.147) p = 0.0840
+  JOINT dev (8 datasets): id=+0.757 gl2=+0.772 doc=+0.774 trirank0=+0.848 trirank=+0.857
+    trirank  − id   +0.100 (+0.037,+0.197) p = 0.0005
+    trirank0 − id   +0.091 (+0.033,+0.175) p = 0.0005
+    trirank  − doc  +0.083 (+0.036,+0.141) p = 0.0005
+    trirank  − gl2  +0.085 (+0.030,+0.169) p = 0.0005
