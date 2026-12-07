@@ -31,7 +31,7 @@ using unlabelled target images. It sums three within-pool ranks:
 | `analyze*.py`, `eval_corr.py`, `combo.py` | Analysis utilities used by the phases. |
 | `jobs/` | PBS job scripts for every run (one GPU/MIG slice; set `MIG_UUID`). |
 | `results/` | Text outputs of every registered test and analysis. |
-| `PREREGISTRATION.md` | Time-stamped hypotheses, primary tests, success criteria and hashes, written before each test set was built. |
+| `PREREGISTRATION.md` | Time-stamped hypotheses, primary tests, success criteria and hashes, recorded before any prediction on the corresponding test set was computed. (`iwildcam3` was built about one hour before the Phase 8 script was frozen; the Phase 11 datasets were built after the public time stamp.) |
 | `REPORT.md` | Results of all phases, including negative results. |
 
 ## Reproducing
@@ -49,4 +49,7 @@ All runs in the paper used one NVIDIA MIG slice and were scheduled through PBS (
 
 ## Status
 
-The repository is private during review and will be made public on acceptance.
+This repository contains the code, the frozen evaluation scripts, the
+pre-registration documents, the scheduler job log and the text outputs of the analyses. The full per-learner results and the
+per-sample predictions are not included yet; they will be added on acceptance. Until then, reproducing the evaluations
+requires training the pools and dumping the predictions (steps 2–4 above).
